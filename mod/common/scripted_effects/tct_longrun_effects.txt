@@ -1,0 +1,31 @@
+﻿# Marries a ruler to someone from the pool near their capital, or to a new person
+# if nobody fits.
+tct_marry_local_effect = {
+	random_pool_character = {
+		province = root.capital_province
+		limit = {
+			is_adult = yes
+			age <= 35
+			tct_can_marry_character = { CHARACTER = root }
+		}
+		save_scope_as = tct_new_spouse
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:tct_new_spouse }
+		}
+		create_character = {
+			template = tct_wanderer
+			age = { 18 30 }
+			opposite_gender = root
+			location = root.capital_province
+			save_scope_as = tct_new_spouse
+		}
+	}
+	# The children belong to the ruler's house
+	if = {
+		limit = { is_female = yes }
+		marry_matrilineal = scope:tct_new_spouse
+	}
+	else = { marry = scope:tct_new_spouse }
+}

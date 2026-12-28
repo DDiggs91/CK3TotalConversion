@@ -1,0 +1,70 @@
+﻿# Tests for the things that keep a world going for many years. See docs/long-run.md.
+
+# From the base numbers in common/modifiers/tct_basic_modifiers.txt.
+tct_longrun_king_has_domain_limit = {
+	character_target = tct0001
+	assert = { domain_limit >= 4 }
+}
+
+# From the main buildings in common/buildings/tct_holding_buildings.txt.
+tct_longrun_castle_has_main_building = {
+	title_target = b_tct_pine_1
+	assert = {
+		title_province = { has_building = tct_castle_1 }
+	}
+}
+
+tct_longrun_king_earns_gold_and_has_soldiers = {
+	character_target = tct0001
+	assert = {
+		monthly_character_income > 0
+		max_military_strength > 0
+	}
+}
+
+tct_longrun_baronies_have_holders = {
+	title_target = b_tct_frost_2
+	assert = {
+		exists = holder
+		title:b_tct_frost_3 = { exists = holder }
+	}
+}
+
+# Beth starts the game single.
+tct_longrun_single_ruler_marries = {
+	character_target = tct0004
+	assert = { is_married = no }
+	effect = { tct_marry_local_effect = yes }
+	expect = { is_married = yes }
+}
+
+tct_longrun_court_gets_a_new_courtier = {
+	character_target = tct0005
+	effect = {
+		create_character = {
+			template = tct_wanderer
+			employer = root
+			save_scope_as = tct_new_courtier
+		}
+	}
+	expect = {
+		scope:tct_new_courtier = {
+			is_courtier_of = root
+			tct_can_sit_on_council = yes
+		}
+	}
+}
+
+tct_longrun_city_and_temple_have_their_own_laws = {
+	title_target = b_tct_frost_2
+	assert = {
+		holder = {
+			government_has_flag = government_is_republic
+			has_realm_law = tct_city_law
+		}
+		title:b_tct_frost_3.holder = {
+			government_has_flag = government_is_theocracy
+			has_realm_law = tct_temple_law
+		}
+	}
+}

@@ -10,6 +10,7 @@ Laws are rules a ruler sets for the whole realm. Contracts set what each vassal 
 |---|---|
 | `common/law_groups/tct_law_groups.txt` | The groups. A ruler has one law from each. |
 | `common/laws/tct_laws.txt` | The laws |
+| `common/laws/tct_baron_laws.txt` | How cities and temples pass on |
 | `common/subject_contracts/contracts/tct_contracts.txt` | The contract and its levels |
 | `common/subject_contracts/groups/tct_contract_groups.txt` | The set of contracts a government uses |
 | `localization/english/tct_basics_l_english.yml` | Names and descriptions |

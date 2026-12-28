@@ -5,7 +5,7 @@ tct_workshop_1 = {
 	cost = { gold = 100 }
 
 	province_modifier = {
-		artisan_tax_mult = 0.05
+		monthly_artisan_tax = 0.3
 	}
 
 	next_building = tct_workshop_2
@@ -18,7 +18,7 @@ tct_workshop_2 = {
 	cost = { gold = 200 }
 
 	province_modifier = {
-		artisan_tax_mult = 0.1
+		monthly_artisan_tax = 0.6
 	}
 
 	ai_value = { base = 10 }

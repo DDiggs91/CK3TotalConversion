@@ -1,0 +1,14 @@
+﻿# For whoever holds a city barony. The game's code expects this name, and it picks a
+# government by the kind of holding.
+republic_government = {
+	mechanic_type = republic
+	is_mechanic_type_default = yes
+	primary_holding = city_holding
+	vassal_contract_group = tct_vassal
+	can_get_government = { highest_held_title_tier <= tier_barony }
+	flags = {
+		government_is_republic
+		government_is_settled
+	}
+	color = { 180 120 60 }
+}

@@ -1,0 +1,7 @@
+﻿# A conquered county loses 20 control. Vanilla wins it back with a council task that
+# is gone, and lets it drift by only 0.1 a month. Here the drift does the work.
+NCounty = {
+	DEFAULT_COUNTY_CONTROL = 50
+	COUNTY_CONTROL_BASE_MONTHLY_CHANGE = 0.5
+	COUNTY_CONTROL_MIN_MONTHLY_CHANGE = 0.2
+}
