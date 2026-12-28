@@ -1,6 +1,6 @@
 # Wars
 
-A casus belli is a reason for war. It says who can be attacked, for what, and what happens at the end. The example lets a ruler conquer a neighbouring county.
+A casus belli is a reason for war. It says who can be attacked, for what, and what happens at the end. The example lets a ruler conquer a neighbouring county. A second one, for vassals who want to leave a realm, is explained in [Factions](factions.md).
 
 **Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
 
@@ -9,6 +9,7 @@ A casus belli is a reason for war. It says who can be attacked, for what, and wh
 | File in `mod/` | What it does |
 |---|---|
 | `common/casus_belli_types/tct_conquest.txt` | The reason for war |
+| `common/casus_belli_types/tct_independence.txt` | The war for independence |
 | `common/casus_belli_groups/tct_casus_belli_groups.txt` | Its group, which holds limits shared by several |
 | `common/character_interactions/tct_war_interactions.txt` | Declaring war and making peace |
 | `localization/english/tct_basics_l_english.yml` | Names and descriptions |

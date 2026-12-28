@@ -60,7 +60,9 @@ With all of `common` except its settings removed, the interface files have about
 - Files named `tct_code_needs.txt` hold empty versions of things the game's code looks up by name.
 - Some named items have no stub yet: `migration_cb`, `task_accept_culture`, `find_follower_of_faith`, `mandala_capital_01`, the voting threshold law, the wood price modifier, and the contracts named in the table below. Add them if the game asks for them.
 - `common/scripted_rules/tct_rules.txt` answers the 70 yes-or-no questions in vanilla's `00_rules.txt`, such as who can be a knight. Clearing the folder removes the answers.
-- Clearing also removes ordinary actions, such as declaring war, marrying and granting titles. The template has small versions of these three. Others, such as ransoming prisoners, joining factions and revoking titles, are gone until someone adds them.
+- Clearing also removes ordinary actions, such as declaring war, marrying and granting titles. The template has small versions of [the most common ones](features/interactions.md). Any others are gone until someone adds them.
+- Vanilla's scripts also did quiet work that is easy to miss, such as moving guests between courts and choosing which people to create. The template [does this itself](features/guests.md).
+- Some buttons and texts in vanilla's windows look up decisions, relations, scripted GUIs and custom texts by name. The template has stubs for the ordinary windows. Windows of large DLC systems, such as nomads or trade, still refer to things that are gone.
 - Vanilla's doctrines are gone too. We wrote [our own](features/religions.md), and nine of them keep a vanilla ID because the religion window looks them up by name.
 
 **If the game does not start,** keep some folders for one run to find the cause: `python3 tools/clear_vanilla.py --keep common/traits common/laws`. Run it again without `--keep` afterwards.

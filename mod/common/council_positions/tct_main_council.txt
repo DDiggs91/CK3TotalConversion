@@ -1,0 +1,103 @@
+﻿# The council seats every ruler has. The council window looks these IDs up by name,
+# so keep the IDs and change what is inside.
+councillor_chancellor = {
+	skill = diplomacy
+	name = councillor_chancellor
+	tooltip = tct_councillor_chancellor_desc
+
+	valid_position = { highest_held_title_tier >= tier_county }
+	valid_character = { tct_can_sit_on_council = yes }
+
+	portrait_animation = chancellor
+	barbershop_data = {
+		position = { 918.0 172.0 }
+		click_to_front = no
+	}
+}
+
+councillor_marshal = {
+	skill = martial
+	name = councillor_marshal
+	tooltip = tct_councillor_marshal_desc
+
+	valid_position = { highest_held_title_tier >= tier_county }
+	valid_character = { tct_can_sit_on_council = yes }
+
+	portrait_animation = marshal
+	barbershop_data = {
+		position = { 558.0 172.0 }
+		click_to_front = no
+	}
+}
+
+councillor_steward = {
+	skill = stewardship
+	name = councillor_steward
+	tooltip = tct_councillor_steward_desc
+
+	valid_position = { highest_held_title_tier >= tier_county }
+	valid_character = { tct_can_sit_on_council = yes }
+
+	portrait_animation = steward
+	barbershop_data = {
+		position = { 1268.0 172.0 }
+		click_to_front = no
+	}
+}
+
+councillor_spymaster = {
+	skill = intrigue
+	name = councillor_spymaster
+	tooltip = tct_councillor_spymaster_desc
+
+	valid_position = { highest_held_title_tier >= tier_county }
+	valid_character = { tct_can_sit_on_council = yes }
+
+	portrait_animation = spymaster
+	barbershop_data = {
+		position = { 1433.0 261.0 }
+		click_to_front = no
+	}
+}
+
+# "fill_from_pool" finds or creates someone from outside the realm, using
+# pool_court_chaplain in common/pool_character_selectors.
+councillor_court_chaplain = {
+	skill = learning
+	auto_fill = { is_ai = yes }
+	fill_from_pool = yes
+	pool_character_config = pool_court_chaplain
+	is_clergy_position = yes
+	name = councillor_court_chaplain
+	tooltip = tct_councillor_court_chaplain_desc
+
+	valid_position = { highest_held_title_tier >= tier_county }
+	valid_character = { tct_can_sit_on_council = yes }
+
+	portrait_animation = chaplain
+	barbershop_data = {
+		position = { 763.0 261.0 }
+		click_to_front = no
+	}
+}
+
+# Always held by the ruler's spouse, so nobody can be chosen or dismissed.
+councillor_spouse = {
+	auto_fill = yes
+	can_fire = no
+	can_reassign = no
+	name = councillor_spouse
+	tooltip = tct_councillor_spouse_desc
+
+	valid_position = { highest_held_title_tier >= tier_county }
+	valid_character = {
+		is_adult = yes
+		is_spouse_of = root.liege_or_court_owner
+	}
+
+	portrait_animation = idle
+	barbershop_data = {
+		position = { 1618.0 172.0 }
+		click_to_front = no
+	}
+}

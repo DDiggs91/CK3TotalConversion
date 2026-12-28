@@ -1,0 +1,42 @@
+﻿# The interface looks these relations up by name, so they must exist. Nothing here
+# creates them.
+best_friend = {
+	corresponding = best_friend
+	opinion = 60
+}
+lover = {
+	corresponding = lover
+	opinion = 60
+}
+soulmate = {
+	corresponding = soulmate
+	opinion = 80
+}
+blood_brother = {
+	corresponding = blood_brother
+	opinion = 60
+}
+grudge = {
+	opinion = -60
+}
+nemesis = {
+	corresponding = nemesis
+	opinion = -80
+}
+elder = {
+	corresponding = disciple
+	opinion = 10
+}
+disciple = {
+	corresponding = elder
+	opinion = 10
+}
+fellow_disciple = {
+	corresponding = fellow_disciple
+}
+debtor = {
+	corresponding = creditor
+}
+creditor = {
+	corresponding = debtor
+}

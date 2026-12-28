@@ -1,0 +1,11 @@
+﻿# Vanilla's templates for new characters are gone, so point the game at ours.
+NSetup = {
+	GENERATED_POOL_CHARACTER_TEMPLATES = {
+		"tct_wanderer"
+		"tct_warrior"
+	}
+	GENERATED_POOL_CHARACTER_TEMPLATE_WEIGHTS = {
+		3
+		1
+	}
+}

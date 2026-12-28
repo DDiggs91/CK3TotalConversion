@@ -1,0 +1,14 @@
+﻿# Used on a vassal, inside a title and vassal change saved as scope:change.
+# They move up one step: to their liege's liege, or to independence.
+tct_leave_liege_effect = {
+	if = {
+		limit = { liege.top_liege = liege }
+		becomes_independent = { change = scope:change }
+	}
+	else = {
+		change_liege = {
+			liege = liege.liege
+			change = scope:change
+		}
+	}
+}

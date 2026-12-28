@@ -20,6 +20,7 @@ A feature is finished when it has a working example, a passing test and a page h
 | People | [Dynasties](features/dynasties.md) | Drafted, not tested in the game |
 | People | [Education](features/education.md) | Drafted, not tested in the game |
 | People | [Traits](features/traits.md) | Drafted, not tested in the game |
+| People | [Courts and guests](features/guests.md) | Drafted, not tested in the game |
 | Society | [Cultures](features/cultures.md) | Drafted, not tested in the game |
 | Society | [Religions](features/religions.md) | Drafted, not tested in the game |
 | Society | [Custom government](features/government.md) | Drafted, not tested in the game |
@@ -28,6 +29,7 @@ A feature is finished when it has a working example, a passing test and a page h
 | Realm | [Council positions](features/council-positions.md) | Drafted, not tested in the game |
 | Realm | [Laws and vassal contracts](features/laws.md) | Drafted, not tested in the game |
 | Realm | [Wars](features/wars.md) | Drafted, not tested in the game |
+| Realm | [Factions](features/factions.md) | Drafted, not tested in the game |
 | Gameplay | [Events](features/events.md) | Drafted, not tested in the game |
 | Gameplay | [Decisions](features/decisions.md) | Drafted, not tested in the game |
 | Gameplay | [Formable titles](features/formable-titles.md) | Drafted, not tested in the game |

@@ -1,0 +1,69 @@
+﻿# Taking a title back from a vassal. If they refuse, they rebel.
+revoke_title_interaction = {
+	category = interaction_category_vassal
+	common_interaction = yes
+	special_interaction = revoke_title_interaction
+	interface = revoke_title
+	icon = revoke_title
+	interface_priority = 60
+	target_type = title
+	target_source = recipient
+	target_filter = domain_titles
+	can_send_despite_rejection = yes
+	popup_on_receive = yes
+	pause_on_receive = yes
+	desc = tct_revoke_title_interaction_desc
+
+	is_shown = {
+		scope:recipient = {
+			is_ruler = yes
+			is_vassal_of = scope:actor
+		}
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+	can_be_picked_title = {
+		scope:target.tier >= tier_county
+	}
+
+	# The game's code gives the title to the actor. We only add the price.
+	on_accept = {
+		scope:actor = { add_tyranny = 20 }
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = tct_revoked_my_title_opinion
+			}
+		}
+	}
+	on_decline = {
+		scope:actor = { add_tyranny = 20 }
+		scope:recipient = {
+			start_war = {
+				cb = tct_independence_war
+				target = scope:actor
+			}
+		}
+	}
+
+	ai_accept = {
+		base = -25
+		# Weak vassals give in
+		modifier = {
+			add = 75
+			desc = tct_revoke_liege_is_stronger
+			scope:recipient.current_military_strength < tct_quarter_of_actor_strength
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.25
+		}
+	}
+
+	ai_frequency = 0
+	ai_will_do = { base = 0 }
+}

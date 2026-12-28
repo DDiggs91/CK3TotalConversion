@@ -1,0 +1,60 @@
+﻿# Unhappy vassals band together. When they are strong enough and the discontent
+# bar is full, they demand to leave the realm.
+tct_independence_faction = {
+	casus_belli = tct_independence_war
+	short_effect_desc = tct_independence_faction_short_effect_desc
+	sort_order = 1
+
+	# Only rulers join. Vanilla also has factions made of counties.
+	county_allow_create = no
+	county_allow_join = no
+	requires_leader = yes
+
+	# Their strength, in percent of the liege's, before discontent grows
+	power_threshold = { base = 80 }
+	discontent_progress = { base = 5 }
+
+	# The answer comes in the event
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { trigger_event = tct_faction.1 }
+	}
+	ai_demand_chance = { base = 25 }
+
+	# Below zero, nobody joins. A vassal needs an opinion under about -20.
+	ai_create_score = {
+		base = -20
+		opinion_modifier = {
+			who = root
+			opinion_target = scope:target
+			multiplier = -1
+		}
+	}
+	ai_join_score = {
+		base = -10
+		opinion_modifier = {
+			who = root
+			opinion_target = scope:faction.faction_target
+			multiplier = -1
+		}
+	}
+
+	is_valid = {
+		faction_target = { is_landed = yes }
+	}
+	is_character_valid = {
+		is_landed = yes
+		is_vassal_of = scope:faction.faction_target
+	}
+	can_character_join = {
+		highest_held_title_tier >= tier_county
+	}
+	can_character_create = {
+		highest_held_title_tier >= tier_county
+		is_vassal_of = scope:target
+	}
+	can_character_become_leader = {
+		is_adult = yes
+	}
+}

@@ -1,0 +1,194 @@
+﻿# One default task for each main seat. Each helps the ruler more when the
+# councillor is more skilled.
+tct_task_keep_the_peace = {
+	default_task = yes
+	position = councillor_chancellor
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+	skill = diplomacy
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_foreign_affairs.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	council_owner_modifier = {
+		name = tct_task_keep_the_peace_modifier
+		vassal_opinion = 1
+		scale = {
+			value = scope:councillor.diplomacy
+			max = 10
+		}
+	}
+
+	ai_will_do = { value = 100 }
+}
+
+tct_task_drill_soldiers = {
+	default_task = yes
+	position = councillor_marshal
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+	skill = martial
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_train_commanders.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	council_owner_modifier = {
+		name = tct_task_drill_soldiers_modifier
+		levy_size = 0.01
+		scale = {
+			value = scope:councillor.martial
+			max = 20
+		}
+	}
+
+	ai_will_do = { value = 100 }
+}
+
+tct_task_collect_taxes = {
+	default_task = yes
+	position = councillor_steward
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+	skill = stewardship
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_collect_taxes.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	council_owner_modifier = {
+		name = tct_task_collect_taxes_modifier
+		domain_tax_mult = 0.01
+		scale = {
+			value = scope:councillor.stewardship
+			max = 20
+		}
+	}
+
+	ai_will_do = { value = 100 }
+}
+
+tct_task_guard_the_court = {
+	default_task = yes
+	position = councillor_spymaster
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+	skill = intrigue
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_disrupt_schemes.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	council_owner_modifier = {
+		name = tct_task_guard_the_court_modifier
+		enemy_hostile_scheme_success_chance_add = -1
+		scale = {
+			value = scope:councillor.intrigue
+			max = 20
+		}
+	}
+
+	ai_will_do = { value = 100 }
+}
+
+tct_task_lead_prayers = {
+	default_task = yes
+	position = councillor_court_chaplain
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+	skill = learning
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_religious_relations.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	council_owner_modifier = {
+		name = tct_task_lead_prayers_modifier
+		monthly_piety = 0.1
+		scale = {
+			value = scope:councillor.learning
+			max = 10
+		}
+	}
+
+	ai_will_do = { value = 100 }
+}
+
+tct_task_help_the_ruler = {
+	default_task = yes
+	position = councillor_spouse
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+	skill = diplomacy
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_domestic_affairs.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	council_owner_modifier = {
+		name = tct_task_help_the_ruler_modifier
+		monthly_prestige = 0.1
+		scale = {
+			value = scope:councillor.diplomacy
+			max = 10
+		}
+	}
+
+	ai_will_do = { value = 100 }
+}
+
+# A second task for the steward, done in one county and finished when the bar is full.
+tct_task_improve_county = {
+	position = councillor_steward
+	task_type = task_type_county
+	county_target = domain
+	task_progress = task_progress_percentage
+	restart_on_finish = no
+	highlight_own_realm = yes
+	skill = stewardship
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_develop_county.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = { desc = tct_task_improve_county_effect_desc }
+
+	potential_county = { scope:county.holder = scope:councillor_liege }
+
+	# Per month. A steward with 10 stewardship needs 20 months.
+	progress = {
+		value = scope:councillor.stewardship
+		multiply = 0.5
+		min = 1
+	}
+
+	on_finish_task_county = {
+		scope:county = { change_prosperity_level = 1 }
+		start_default_task = yes
+	}
+
+	ai_target_score = { value = 10 }
+	ai_will_do = { value = 50 }
+}

@@ -1,0 +1,53 @@
+﻿# Vanilla's windows look these texts up by name. Each picks a text key by trigger.
+CooltipSpouseListing = {
+	type = character
+	text = {
+		trigger = { is_married = yes }
+		localization_key = cooltip_spouse_listing
+	}
+	text = {
+		trigger = { is_betrothed = yes }
+		localization_key = cooltip_betrothed_listing
+	}
+	text = { localization_key = blank_line }
+}
+GetCourtPositionConcept = {
+	type = character
+	text = { localization_key = COURT_POSITION }
+}
+GetValidKnightsHeader = {
+	type = character
+	text = { localization_key = KNIGHTS_SUBHEADER }
+}
+GetCourtOrDomicileArtifactConcept = {
+	type = character
+	text = { localization_key = COURT_ARTIFACT }
+}
+artifact_rarity_ledger = {
+	type = artifact
+	text = { localization_key = blank_line }
+}
+vassal_directive_icon = {
+	type = character
+	text = { localization_key = blank_line }
+}
+GetSpecialBuildingDiplomacySkill = {
+	type = province
+	text = { localization_key = blank_line }
+}
+GetSpecialBuildingMartialSkill = {
+	type = province
+	text = { localization_key = blank_line }
+}
+GetSpecialBuildingStewardshipSkill = {
+	type = province
+	text = { localization_key = blank_line }
+}
+GetSpecialBuildingIntrigueSkill = {
+	type = province
+	text = { localization_key = blank_line }
+}
+GetSpecialBuildingLearningSkill = {
+	type = province
+	text = { localization_key = blank_line }
+}

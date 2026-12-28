@@ -1,0 +1,24 @@
+﻿# People the game creates at the start to fill the world. root is a nearby ruler.
+# common/defines/tct_people.txt says how often each is used.
+tct_wanderer = {
+	age = { 16 45 }
+	gender_female_chance = 50
+	culture = root.culture
+	faith = root.faith
+	rite = root.rite
+	dynasty = none
+	random_traits = yes
+	after_creation = { tct_finish_education_effect = yes }
+}
+
+tct_warrior = {
+	age = { 20 40 }
+	gender_female_chance = 50
+	culture = root.culture
+	faith = root.faith
+	rite = root.rite
+	dynasty = none
+	random_traits = yes
+	prowess = { 10 18 }
+	trait = tct_education_war_1
+}

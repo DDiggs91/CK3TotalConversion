@@ -15,3 +15,24 @@ tct_can_marry = {
 	is_betrothed = no
 	is_imprisoned = no
 }
+
+tct_can_sit_on_council = {
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+}
+
+# The host is the ruler of the court they would join.
+tct_can_be_guest = {
+	is_ruler = no
+	is_alive = yes
+	is_imprisoned = no
+	is_at_war = no
+}
+
+tct_can_inherit_by_choice = {
+	is_adult = yes
+	is_ruler = no
+	is_imprisoned = no
+	is_incapable = no
+}

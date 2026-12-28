@@ -1,0 +1,38 @@
+﻿# When people leave a court, and who comes to visit. The game's code looks both
+# keys up by name.
+courtier_management = {
+	can_leave = {
+		is_ruler = no
+		is_imprisoned = no
+		NOR = {
+			is_close_family_of = scope:liege
+			has_any_court_position = yes
+			is_councillor = yes
+		}
+	}
+
+	# Out of 1000, every month
+	monthly_leave_chance_x10 = {
+		base = 10
+		opinion_modifier = {
+			opinion_target = scope:liege
+			multiplier = -0.1
+			min = -5
+			max = 5
+		}
+	}
+}
+
+guest_management = {
+	can_leave = { is_imprisoned = no }
+	monthly_leave_chance_x10 = { base = 50 }
+
+	guest_can_arrive = { tct_can_be_guest = yes }
+	guest_score = {
+		base = 100
+		modifier = {
+			add = 50
+			has_culture = scope:host.culture
+		}
+	}
+}

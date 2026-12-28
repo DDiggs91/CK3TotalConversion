@@ -1,0 +1,6 @@
+﻿# Used in the interaction it is named after.
+tct_ransom_cost = 50
+tct_quarter_of_actor_strength = {
+	value = scope:actor.current_military_strength
+	multiply = 0.25
+}
