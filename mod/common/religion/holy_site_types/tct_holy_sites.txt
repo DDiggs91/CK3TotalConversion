@@ -1,4 +1,7 @@
-﻿tct_holy_site_harbour = {
+﻿# faith_character_modifier helps everyone of a faith that lists the site as eminent.
+# county_holder_character_modifier helps only the county's holder, but works for
+# ordinary sites too.
+tct_holy_site_harbour = {
 	county = c_tct_harbour
 	faith_character_modifier = {
 		naval_movement_speed_mult = 0.1
@@ -7,7 +10,7 @@
 
 tct_holy_site_field = {
 	county = c_tct_field
-	faith_character_modifier = {
+	county_holder_character_modifier = {
 		domain_tax_mult = 0.02
 	}
 }
@@ -21,7 +24,7 @@ tct_holy_site_lake = {
 
 tct_holy_site_dune = {
 	county = c_tct_dune
-	faith_character_modifier = {
+	county_holder_character_modifier = {
 		levy_size = 0.05
 	}
 }

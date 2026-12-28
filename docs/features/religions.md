@@ -27,6 +27,7 @@ The example has two religions, with one faith in each, and our own set of doctri
   - `character_modifier` changes everyone who follows the faith.
   - `parameters` are switches that only do something where our script checks them. `tct_cheap_fairs` halves the price of the [fair](activities.md).
 - A holy site names a county, and a faith lists the site as eminent or ordinary. Never list one as both.
+- A site's `faith_character_modifier` only works where the site is eminent. `county_holder_character_modifier` works for ordinary sites too, but only for the holder of the county.
 - The long `localization` block in each religion gives vanilla's texts their words for gods, priests and temples.
 
 ## Make your own

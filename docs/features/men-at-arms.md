@@ -14,7 +14,7 @@ Professional soldiers. The examples are spearmen who are strong on high ground, 
 ## How it fits together
 
 - `type` is the base type. It decides which bonuses apply and which regiments counter it.
-- `can_recruit` asks for `tct_innovation_drill`, which only the Eastern culture has at the start.
+- The spearmen's `can_recruit` asks for `tct_innovation_drill`, which only the Eastern culture has at the start. Anyone can recruit the riders.
 
 ## Make your own
 
