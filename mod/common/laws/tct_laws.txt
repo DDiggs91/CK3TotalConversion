@@ -3,6 +3,10 @@ tct_eldest_child_law = {
 	law_group_type = succession_order_laws
 	index = 0
 
+	# Camps have their own law, in tct_landless_laws.txt
+	can_have = {
+		NOT = { government_has_flag = government_is_landless_adventurer }
+	}
 	can_title_have = { always = yes }
 	should_start_with = { always = yes }
 
@@ -22,6 +26,10 @@ tct_shared_law = {
 	law_group_type = succession_order_laws
 	index = 1
 
+	# Camps have their own law, in tct_landless_laws.txt
+	can_have = {
+		NOT = { government_has_flag = government_is_landless_adventurer }
+	}
 	can_title_have = { always = no }
 
 	succession = {

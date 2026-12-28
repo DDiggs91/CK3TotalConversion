@@ -1,0 +1,11 @@
+﻿tct_did_good_work_opinion = {
+	opinion = 25
+	years = 10
+	decaying = yes
+}
+
+tct_did_bad_work_opinion = {
+	opinion = -15
+	years = 5
+	decaying = yes
+}

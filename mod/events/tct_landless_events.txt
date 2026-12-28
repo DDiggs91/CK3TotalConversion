@@ -1,0 +1,83 @@
+﻿namespace = tct_landless
+
+# The player just lost their last land. The camp already exists: see tct_lost_all_land.
+tct_landless.1 = {
+	type = character_event
+	title = tct_landless.1.t
+	desc = tct_landless.1.desc
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	# Take to the road
+	option = {
+		name = tct_landless.1.a
+		custom_tooltip = tct_landless.1.a.tt
+	}
+
+	# Give up. With no title left, the game decides whether the player can go on.
+	option = {
+		name = tct_landless.1.b
+		custom_tooltip = tct_landless.1.b.tt
+		hidden_effect = { tct_end_camp_effect = yes }
+	}
+}
+
+# The work from the contract tct_repair_work, saved as scope:tct_contract.
+tct_landless.2 = {
+	type = character_event
+	title = tct_landless.2.t
+	desc = tct_landless.2.desc
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	# The contract may have ended before the event arrives
+	trigger = {
+		exists = scope:tct_contract
+		any_character_active_contract = { this = scope:tct_contract }
+	}
+
+	# Do it well: uses up provisions, and a good steward rarely fails
+	option = {
+		name = tct_landless.2.a
+		domicile ?= { change_provisions = -100 }
+		random_list = {
+			50 = {
+				modifier = {
+					add = stewardship
+					always = yes
+				}
+				desc = tct_landless.2.success
+				scope:tct_contract = { complete_task_contract = success }
+			}
+			20 = {
+				desc = tct_landless.2.failure
+				scope:tct_contract = { complete_task_contract = failure }
+			}
+		}
+		ai_chance = { base = 75 }
+	}
+
+	# Do it cheaply
+	option = {
+		name = tct_landless.2.b
+		random_list = {
+			30 = {
+				desc = tct_landless.2.success
+				scope:tct_contract = { complete_task_contract = success }
+			}
+			70 = {
+				desc = tct_landless.2.failure
+				scope:tct_contract = { complete_task_contract = failure }
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+}

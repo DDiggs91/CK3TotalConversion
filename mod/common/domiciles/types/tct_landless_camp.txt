@@ -1,0 +1,76 @@
+﻿# The camp: a home that travels. All the art is vanilla's.
+tct_camp = {
+	allowed_for_character = {
+		government_has_flag = government_is_landless_adventurer
+	}
+
+	rename_window = primary_title
+	header = "gfx/interface/window_domiciles/domicile_header_background.dds"
+	frame = "gfx/interface/window_domiciles/domicile_frame.dds"
+	illustration = "gfx/interface/illustrations/event_scenes/ep3_camp_arid_terrain.dds"
+	icon = "gfx/interface/icons/flat_icons/flat_camp.dds"
+	map_pin_texture = "gfx/interface/icons/map_icons/map_icon_camp.dds"
+	map_pin_anchor = up
+	map_entity = "building_western_hunt_01_entity"
+
+	# The camp makes a real journey and uses up provisions on the way. Where it may
+	# go is decided by can_move_domicile in common/scripted_rules/tct_rules.txt.
+	provisions = yes
+	travel = yes
+	can_move_manually = yes
+	move_instantly = no
+
+	# One slot for each camp building apart from the main tent
+	base_external_slots = 2
+	domicile_building_slots = {
+		main_slot = {
+			slot_type = main
+			position = { 29% 4% }
+			size = { 28% 52% }
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/laamp_building_empty_slot_green.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_empty_slot_green_mask.png"
+			}
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/laamp_building_under_construction_pavillion.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_under_construction_pavillion_mask.png"
+			}
+		}
+		external_slot_1 = {
+			position = { 4% 18% }
+			size = { 20% 42% }
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/laamp_building_empty_slot_green_04.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_empty_slot_green_04_mask.png"
+			}
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/laamp_building_under_construction.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_under_construction_mask.png"
+			}
+		}
+		external_slot_2 = {
+			position = { 65% 10% }
+			size = { 20% 42% }
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/laamp_building_empty_slot_green_02.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_empty_slot_green_02_mask.png"
+			}
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/laamp_building_under_construction.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_under_construction_mask.png"
+			}
+		}
+	}
+
+	domicile_asset = {
+		background = "gfx/interface/window_domiciles/camp_terrain_green_bg.dds"
+		foreground = "gfx/interface/window_domiciles/camp_terrain_green_fg.dds"
+		ambience = "event:/DLC/EP3/SFX/Ambience/2D/Domicile/ep3_amb_2d_domicile_green_lands"
+	}
+}

@@ -1,0 +1,120 @@
+﻿# Each of these adds to one of the game's own on_actions.
+
+# root lost scope:title
+on_title_lost = {
+	on_actions = { tct_lost_all_land }
+}
+# root gained a title
+on_title_gain = {
+	on_actions = { tct_adventurer_settles }
+}
+# root finished or stopped a journey
+on_travel_plan_complete = {
+	on_actions = { tct_camp_arrives }
+}
+on_travel_plan_abort = {
+	on_actions = { tct_camp_arrives }
+}
+yearly_playable_pulse = {
+	on_actions = { tct_adventurer_year }
+}
+
+tct_lost_all_land = {
+	trigger = {
+		is_alive = yes
+		is_landed = no
+		scope:title = {
+			tier >= tier_county
+			is_landless_type_title = no
+		}
+		NOT = { government_has_flag = government_is_landless_adventurer }
+		NOT = { has_character_flag = tct_giving_up_land }
+	}
+	effect = {
+		# A player gets the camp right away and chooses in the event. Waiting for the
+		# answer first would risk a game over, because they rule nothing until then.
+		if = {
+			limit = { is_ai = no }
+			save_scope_as = tct_adventurer
+			# Titles with no land behind them, such as an empty kingdom
+			every_held_title = {
+				limit = { is_landless_type_title = no }
+				save_scope_as = tct_empty_title
+				scope:tct_adventurer = { destroy_title = scope:tct_empty_title }
+			}
+			tct_become_adventurer_effect = yes
+			trigger_event = tct_landless.1
+		}
+		else_if = {
+			limit = {
+				is_ruler = no
+				is_adult = yes
+			}
+			random = {
+				chance = 25
+				tct_become_adventurer_effect = yes
+			}
+		}
+	}
+}
+
+# An adventurer who gets land stops being one, however they got it.
+tct_adventurer_settles = {
+	trigger = {
+		is_landed = yes
+		any_held_title = { has_variable = tct_is_camp }
+	}
+	effect = {
+		tct_end_camp_effect = yes
+		if = {
+			limit = {
+				NOT = { has_government = tct_council_government }
+			}
+			change_government = tct_council_government
+		}
+		if = {
+			limit = {
+				NOT = { has_realm_law = tct_eldest_child_law }
+			}
+			add_realm_law = tct_eldest_child_law
+		}
+	}
+}
+
+tct_camp_arrives = {
+	trigger = {
+		government_has_flag = government_is_landless_adventurer
+		current_travel_plan ?= { is_travel_with_domicile = yes }
+	}
+	effect = {
+		tct_find_contracts_effect = yes
+		if = {
+			limit = { domicile.provisions <= 0 }
+			add_character_modifier = {
+				modifier = tct_hungry_camp_modifier
+				years = 1
+			}
+		}
+	}
+}
+
+tct_adventurer_year = {
+	trigger = { government_has_flag = government_is_landless_adventurer }
+	effect = {
+		tct_find_contracts_effect = yes
+		# The player accepts contracts in the interface. The computer needs script.
+		if = {
+			limit = { is_ai = yes }
+			save_scope_as = tct_adventurer
+			random_available_task_contract = {
+				limit = {
+					has_task_contract_type = tct_repair_work
+					save_temporary_scope_as = tct_offer
+					scope:tct_adventurer = { can_accept_task_contract = scope:tct_offer }
+				}
+				save_scope_as = tct_offer
+				scope:tct_adventurer = { accept_task_contract = scope:tct_offer }
+			}
+		}
+	}
+}

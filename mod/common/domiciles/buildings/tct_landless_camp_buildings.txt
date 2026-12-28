@@ -1,0 +1,52 @@
+﻿# A main building with no previous_building is built for free when the camp is made.
+tct_camp_main_tent = {
+	slot_type = main
+	construction_time = 1
+	allowed_domicile_types = { tct_camp }
+
+	character_modifier = { domicile_monthly_gold_add = 0.2 }
+	ai_value = { value = 1000 }
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_pavillion.dds"
+		texture = "gfx/interface/window_domiciles/laamp_building_pavillion_level_01.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_pavillion_level_01_mask.png"
+		soundeffect = "event:/DLC/EP3/SFX/UI/camp_buildings/ep3_ui_domicile_buildings_main_building"
+	}
+}
+
+tct_camp_supply_tent = {
+	construction_time = 180
+	allowed_domicile_types = { tct_camp }
+
+	cost = { gold = 50 }
+	refund = { gold = 25 }
+
+	character_modifier = { provisions_capacity_add = 500 }
+	ai_value = { value = 100 }
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_supply_tent.dds"
+		texture = "gfx/interface/window_domiciles/laamp_building_supply_tent.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_supply_tent_mask.png"
+		soundeffect = "event:/DLC/EP3/SFX/UI/camp_buildings/ep3_ui_domicile_buildings_supply_tent"
+	}
+}
+
+tct_camp_fire = {
+	construction_time = 180
+	allowed_domicile_types = { tct_camp }
+
+	cost = { gold = 50 }
+	refund = { gold = 25 }
+
+	character_modifier = { knight_limit = 1 }
+	ai_value = { value = 100 }
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_campfire.dds"
+		texture = "gfx/interface/window_domiciles/laamp_building_roaring_campfire.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_roaring_campfire_mask.png"
+		soundeffect = "event:/DLC/EP3/SFX/UI/camp_buildings/ep3_ui_domicile_buildings_campfire"
+	}
+}

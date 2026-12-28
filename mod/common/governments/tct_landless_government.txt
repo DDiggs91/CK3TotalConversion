@@ -1,0 +1,45 @@
+﻿# The game's code looks this ID up by name, so it can't start with tct_.
+landless_adventurer_government = {
+	government_rules = {
+		create_cadet_branches = yes
+		rulers_should_have_dynasty = yes
+		court_generate_spouses = no
+		# Without this, a player with no land gets a game over
+		landless_playable = yes
+		allow_out_of_realm_inheritance = yes
+		# The heir to a camp gets this government too
+		use_as_base_on_landed = yes
+		use_title_tier_modifiers = no
+		legitimacy = no
+	}
+
+	mechanic_type = landless_adventurer
+	is_mechanic_type_default = yes
+
+	# The ruler gets this domicile along with the government
+	domicile_type = tct_camp
+	court_generate_commanders = no
+
+	# Camp titles are duchies. See tct_become_adventurer_effect.
+	can_get_government = {
+		any_held_title = {
+			title_tier = duchy
+			is_landless_type_title = yes
+		}
+	}
+
+	valid_holdings = { castle_holding city_holding church_holding }
+
+	ai = {
+		use_goals = no
+		use_legends = no
+	}
+
+	# Vanilla's names. Our own script looks for the first one.
+	flags = {
+		government_is_landless_adventurer
+		cannot_be_vassal_or_liege
+	}
+
+	color = { 160 160 160 }
+}
