@@ -2,7 +2,7 @@
 
 Professional soldiers. The examples are spearmen who are strong on high ground, and riders whom the spearmen counter.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

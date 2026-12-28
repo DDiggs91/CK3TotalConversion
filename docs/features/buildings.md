@@ -2,7 +2,7 @@
 
 Buildings stand in districts, and districts stand in holdings. The example is a craft district with a workshop that has two levels.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

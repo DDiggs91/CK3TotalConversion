@@ -2,7 +2,7 @@
 
 The entry in the New Game screen. The example is one bookmark that starts on 1000.1.1.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

@@ -2,7 +2,7 @@
 
 An event that a ruler plans, pays for and invites guests to. The example is a fair at the ruler's capital.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

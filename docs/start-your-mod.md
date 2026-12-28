@@ -2,7 +2,7 @@
 
 How to turn this template into your mod.
 
-**Status: the template's content is still in draft and has not been loaded in the game.** The steps below have been checked only with the file checker.
+**Status: the template loads in the game (1.21.2).** The steps below for renaming and replacing its content have been checked only with the file checker.
 
 ## 1. Set up
 

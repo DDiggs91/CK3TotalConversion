@@ -41,6 +41,8 @@
 - Tests use the game's own scripted test format, which is documented in `vanilla/game/tests/_tests.info`. They go in `mod/tests/`.
 - The in-game command `scripted_tests tct_` runs only ours.
 - ck3-tiger skips the tests folder, so `tools/check.py` rewrites the tests into a form it can read. Problems are reported at their line in the test file. This finds wrong names, but it does not run the tests.
+- `python3 tools/try_mod.py --only tests` runs them in the game and names the ones that failed.
+- The game logs only failures. `tct_last_test_must_fail` fails on purpose, to prove that the tests ran to the end. Keep its file last.
 
 ## Comments
 

@@ -1,6 +1,6 @@
 # Map
 
-**Status: drafted. It passes our file checks but has never been loaded in the game, and its test has not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 The example world is one continent with 36 baronies, 8 sea zones, a lake, a river and an impassable mountain ridge. Three kingdoms of four counties each make up one empire.
 

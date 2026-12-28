@@ -4,9 +4,7 @@ This repo is a template for total conversion mods for Crusader Kings III. Its re
 
 **Read first:** [PLAN.md](PLAN.md) for scope, decisions and the current phase, then [docs/conventions.md](docs/conventions.md).
 
-**Current phase:** Phase 2 (the bridge). The bridge can launch the game, jump into a running game, and fetch logs and screenshots. Console commands and unattended runs are still being proven.
-
-Drafts of the map and every feature are on the branch `realm-and-gameplay`, which includes `first-map` and `people-and-society`. The branch `clear-vanilla` builds on it and also removes vanilla's content. They pass the file checks but have never been loaded in the game. Load them in that order, and merge each one only after it loads.
+**Current phase:** end of iteration 1. The mod loads and runs in 1.21.2, and its scripted tests pass. Still to do: a 50-year unattended run, and the errors that vanilla's leftover art scripts log. [docs/vanilla-removal.md](docs/vanilla-removal.md) lists what the game needs or crashes without.
 
 ## Looking things up
 

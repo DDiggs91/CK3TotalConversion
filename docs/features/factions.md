@@ -2,7 +2,7 @@
 
 Vassals who dislike their liege join forces. Once they are strong enough, they send a demand. In the example they want to leave the realm, and a refusal starts a war.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

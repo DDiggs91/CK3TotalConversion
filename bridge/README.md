@@ -70,9 +70,11 @@ An error can be ours without naming our files, for example when we removed somet
 python3 tools/try_mod.py
 ```
 
-This loads the game's files, then plays as a ruler, then runs our scripted tests. After each step it closes the game and sorts the errors. It stops at the first crash or freeze and still fetches the logs and a picture. Expect about 25 minutes, or less with a smaller `--minutes`. Use `--only history` for the quickest check.
+This loads the game's files, then plays as a ruler, then runs our scripted tests. After each step it closes the game and sorts the errors. It stops at the first crash or freeze and still fetches the logs and a picture. Expect about 10 minutes. Use `--only history` for the quickest check.
 
-Tried with a stand-in for the game, not with CK3 itself yet.
+Each step takes about a minute on a fast PC. If yours needs longer to load, raise `--minutes`.
+
+**The game freezes after running scripted tests.** This happens in 1.21.2 even with a single simple test. The results are already in the log by then, so `try_mod.py` reads them and closes the game.
 
 ### When the game does not load
 

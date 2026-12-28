@@ -2,7 +2,7 @@
 
 The hierarchy of empires, kingdoms, duchies, counties and baronies. The example has one empire, three kingdoms, six duchies, twelve counties and 36 baronies.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

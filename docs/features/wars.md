@@ -2,7 +2,7 @@
 
 A casus belli is a reason for war. It says who can be attacked, for what, and what happens at the end. The example lets a ruler conquer a neighbouring county. A second one, for vassals who want to leave a realm, is explained in [Factions](factions.md).
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

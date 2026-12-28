@@ -2,7 +2,7 @@
 
 People who have no land move between courts. They live in a pool of characters attached to each area, visit a ruler as guests, and leave again. These files say who is created, who visits and where people go.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

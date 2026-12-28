@@ -2,7 +2,7 @@
 
 Laws are rules a ruler sets for the whole realm. Contracts set what each vassal owes. The examples are two ways to inherit, one gender law, one army law and one contract with three levels.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

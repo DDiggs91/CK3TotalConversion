@@ -1,8 +1,8 @@
 # Removing vanilla content
 
-What can be removed from vanilla, and what has to stay. **Status: desk research for 1.21.2. None of it has been tested in the game yet.**
+What can be removed from vanilla, and what has to stay. **Status: the template loads and runs in 1.21.2 with everything below removed.** The numbers in the tables come from desk research.
 
-It comes from two sources, and each misses things the other finds:
+The desk research comes from two sources, and each misses things the other finds:
 
 - **Simulated removals** with `tools/simulate_removal.py`, which counts broken references between files. It cannot see what the game's own code needs. For example, removing `common/guest_system` breaks no references, but vanilla's notes say the code requires it.
 - **Vanilla's own comments**, such as "used in code, do not remove". Developers don't mark everything, so that list is incomplete.
@@ -53,7 +53,7 @@ With all of `common` except its settings removed, the interface files have about
 
 ## How the template does it
 
-**Status: set up and passes the file checks. Not loaded in the game yet.**
+**Status: loads and runs in the game (1.21.2).**
 
 - [tools/vanilla-keep.txt](../tools/vanilla-keep.txt) lists the folders we keep. It is the current list, and differs a little from the research above.
 - `python3 tools/clear_vanilla.py` writes a `replace_path` line to `mod/descriptor.mod` for every other folder in `common`, `events` and `history`. Run it after changing the list, and after every game update.
@@ -67,7 +67,28 @@ With all of `common` except its settings removed, the interface files have about
 
 **If the game does not start,** `python3 tools/find_folder.py` finds the folder it needs by trying again through the [bridge](../bridge/README.md). To keep folders by hand for one run, use `python3 tools/clear_vanilla.py --keep common/traits common/laws`, and run it again without `--keep` afterwards.
 
-With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. Only the game can show which of them matter.
+With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. The game itself logs about 19,500 errors while loading. None names our files. Nearly all come from vanilla's scripts for portraits, coats of arms, illustrations and event backgrounds, which mention cultures, faiths and governments that are gone. The world still loads, and people still have clothes and faces.
+
+**Vanilla's history and landed titles must go together with the map.** With only the map replaced, the game crashes, because vanilla's history names titles that no longer exist.
+
+## What the game crashes or breaks without
+
+We found each of these by loading the game. Most give no useful error.
+
+| Missing | What happens |
+|---|---|
+| A type in `common/spiritual_fulfillment` with no `religions` list | Crash as soon as play starts, once a character has a trait their faith calls a virtue or a sin |
+| Any epidemic type | The graphics card reports "Failed creating buffer" |
+| A main district for each holding | Errors for every holding |
+| Your government's name in the define `NGovernment.GOVERNMENT_TYPES` | The game does not accept the government |
+| Modifiers named `dungeon` and `house_arrest` | `imprison` fails |
+| `common/trigger_localization` and `common/effect_localization` | Tooltips show "BUG: missing localization", so we keep both |
+
+Some rules are easy to break when writing your own version:
+
+- Do not use `join_era` for a culture's first era. It has it already.
+- A succession law that divides titles can't have `can_title_have`.
+- In `run_interaction`, `send_threshold` must be lower than `execute_threshold`, such as `decline` and `accept`.
 
 ## Easiest to remove
 

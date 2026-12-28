@@ -2,7 +2,7 @@
 
 The entries in the menu you get by right-clicking a character. Wars and the friendly visit scheme use interactions too, and have their own pages.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

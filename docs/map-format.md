@@ -1,6 +1,6 @@
 # Map file formats
 
-What we have worked out about CK3's map files, from the game files for 1.21.2. **Our own files have not been loaded in the game yet.** Points that still need a test in the game are listed at the end.
+What we have worked out about CK3's map files, from the game files for 1.21.2. Our own map loads in the game. What that proved, and what is still open, is at the end.
 
 ## Files in `map_data/`
 
@@ -57,8 +57,14 @@ These still show vanilla's continents until they are replaced: `flat_maps/flatma
 
 `detail_index.tga` and `detail_intensity.tga` are the size of `provinces.png`. Each pixel can mix up to four textures, one in each colour channel. The index is the texture's position in `materials.settings`, counting from 0, and 255 means unused. The intensities of a pixel add up to 255. Rows are stored from the bottom up.
 
-## Still to test in the game
+## Seen in the game (1.21.2)
 
-- That it loads our packed files, and the smallest map size it accepts.
-- Whether `positions.txt` and `nodes.dat` can be left out.
-- What happens when the terrain textures and object positions are missing.
+- Our map loads with our own packed height files.
+- `nodes.dat` is not needed.
+- The road shapes in `gfx/map/spline_network/` can be an empty network. Vanilla's own would draw its roads on our map.
+- `player_stack_locators.txt` and `combat_locators.txt` need an entry for province 0, which vanilla's files also have.
+
+## Still open
+
+- Whether `positions.txt` can be left out, and the smallest map size the game accepts.
+- The dark surround of the map covers a strip along our northern coast. `SURROUND_MAP_INNER_RECT` is the likely cause.

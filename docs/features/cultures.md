@@ -2,7 +2,7 @@
 
 The example has three cultures. Two share a heritage and language, and one is unrelated.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

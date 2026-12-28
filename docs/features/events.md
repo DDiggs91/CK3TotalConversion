@@ -2,7 +2,7 @@
 
 Pop-ups that tell a story and offer choices. The example asks what to do with a good harvest.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

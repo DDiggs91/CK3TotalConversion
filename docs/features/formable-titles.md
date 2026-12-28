@@ -2,7 +2,7 @@
 
 A title that nobody holds at the start, and a decision that creates it. The example is an empire for a ruler who controls two of the three kingdoms.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

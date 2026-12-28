@@ -2,7 +2,7 @@
 
 Actions a ruler can take from the decisions list. The example costs gold and gives piety and a trait.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

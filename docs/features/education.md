@@ -2,7 +2,7 @@
 
 What a character learned as a child. The example has two kinds, crafts and war, with two levels each.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

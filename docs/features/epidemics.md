@@ -2,7 +2,7 @@
 
 Diseases that start in one barony and spread across the map, making people ill and hurting the counties they reach. The example is a mild fever, with a physician who treats it and an infirmary that keeps it down.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 This is an iteration 2 feature in the [plan](../../PLAN.md).
 

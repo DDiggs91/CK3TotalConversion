@@ -2,7 +2,7 @@
 
 How a ruler governs. The example is close to feudalism, with more vassals, less prestige and an extra council seat.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

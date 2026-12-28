@@ -2,7 +2,7 @@
 
 A starting point for total conversion mods for Crusader Kings III, for modders who have already made a small mod and for the AI agents working with them. It aims to have one small, documented, working example of each feature a total conversion needs.
 
-**Status: early development.** The mod is still empty. [PLAN.md](PLAN.md) shows what is coming and in what order.
+**Status: it runs, but it is not finished.** The game loads our small continent, you can play a ruler, and the tests pass. We have not yet let it run for 50 years, and vanilla's leftover art scripts still fill the error log. See [the feature list](docs/README.md) and the [plan](PLAN.md).
 
 Targets CK3 1.21.2, with the DLC that adds game systems.
 

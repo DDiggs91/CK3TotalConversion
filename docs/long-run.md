@@ -2,7 +2,7 @@
 
 A world can load without errors and still die out. Rulers have no children, wars never end, or nobody earns any gold. This page says what the game does by itself, and what a total conversion must add.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.** We worked it out from vanilla's files, so the "by itself" column is what those files suggest, not something we have seen.
+**Status: the template loads and its tests pass in the game (1.21.2), but nobody has let it run for 50 years yet.** We worked this page out from vanilla's files, so the "by itself" column is what those files suggest, not something we have seen.
 
 ## What the game does by itself, and what it needs from you
 
