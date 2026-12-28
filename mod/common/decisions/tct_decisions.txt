@@ -1,0 +1,109 @@
+﻿# An everyday decision: pay a price, get an effect, wait before doing it again.
+tct_pilgrim_road_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	desc = tct_pilgrim_road_decision_desc
+	selection_tooltip = tct_pilgrim_road_decision_tooltip
+
+	ai_check_interval = 60
+	cooldown = { years = 10 }
+
+	is_shown = {
+		is_ruler = yes
+		is_landed = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = { gold = 50 }
+
+	effect = {
+		add_piety = 100
+		if = {
+			limit = {
+				NOT = { has_trait = tct_traveler }
+			}
+			add_trait = tct_traveler
+		}
+		else = {
+			add_trait_xp = {
+				trait = tct_traveler
+				value = 25
+			}
+		}
+	}
+
+	ai_potential = { always = yes }
+	ai_will_do = { base = 25 }
+}
+
+# A formable title. The empire exists in common/landed_titles with no holder until
+# someone takes this decision or creates it in the usual way.
+tct_form_empire_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds"
+	}
+	decision_group_type = major
+	desc = tct_form_empire_decision_desc
+	selection_tooltip = tct_form_empire_decision_tooltip
+
+	ai_check_interval = 60
+
+	is_shown = {
+		is_ruler = yes
+		is_independent_ruler = yes
+		highest_held_title_tier = tier_kingdom
+		title:e_tct_example = { NOT = { exists = holder } }
+	}
+
+	is_valid = {
+		prestige_level >= 2
+		custom_tooltip = {
+			text = tct_form_empire_two_kingdoms_tt
+			OR = {
+				AND = {
+					completely_controls = title:k_tct_north
+					completely_controls = title:k_tct_south
+				}
+				AND = {
+					completely_controls = title:k_tct_north
+					completely_controls = title:k_tct_east
+				}
+				AND = {
+					completely_controls = title:k_tct_south
+					completely_controls = title:k_tct_east
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = { gold = 300 }
+
+	effect = {
+		save_scope_as = founder
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:e_tct_example = {
+			change_title_holder = {
+				holder = scope:founder
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		add_prestige = 1000
+	}
+
+	ai_potential = { highest_held_title_tier = tier_kingdom }
+	ai_will_do = { base = 100 }
+}

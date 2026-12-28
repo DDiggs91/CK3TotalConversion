@@ -1,0 +1,27 @@
+﻿# Every council position needs a default task.
+tct_task_oversee_works = {
+	default_task = yes
+	position = councillor_tct_builder
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+	skill = stewardship
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_increase_prosperity_county.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	# For the ruler. It grows with the councillor's skill.
+	council_owner_modifier = {
+		name = tct_task_oversee_works_modifier
+		build_gold_cost = -0.01
+		scale = {
+			value = scope:councillor.stewardship
+			max = 20
+		}
+	}
+
+	ai_will_do = { value = 100 }
+}

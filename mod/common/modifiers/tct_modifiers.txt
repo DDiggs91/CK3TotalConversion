@@ -1,0 +1,9 @@
+﻿tct_good_harvest_modifier = {
+	icon = economy_positive
+	domain_tax_mult = 0.1
+}
+
+tct_shared_harvest_modifier = {
+	icon = social_positive
+	character_capital_popular_opinion_add = 10
+}

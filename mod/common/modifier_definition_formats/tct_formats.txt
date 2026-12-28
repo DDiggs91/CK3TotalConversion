@@ -1,0 +1,9 @@
+﻿# How the game writes the modifiers that it makes from our own content.
+monthly_tct_craft_lifestyle_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+tct_craft_lifestyle_xp_gain_add = {
+	decimals = 0
+}

@@ -7,11 +7,14 @@ Exit codes: 0 = all passed, 1 = problems found, 2 = some checks could not run.
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import cache_vanilla
+from check_scripted_tests import as_scripted_effects
 
 REPO = Path(__file__).resolve().parent.parent
 VANILLA = REPO / "vanilla"
@@ -80,6 +83,29 @@ def run_tiger(mod: Path, vanilla: Path) -> list[str]:
     return problems
 
 
+def run_tiger_with_tests(mod: Path, vanilla: Path) -> list[str]:
+    """Run ck3-tiger on a copy of the mod that also has the scripted tests as effects."""
+    tests = sorted((mod / "tests").glob("*.txt"))
+    if not tests:
+        return run_tiger(mod, vanilla)
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder) / "mod"
+        shutil.copytree(mod, copy)
+        effects = copy / "common/scripted_effects"
+        effects.mkdir(parents=True, exist_ok=True)
+        for test in tests:
+            text = as_scripted_effects(test.read_text(encoding="utf-8-sig"))
+            (effects / f"scripted_test_{test.name}").write_text(text, encoding="utf-8-sig")
+        problems = run_tiger(copy, vanilla)
+    copied = "common/scripted_effects/scripted_test_"
+    return [
+        problem.replace(copied, "tests/")
+        for problem in problems
+        # Rewriting a test changes its layout, which sets off this style warning.
+        if not (problem.startswith(copied) and "(brace-placement)" in problem)
+    ]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mod", type=Path, default=REPO / "mod", help="mod folder to check")
@@ -111,7 +137,7 @@ def main() -> int:
             vanilla = cache_vanilla.CACHE
         else:
             print("Reading vanilla/ directly, which is slow. Run tools/cache_vanilla.py to speed this up.")
-        report("ck3-tiger", run_tiger(mod, vanilla))
+        report("ck3-tiger", run_tiger_with_tests(mod, vanilla))
 
     return 1 if failed else 2 if incomplete else 0
 

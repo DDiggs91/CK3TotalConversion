@@ -1,0 +1,38 @@
+﻿# Two levels of one building, and the main building of the district it stands in.
+tct_workshop_1 = {
+	type_icon = "district_buildings/guild_district.dds"
+	construction_time = 365
+	cost = { gold = 100 }
+
+	province_modifier = {
+		artisan_tax_mult = 0.05
+	}
+
+	next_building = tct_workshop_2
+	ai_value = { base = 10 }
+}
+
+tct_workshop_2 = {
+	type_icon = "district_buildings/guild_district.dds"
+	construction_time = 365
+	cost = { gold = 200 }
+
+	province_modifier = {
+		artisan_tax_mult = 0.1
+	}
+
+	ai_value = { base = 10 }
+}
+
+tct_craft_hall_1 = {
+	type_icon = "district_buildings/guild_district.dds"
+	construction_time = 365
+	cost = { gold = 150 }
+
+	province_modifier = {
+		# Room for tct_workshop_1
+		building_slots_for_host_district = 1
+	}
+
+	ai_value = { base = 10 }
+}

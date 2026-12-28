@@ -1,0 +1,28 @@
+﻿# An extra seat on the council, only for rulers whose government has our flag.
+councillor_tct_builder = {
+	skill = stewardship
+	name = councillor_tct_builder
+	tooltip = councillor_tct_builder_desc
+
+	valid_position = {
+		government_has_flag = tct_government_has_builder
+	}
+
+	valid_character = {
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	}
+
+	# For the person holding the seat
+	modifier = {
+		monthly_prestige = 0.2
+	}
+
+	portrait_animation = steward
+
+	barbershop_data = {
+		position = { 1268.0 172.0 }
+		click_to_front = no
+	}
+}

@@ -1,0 +1,5 @@
+﻿tct_craft_lifestyle = {
+	xp_per_level = 1000
+	base_xp_gain = 20
+	icon = stewardship_lifestyle
+}

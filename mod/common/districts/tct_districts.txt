@@ -1,0 +1,12 @@
+﻿# Buildings stand in districts, and districts stand in holdings. Our copy of
+# common/holdings/00_holdings.txt lets castles and cities build this one.
+tct_craft_district = {
+	primary_building = tct_craft_hall_1
+	buildings = { tct_workshop_1 }
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/courtyard.dds"
+	}
+
+	can_be_replaced = yes
+}

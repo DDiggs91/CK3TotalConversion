@@ -1,0 +1,78 @@
+﻿# A simple scheme with no agents. It starts from tct_friendly_visit_interaction and
+# ends in one of the events in events/tct_visit_events.txt.
+tct_friendly_visit = {
+	skill = diplomacy
+	category = personal
+	target_type = character
+	icon = icon_scheme_sway
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	desc = tct_friendly_visit_desc_general
+	success_desc = "tct_friendly_visit_success_desc"
+
+	is_basic = yes
+	is_secret = no
+	uses_resistance = no
+
+	# How long it takes, in days, and how much each point of skill shortens it
+	base_progress_goal = 180
+	speed_per_skill_point = -2
+	spymaster_speed_per_skill_point = 0
+	base_maximum_success = 95
+	minimum_success = 5
+	cooldown = { years = 5 }
+
+	allow = {
+		is_adult = yes
+		is_imprisoned = no
+		scope:target = {
+			is_adult = yes
+			is_imprisoned = no
+		}
+	}
+
+	valid = {
+		is_incapable = no
+		scope:target = { is_alive = yes }
+		NOT = { is_at_war_with = scope:target }
+	}
+
+	odds_prediction = {
+		value = 40
+		add = {
+			value = scope:owner.diplomacy
+			multiply = 2
+		}
+	}
+
+	base_success_chance = {
+		base = 40
+		modifier = {
+			add = {
+				value = scope:owner.diplomacy
+				multiply = 2
+			}
+			desc = SCHEME_YOUR_DIPLOMACY
+		}
+	}
+
+	on_phase_completed = {
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			save_scope_value_as = {
+				name = tct_visit_success
+				value = yes
+			}
+		}
+		if = {
+			limit = { exists = scope:tct_visit_success }
+			scope:owner = { trigger_event = tct_visit.1 }
+		}
+		else = {
+			scope:owner = { trigger_event = tct_visit.2 }
+		}
+		scope:scheme = { end_scheme = yes }
+	}
+}

@@ -4,6 +4,17 @@
 	culture = tct_northern
 	faith = tct_sun_faith
 	holding = castle_holding
+
+	# Start with our example district and a building in it
+	990.1.1 = {
+		districts = {
+			district = {
+				type = tct_craft_district
+				level = 1
+				buildings = { tct_workshop_1 }
+			}
+		}
+	}
 }
 2 = {
 	holding = city_holding

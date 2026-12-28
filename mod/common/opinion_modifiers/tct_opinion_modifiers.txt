@@ -1,0 +1,5 @@
+﻿tct_friendly_visit_opinion = {
+	opinion = 25
+	years = 10
+	decaying = yes
+}

@@ -1,7 +1,10 @@
 ﻿# Who holds what at the start of the game. The empire has no holder, so it does not
 # exist until someone forms it.
 k_tct_north = {
-	990.1.1 = { holder = tct0001 }
+	990.1.1 = {
+		holder = tct0001
+		government = tct_council_government
+	}
 }
 
 c_tct_frost = {
@@ -16,6 +19,7 @@ c_tct_harbour = {
 	990.1.1 = {
 		holder = tct0004
 		liege = k_tct_north
+		government = tct_council_government
 	}
 }
 
@@ -23,11 +27,15 @@ c_tct_ridge = {
 	990.1.1 = {
 		holder = tct0005
 		liege = k_tct_north
+		government = tct_council_government
 	}
 }
 
 k_tct_south = {
-	990.1.1 = { holder = tct0006 }
+	990.1.1 = {
+		holder = tct0006
+		government = tct_council_government
+	}
 }
 
 c_tct_marsh = {
@@ -42,6 +50,7 @@ c_tct_river = {
 	990.1.1 = {
 		holder = tct0009
 		liege = k_tct_south
+		government = tct_council_government
 	}
 }
 
@@ -49,11 +58,15 @@ c_tct_vale = {
 	990.1.1 = {
 		holder = tct0010
 		liege = k_tct_south
+		government = tct_council_government
 	}
 }
 
 k_tct_east = {
-	990.1.1 = { holder = tct0011 }
+	990.1.1 = {
+		holder = tct0011
+		government = tct_council_government
+	}
 }
 
 c_tct_lake = {
@@ -68,6 +81,7 @@ c_tct_dune = {
 	990.1.1 = {
 		holder = tct0014
 		liege = k_tct_east
+		government = tct_council_government
 	}
 }
 
@@ -75,5 +89,6 @@ c_tct_coast = {
 	990.1.1 = {
 		holder = tct0015
 		liege = k_tct_east
+		government = tct_council_government
 	}
 }

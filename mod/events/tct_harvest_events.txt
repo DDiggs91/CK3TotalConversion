@@ -1,0 +1,41 @@
+﻿namespace = tct_harvest
+
+# Fired by tct_yearly in common/on_action/tct_on_actions.txt.
+tct_harvest.1 = {
+	type = character_event
+	title = tct_harvest.1.t
+	desc = tct_harvest.1.desc
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+
+	trigger = {
+		is_available_adult = yes
+		is_landed = yes
+	}
+
+	cooldown = { years = 5 }
+
+	# Sell the grain
+	option = {
+		name = tct_harvest.1.a
+		add_character_modifier = {
+			modifier = tct_good_harvest_modifier
+			years = 5
+		}
+		ai_chance = { base = 50 }
+	}
+
+	# Share it
+	option = {
+		name = tct_harvest.1.b
+		add_character_modifier = {
+			modifier = tct_shared_harvest_modifier
+			years = 5
+		}
+		ai_chance = { base = 50 }
+	}
+}

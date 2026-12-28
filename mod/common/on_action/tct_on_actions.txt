@@ -1,0 +1,12 @@
+﻿# The game runs yearly_playable_pulse once a year for every count or higher. Listing
+# our own on_action here adds to vanilla's list and does not replace it.
+yearly_playable_pulse = {
+	on_actions = { tct_yearly }
+}
+
+tct_yearly = {
+	random_events = {
+		chance_to_happen = 25
+		100 = tct_harvest.1
+	}
+}

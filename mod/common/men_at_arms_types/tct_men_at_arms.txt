@@ -1,0 +1,31 @@
+﻿tct_spearmen = {
+	# The base type decides which modifiers apply and what counters it
+	type = pikemen
+	icon = pikemen
+
+	damage = 20
+	toughness = 25
+	pursuit = 0
+	screen = 0
+
+	terrain_bonus = {
+		hills = { toughness = 8 }
+		mountains = { toughness = 10 }
+	}
+
+	counters = {
+		light_cavalry = 1
+		heavy_cavalry = 1
+	}
+
+	can_recruit = {
+		culture = { has_innovation = tct_innovation_drill }
+	}
+
+	buy_cost = { gold = 60 }
+	low_maintenance_cost = { gold = 0.3 }
+	high_maintenance_cost = { gold = 1 }
+
+	stack = 100
+	ai_quality = { value = 10 }
+}

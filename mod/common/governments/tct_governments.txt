@@ -1,0 +1,39 @@
+﻿# A government for landed rulers, close to feudalism. "mechanic_type" picks which of
+# the game's built-in rule sets it uses. The flags are vanilla's: its rules look for
+# them by name, so they switch features on.
+tct_council_government = {
+	government_rules = {
+		create_cadet_branches = yes
+		rulers_should_have_dynasty = yes
+		dynasty_named_realms = yes
+		legitimacy = yes
+	}
+
+	mechanic_type = feudal
+	royal_court = any
+
+	primary_holding = castle_holding
+	required_county_holdings = { castle_holding city_holding church_holding }
+
+	vassal_contract_group = feudal_vassal
+
+	flags = {
+		government_is_feudal
+		government_is_settled
+		government_is_settled_non_tribal
+		government_uses_crown_authority
+		government_uses_domain_limit
+		government_uses_legitimacy
+		government_uses_royal_court
+		# Our own flag, which makes the council position below available
+		tct_government_has_builder
+	}
+
+	# What sets it apart from feudalism
+	character_modifier = {
+		vassal_limit = 10
+		monthly_prestige_gain_mult = -0.1
+	}
+
+	color = { 90 150 160 }
+}

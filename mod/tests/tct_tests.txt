@@ -1,0 +1,250 @@
+﻿# One or more tests for each feature. Run them in the game with: scripted_tests tct_
+# They change the game they run in, so use a new game each time.
+
+### World
+
+tct_titles_kingdom_has_holder = {
+	title_target = k_tct_north
+	assert = {
+		holder ?= character:tct0001
+	}
+}
+
+tct_titles_barony_is_on_the_map = {
+	title_target = b_tct_frost_1
+	assert = {
+		exists = title_province
+		title_province = province:1
+	}
+}
+
+tct_history_vassal_serves_king = {
+	character_target = tct0004
+	assert = {
+		has_title = title:c_tct_harbour
+		liege = character:tct0001
+	}
+}
+
+tct_history_province_culture_and_faith = {
+	title_target = c_tct_dune
+	assert = {
+		culture = culture:tct_eastern
+		faith = faith:tct_moon_faith
+	}
+}
+
+tct_map_terrain_is_set = {
+	title_target = b_tct_frost_2
+	assert = {
+		title_province = { terrain = taiga }
+	}
+}
+
+### People
+
+tct_characters_family_is_linked = {
+	character_target = tct0003
+	assert = {
+		father = character:tct0001
+		mother = character:tct0002
+	}
+}
+
+tct_dynasties_child_shares_dynasty = {
+	character_target = tct0003
+	assert = {
+		dynasty = dynasty:tct_dynasty_harper
+		dynasty = character:tct0001.dynasty
+	}
+}
+
+tct_traits_brave_adds_and_removes = {
+	character_target = tct0003
+	effect = {
+		if = {
+			limit = { has_trait = tct_brave }
+			remove_trait = tct_brave
+		}
+		if = {
+			limit = { has_trait = tct_timid }
+			remove_trait = tct_timid
+		}
+	}
+	assert = {
+		NOT = { has_trait = tct_brave }
+	}
+	effect = { add_trait = tct_brave }
+	expect = { has_trait = tct_brave }
+}
+
+tct_traits_traveler_gains_experience = {
+	character_target = tct0002
+	effect = {
+		add_trait = tct_traveler
+		add_trait_xp = {
+			trait = tct_traveler
+			value = 60
+		}
+	}
+	expect = {
+		has_trait_xp = {
+			trait = tct_traveler
+			value >= 50
+		}
+	}
+}
+
+### Society
+
+tct_cultures_north_has_our_traits = {
+	character_target = tct0001
+	assert = {
+		culture = culture:tct_northern
+		culture = {
+			has_cultural_pillar = tct_heritage_coastal
+			has_cultural_tradition = tct_tradition_sailors
+			has_innovation = tct_innovation_ploughs
+		}
+	}
+}
+
+tct_religions_faith_has_our_tenets = {
+	character_target = tct0001
+	assert = {
+		faith = faith:tct_sun_faith
+		rite = { rite_has_tenet = tct_tenet_charity }
+	}
+}
+
+tct_governments_king_has_ours = {
+	character_target = tct0001
+	assert = {
+		has_government = tct_council_government
+		government_has_flag = tct_government_has_builder
+	}
+}
+
+### Realm
+
+# The district and its workshop come from history/provinces/tct_provinces.txt.
+tct_buildings_district_and_workshop_exist = {
+	title_target = b_tct_frost_1
+	assert = {
+		title_province = {
+			has_holding_type = castle_holding
+			province_has_district = tct_craft_district
+			any_built_regular_district = { has_building = tct_workshop_1 }
+		}
+	}
+}
+
+tct_men_at_arms_spearmen_can_be_created = {
+	character_target = tct0011
+	effect = {
+		create_maa_regiment = {
+			type = tct_spearmen
+			check_can_recruit = yes
+			size = 1
+		}
+	}
+	expect = {
+		number_maa_regiments_of_type = {
+			target = tct_spearmen
+			value >= 1
+		}
+	}
+}
+
+tct_council_builder_can_be_appointed = {
+	character_target = tct0001
+	target = {
+		flag = builder
+		character_target = tct0002
+	}
+	effect = {
+		assign_councillor_type = {
+			type = councillor_tct_builder
+			target = scope:builder
+			remove_existing_councillor = yes
+		}
+	}
+	expect = {
+		scope:builder = { has_council_position = councillor_tct_builder }
+	}
+}
+
+### Gameplay
+
+tct_events_harvest_modifier_applies = {
+	character_target = tct0006
+	effect = {
+		add_character_modifier = {
+			modifier = tct_good_harvest_modifier
+			years = 5
+		}
+	}
+	expect = { has_character_modifier = tct_good_harvest_modifier }
+}
+
+tct_decisions_pilgrim_road_is_available = {
+	character_target = tct0006
+	effect = { add_gold = 200 }
+	expect = { can_execute_decision = tct_pilgrim_road_decision }
+}
+
+# The decision itself cannot be run from a test, so this repeats its main effect.
+tct_formable_empire_can_be_created = {
+	character_target = tct0006
+	assert = {
+		title:e_tct_example = { NOT = { exists = holder } }
+		NOT = { can_execute_decision = tct_form_empire_decision }
+	}
+	effect = {
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:e_tct_example = {
+			change_title_holder = {
+				holder = root
+				change = scope:title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+	}
+	expect = { has_title = title:e_tct_example }
+}
+
+tct_schemes_friendly_visit_can_start = {
+	character_target = tct0001
+	target = {
+		flag = host
+		character_target = tct0004
+	}
+	effect = {
+		start_scheme = {
+			type = tct_friendly_visit
+			target_character = scope:host
+		}
+	}
+	expect = {
+		any_scheme = {
+			scheme_type = tct_friendly_visit
+			scheme_target_character = scope:host
+		}
+	}
+}
+
+tct_lifestyles_focus_and_perk = {
+	character_target = tct0001
+	effect = {
+		set_focus = tct_craft_focus
+		add_perk = tct_careful_planner_perk
+	}
+	expect = {
+		has_focus = tct_craft_focus
+		has_perk = tct_careful_planner_perk
+	}
+}

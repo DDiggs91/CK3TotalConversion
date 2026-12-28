@@ -1,0 +1,45 @@
+﻿namespace = tct_visit
+
+# The two possible ends of the friendly visit scheme.
+tct_visit.1 = {
+	type = character_event
+	title = tct_visit.1.t
+	desc = tct_visit.1.desc
+	theme = friendly
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:target
+		animation = happiness
+	}
+
+	option = {
+		name = tct_visit.1.a
+		scope:target = {
+			add_opinion = {
+				target = root
+				modifier = tct_friendly_visit_opinion
+			}
+		}
+	}
+}
+
+tct_visit.2 = {
+	type = character_event
+	title = tct_visit.2.t
+	desc = tct_visit.2.desc
+	theme = friendly
+
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	option = {
+		name = tct_visit.2.a
+		add_prestige = -25
+	}
+}

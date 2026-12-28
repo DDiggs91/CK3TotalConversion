@@ -1,0 +1,17 @@
+﻿# A character picks a focus, which earns experience in its lifestyle.
+tct_craft_focus = {
+	type = lifestyle
+	lifestyle = tct_craft_lifestyle
+	icon = stewardship_wealth_focus
+
+	desc = {
+		desc = tct_craft_focus_desc
+		desc = line_break
+	}
+
+	modifier = {
+		stewardship = 2
+	}
+
+	auto_selection_weight = { value = 500 }
+}
