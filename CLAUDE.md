@@ -6,6 +6,8 @@ This repo is a template for total conversion mods for Crusader Kings III. Its re
 
 **Current phase:** Phase 2 (the bridge). The bridge can launch the game, jump into a running game, and fetch logs and screenshots. Console commands and unattended runs are still being proven.
 
+Drafts of the map and every feature are on the branch `realm-and-gameplay`, which includes `first-map` and `people-and-society`. They pass the file checks but have never been loaded in the game. Merge them only after they load.
+
 ## Looking things up
 
 - **`vanilla/game/` is the authority on syntax.** CK3 changes often, so look things up here instead of relying on memory or the web.
