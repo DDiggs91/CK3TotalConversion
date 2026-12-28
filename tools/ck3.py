@@ -17,6 +17,7 @@ import errors
 REPO = Path(__file__).resolve().parent.parent
 BRIDGE = REPO / ".bridge"
 KEEP_RESULTS = 20
+HELPER_VERSION = 3  # keep in step with $HelperVersion in bridge/windows/ck3-bridge.ps1
 NOT_RUNNING = "The bridge is not running. Ask the owner to open 'Start CK3 bridge.cmd' on Windows."
 
 
@@ -49,9 +50,12 @@ def prune_results() -> None:
 
 def send(command: str, args: dict, timeout: float) -> tuple[dict, Path]:
     """Send one request and wait for its result."""
-    if live_status() is None:
+    status = live_status()
+    if status is None:
         print(NOT_RUNNING, file=sys.stderr)
         sys.exit(3)
+    if status["version"] < HELPER_VERSION:
+        print("Warning: the installed helper is out of date. Ask the owner to run install.ps1 again.", file=sys.stderr)
     prune_results()
     request_id = f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
     request = BRIDGE / "requests" / f"{request_id}.json"

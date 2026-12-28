@@ -18,12 +18,13 @@ param(
 Set-StrictMode -Version 2
 $ErrorActionPreference = 'Stop'
 
-$HelperVersion = 2
+$HelperVersion = 3
 $ModFile = 'mod/tct_template.mod'
 $RelaunchGraceSeconds = 20
 $MaxFrozenSeconds = 180
 $MaxLogBytes = 50MB
 $MaxRequestBytes = 8KB
+$MaxDescriptorBytes = 100KB
 
 $script:Config = $null
 $script:Game = $null      # The last launch: Process, Started, Deadline, ExitSeen, ExitCode, StopReason
@@ -100,6 +101,29 @@ function Restore-UserFiles {
     }
     Remove-Item -LiteralPath $backup -Recurse -Force
     Write-Host 'Restored your mod list and autosaves.'
+}
+
+# --- The game's pointer to our mod -------------------------------------------
+# The game reads a small file in its own mod folder, not mod/descriptor.mod.
+# That file is written again before each launch, so changes to replace_path
+# reach the game. Only the fields below are taken from the repo, and the folder
+# always comes from config.json, so the repo cannot point the game elsewhere.
+
+function Write-ModPointer {
+    $modFolder = Join-Path $script:Config.RepoPath 'mod'
+    $source = Join-Path $modFolder 'descriptor.mod'
+    Assert-NoLinks $source
+    if ((Get-Item -LiteralPath $source).Length -gt $MaxDescriptorBytes) { throw 'descriptor.mod is too large.' }
+    $lines = @(foreach ($line in [IO.File]::ReadAllLines($source)) {
+            $line = $line.Trim()
+            if ($line -cmatch '\A(?:name|version|supported_version)="[A-Za-z0-9 ._*-]{1,80}"\z' -or
+                $line -cmatch '\Areplace_path="[a-z0-9_]+(?:/[a-z0-9_]+)*"\z') { $line }
+            elseif ($line -match 'replace_path') { throw "descriptor.mod has a replace_path the bridge cannot use: $line" }
+        })
+    $lines += "path=`"$($modFolder.Replace('\', '/'))`""
+    $target = Join-Path $script:Config.UserDir $ModFile
+    New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
+    Write-TextFile $target (($lines -join "`n") + "`n")
 }
 
 # --- Checking requests -------------------------------------------------------
@@ -498,7 +522,10 @@ function Start-Game($Plan) {
     Backup-UserFiles
     try {
         $mods = @()
-        if ($Plan.Mod) { $mods = @($ModFile) }
+        if ($Plan.Mod) {
+            Write-ModPointer
+            $mods = @($ModFile)
+        }
         Write-TextFile (Join-Path $script:Config.UserDir 'dlc_load.json') `
             (ConvertTo-Json @{ enabled_mods = $mods; disabled_dlcs = @() } -Compress)
         $started = Get-Date
