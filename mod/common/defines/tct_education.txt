@@ -1,0 +1,4 @@
+﻿# The education shown first when designing a ruler. Vanilla's is gone.
+NRulerDesigner = {
+	DEFAULT_EDUCATION_TRAIT = "tct_education_craft_1"
+}

@@ -1,6 +1,6 @@
 # Traits
 
-Qualities of a character. The example has a pair of opposite personality traits, one that children can inherit, and one that grows with experience.
+Qualities of a character. Education traits have [their own page](education.md). The example has a pair of opposite personality traits, one that children can inherit, and one that grows with experience.
 
 **Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
 

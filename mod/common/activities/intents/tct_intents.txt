@@ -1,0 +1,6 @@
+﻿# A plain intent with no target, which is always completed.
+tct_enjoy_intent = {
+	icon = reduce_stress_intent
+	auto_complete = yes
+	ai_will_do = { value = 10 }
+}

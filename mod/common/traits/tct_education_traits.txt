@@ -1,0 +1,46 @@
+﻿# What an adult learned as a child. A character has one, and the game gives them to
+# characters it creates. Two kinds, with two levels each. The level is decided by
+# tct_finish_education_effect.
+tct_education_craft_1 = {
+	category = education
+	minimum_age = 16
+	icon = education_stewardship_1.dds
+	group = tct_education_craft
+	level = 1
+
+	stewardship = 2
+	ruler_designer_cost = 10
+}
+
+tct_education_craft_2 = {
+	category = education
+	minimum_age = 16
+	icon = education_stewardship_3.dds
+	group = tct_education_craft
+	level = 2
+
+	stewardship = 5
+	ruler_designer_cost = 40
+}
+
+tct_education_war_1 = {
+	category = education
+	minimum_age = 16
+	icon = education_martial_1.dds
+	group = tct_education_war
+	level = 1
+
+	martial = 2
+	ruler_designer_cost = 10
+}
+
+tct_education_war_2 = {
+	category = education
+	minimum_age = 16
+	icon = education_martial_3.dds
+	group = tct_education_war
+	level = 2
+
+	martial = 5
+	ruler_designer_cost = 40
+}

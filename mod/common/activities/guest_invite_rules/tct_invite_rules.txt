@@ -1,0 +1,9 @@
+﻿# Fills the guest list. Each character added to "characters" is offered as a guest.
+tct_invite_vassals = {
+	effect = {
+		every_vassal = {
+			limit = { highest_held_title_tier >= tier_county }
+			add_to_list = characters
+		}
+	}
+}

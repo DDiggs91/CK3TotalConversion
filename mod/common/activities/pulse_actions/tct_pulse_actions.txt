@@ -1,0 +1,14 @@
+﻿# May be picked in any week of the fair. It shows up in the activity's log.
+tct_pulse_good_trade = {
+	icon = positive
+	weight = { value = 20 }
+	effect = {
+		scope:host = { save_scope_as = first }
+		add_activity_log_entry = {
+			key = tct_pulse_good_trade
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_gold = 10 }
+		}
+	}
+}

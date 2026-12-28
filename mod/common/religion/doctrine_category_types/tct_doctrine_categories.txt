@@ -1,0 +1,15 @@
+﻿# Headings that doctrines are listed under. The interface styles them by gui_tags.
+tct_beliefs = {
+	sort_order = 2
+	gui_tags = { main }
+}
+
+tct_customs = {
+	sort_order = 1
+}
+
+# For doctrines that players cannot choose
+tct_hidden = {
+	visible = no
+	sort_order = 0
+}

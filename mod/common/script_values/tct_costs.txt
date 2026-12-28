@@ -1,0 +1,2 @@
+﻿# Prices used in more than one place.
+tct_doctrine_cost = 250

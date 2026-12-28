@@ -34,7 +34,6 @@ common/trade_goods_graphics
 # Rules the game's code relies on.
 common/ai_goaltypes
 common/ai_war_stances
-common/character_backgrounds
 common/character_interaction_categories
 common/deathreasons
 common/decision_group_types
@@ -47,8 +46,3 @@ common/scripted_lists
 common/terrain_types
 common/title_types
 common/vassal_stances
-
-# Doctrines switch vanilla's religion rules on and off, so our religions use them.
-common/religion/doctrine_category_types
-common/religion/doctrine_types
-common/religion/doctrine_group_types
