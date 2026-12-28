@@ -36,7 +36,10 @@ def read_entries(text: str) -> list[str]:
         if match:
             # Times and line numbers in the game's own code change between runs and patches.
             entries.append([f"{match['source']}: {match['message'].rstrip()}"])
-        elif entries and line.strip():
+        elif line.strip():
+            # A line that belongs to no entry is kept, so that an unreadable log never looks empty.
+            if not entries:
+                entries.append([])
             entries[-1].append(line.rstrip())
     return ["\n".join(entry) for entry in entries]
 

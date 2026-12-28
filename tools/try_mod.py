@@ -18,6 +18,7 @@ failed or a log has errors, 3 = the bridge is not running.
 """
 
 import argparse
+import math
 import sys
 import time
 from pathlib import Path
@@ -34,7 +35,7 @@ class StepFailed(Exception):
 
 
 class GameFailed(StepFailed):
-    """The game itself crashed or froze, or did not finish in time."""
+    """The game itself crashed or froze, or did not finish in time. find_folder.py blames the mod for this."""
 
 
 def ask(command: str, args: dict | None = None, timeout: float = 90) -> tuple[dict, Path]:
@@ -48,17 +49,24 @@ def watch(minutes: float, until_closed: bool, poll: float = 5) -> None:
     """Wait for the game to close by itself, or for it to stay open for the given time."""
     end = time.monotonic() + minutes * 60
     last_answer = time.monotonic()
-    while time.monotonic() < end:
+    healthy = False
+    # A game that is frozen or closing when the time is up has not passed yet.
+    while time.monotonic() < end or not (until_closed or healthy):
         time.sleep(poll)
         status = ck3.live_status()
         if status is None:
             raise StepFailed("the bridge stopped")
         game = status["game"]
+        if game["state"] == "not started":
+            raise StepFailed("the bridge was restarted")
         if game["state"] == "closed":
-            if until_closed and not game.get("stop_reason") and not game.get("exit_code"):
+            if game.get("stop_reason"):
+                raise StepFailed(f"the bridge closed the game: {game['stop_reason']}")
+            if until_closed and game.get("exit_code") == 0:
                 return
-            raise GameFailed(f"the game closed (exit code {game.get('exit_code')}, reason: {game.get('stop_reason')})")
-        if game.get("responding", True):
+            raise GameFailed(f"the game closed (exit code {game.get('exit_code')})")
+        healthy = game["state"] == "running" and game.get("responding", True)
+        if healthy or game["state"] != "running":
             last_answer = time.monotonic()
         elif time.monotonic() - last_answer > FROZEN_SECONDS:
             raise GameFailed(f"the game froze. Its windows: {', '.join(game.get('windows', []))}")
@@ -70,17 +78,22 @@ def collect(picture: bool) -> int:
     """Fetch the picture and logs. Returns how many log entries need a look."""
     if picture:
         try:
-            _, folder = ask("screenshot")
+            data, folder = ask("screenshot")
             print(f"Picture: {(folder / 'screenshot.png').relative_to(ck3.REPO)}")
+            if data.get("method") == "blank":
+                print("The picture is blank, so it shows nothing about the game.")
         except StepFailed as problem:
             print(f"No picture: {problem}")
-    _, folder = ask("logs")
+    data, folder = ask("logs")
     print(f"Logs: {(folder / 'logs').relative_to(ck3.REPO)}")
+    crashes = 1 if data.get("crashed") else 0
+    if crashes:
+        print("The game wrote a crash report, which is with the logs. That is not a pass.")
     log = folder / "logs/error.log"
     if not log.is_file():
         print("error.log: not written since launch, so there is nothing to check. That is not a pass.")
-        return 1
-    return errors.report(log)
+        return crashes + 1
+    return crashes + errors.report(log)
 
 
 def is_running() -> bool:
@@ -89,6 +102,8 @@ def is_running() -> bool:
 
 
 def close_game() -> None:
+    if ck3.live_status() is None:
+        raise StepFailed("the bridge stopped, so the game may still be open")
     if not is_running():
         return
     ask("stop")
@@ -102,6 +117,8 @@ def close_game() -> None:
 def run_step(step: str, options: argparse.Namespace) -> int:
     """Run one step. Returns how many log entries need a look."""
     launch = {"mode": "history" if step == "history" else "play", "mod": not options.no_mod}
+    # The bridge closes the game after 30 minutes unless told otherwise. This leaves time for the tests.
+    launch["max_minutes"] = max(30, math.ceil(options.minutes) + 20)
     if step != "history":
         launch["title"] = options.title
     ask("launch", launch)
@@ -112,10 +129,18 @@ def run_step(step: str, options: argparse.Namespace) -> int:
             watch(options.minutes, until_closed=False)
             if step == "tests":
                 ask("test", {"name": "scripted_tests"}, timeout=900)
+                watch(0, until_closed=False)
     except StepFailed as problem:
         print(f"FAILED: {problem}")
-        collect(picture=is_running())
-        close_game()
+        try:
+            collect(picture=is_running())
+        except StepFailed as another:
+            print(f"No logs: {another}")
+        try:
+            close_game()
+        except StepFailed as another:
+            # Said here, so that the first problem is still the one reported.
+            print(f"Could not close the game: {another}")
         raise
     found = collect(picture=step != "history")
     close_game()
