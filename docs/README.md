@@ -1,6 +1,7 @@
 # Guide
 
 - [Conventions](conventions.md): names, IDs, files and encoding. Read this before adding anything.
+- [Map file formats](map-format.md): what the map files are, what depends on the map's size, and how heights are packed.
 - [Feature page template](features/_template.md): copy this for each new feature.
 
 ## Features
