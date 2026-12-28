@@ -7,7 +7,7 @@ Used by check.py.
 
 import re
 
-TOKEN = re.compile(r'#[^\n]*|"[^"\n]*"|[{}]|\s+|[^\s{}"#]+')
+TOKEN = re.compile(r'#[^\n]*|"[^"\n]*"|[{}=]|\s+|[^\s{}="#]+')
 # Settings of a test that the game reads. Any other name is a mistake.
 SETTINGS = {"name", "character_target", "title_target"}
 SCOPES = {"character_target": "character", "title_target": "title"}

@@ -21,6 +21,10 @@ class ScriptedTestsTest(unittest.TestCase):
     def test_unknown_settings_stay_so_that_they_are_reported(self):
         self.assertIn("expect_fail = yes", self.convert("\texpect_fail = yes\n"))
 
+    def test_spaces_around_the_equals_sign_do_not_matter(self):
+        self.assertIn("expect_fail = yes", self.convert("\texpect_fail=yes\n"))
+        self.assertIn("character:me = {", as_scripted_effects("t={character_target=me expect={age>=3}}"))
+
 
 if __name__ == "__main__":
     unittest.main()
