@@ -17,6 +17,8 @@
  trait_tct_education_craft_1_desc: "This character had a fair education in crafts."
  trait_tct_education_craft_2: "Good Education in Crafts"
  trait_tct_education_craft_2_desc: "This character had a good education in crafts."
+ trait_tct_education_craft: "Education in Crafts"
+ trait_tct_education_war: "Education in War"
  tct_education_war: "War"
  tct_education_war_desc: "This child is learning about war."
  tct_education_war_effect_desc: "A new adult gets a trait for what they learned."

@@ -28,7 +28,6 @@ tct_shared_law = {
 	law_group_type = succession_order_laws
 	index = 1
 
-	can_title_have = { always = no }
 	should_start_with = { always = no }
 
 	succession = {

@@ -360,7 +360,7 @@ tct_interactions_king_can_imprison_a_vassal = {
 			actor = root
 			recipient = scope:vassal
 			execute_threshold = accept
-			send_threshold = accept
+			send_threshold = decline
 		}
 	}
 	expect = {
@@ -384,7 +384,7 @@ tct_interactions_prisoner_can_be_released = {
 			actor = root
 			recipient = scope:vassal
 			execute_threshold = accept
-			send_threshold = accept
+			send_threshold = decline
 		}
 	}
 	expect = {

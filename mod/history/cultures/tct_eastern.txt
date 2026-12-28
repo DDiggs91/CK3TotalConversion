@@ -1,5 +1,4 @@
 ﻿# The file name must match the culture.
 900.1.1 = {
-	join_era = tct_era_early
 	discover_innovation = tct_innovation_drill
 }

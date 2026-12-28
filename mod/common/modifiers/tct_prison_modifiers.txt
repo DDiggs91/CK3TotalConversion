@@ -1,0 +1,12 @@
+﻿# The two kinds of prison. imprison = { type = dungeon } looks for a modifier with that
+# name, and applies it to the prisoner. The game's code uses both names.
+house_arrest = {
+	diplomacy = -5
+	icon = prison_negative
+}
+
+dungeon = {
+	diplomacy = -5
+	health = -1
+	icon = prison_negative
+}

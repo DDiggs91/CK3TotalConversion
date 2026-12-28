@@ -113,6 +113,7 @@ grant_titles_interaction = {
 	desc = grant_titles_interaction_desc
 	special_interaction = grant_titles_interaction
 	interface = grant_titles
+	target_source = actor
 	target_type = title
 	target_filter = domain_titles
 	interface_priority = 60
