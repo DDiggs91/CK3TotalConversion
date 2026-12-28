@@ -1,0 +1,13 @@
+﻿# Every province must be in exactly one graphical region. These set the style of
+# buildings on the map. The names are vanilla's, because its art refers to them.
+graphical_western = {
+	graphical = yes
+	color = { 200 60 60 }
+	kingdoms = { k_tct_north k_tct_south }
+}
+
+graphical_mediterranean = {
+	graphical = yes
+	color = { 60 60 200 }
+	kingdoms = { k_tct_east }
+}

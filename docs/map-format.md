@@ -47,6 +47,16 @@ Changing the size means changing all of these together:
 - **Where a tile touches a less detailed one, its edge is changed to follow that neighbour's edge exactly.** Without this there would be cracks in the terrain.
 - Identical tiles, such as open sea, are stored once and shared.
 
+## Other pictures drawn in the shape of the map
+
+These still show vanilla's continents until they are replaced: `flat_maps/flatmap.dds` and `colormap.dds` in `gfx/map/terrain/`, `watercolor_rgb_waterspec_a.dds`, `foam_map.dds` and `flowmap.dds` in `gfx/map/water/`, and `gfx/map/textures/snow_mask.dds`. Our map replaces the first three.
+
+`gfx/map/spline_network/spline_network.splnet` holds the shapes of vanilla's roads and trade routes. `common/roads/road_types/_road_types.info` explains how to save a new one from the game's map editor.
+
+## Ground textures
+
+`detail_index.tga` and `detail_intensity.tga` are the size of `provinces.png`. Each pixel can mix up to four textures, one in each colour channel. The index is the texture's position in `materials.settings`, counting from 0, and 255 means unused. The intensities of a pixel add up to 255. Rows are stored from the bottom up.
+
 ## Still to test in the game
 
 - That it loads our packed files, and the smallest map size it accepts.

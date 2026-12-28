@@ -1,0 +1,1 @@
+﻿# Overrides vanilla: the AI uses this list to find islands, and our map has none.

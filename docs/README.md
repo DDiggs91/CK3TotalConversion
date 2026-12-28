@@ -11,8 +11,8 @@ A feature is finished when it has a working example, a passing test and a page h
 
 | Area | Feature | Status |
 |---|---|---|
-| World | Map | Not started |
-| World | Landed titles | Not started |
+| World | [Map](features/map.md) | Drafted, not tested in the game |
+| World | Landed titles | Drafted, not tested in the game |
 | World | Title and province history | Not started |
 | World | Bookmark and start date | Not started |
 | People | Characters | Not started |

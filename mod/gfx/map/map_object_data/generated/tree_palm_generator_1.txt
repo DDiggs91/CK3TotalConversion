@@ -1,0 +1,1 @@
+﻿# Overrides vanilla: these objects stand at fixed places on vanilla's map.

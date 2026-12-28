@@ -1,0 +1,5 @@
+﻿# The size of provinces.png, minus one.
+NJominiMap = {
+	WORLD_EXTENTS_X = 2047
+	WORLD_EXTENTS_Z = 1023
+}

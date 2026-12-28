@@ -1,0 +1,14 @@
+﻿# Names the map's files and says which provinces are not ordinary land.
+# Province numbers come from definition.csv.
+definitions = "definition.csv"
+provinces = "provinces.png"
+rivers = "rivers.png"
+topology = "heightmap.heightmap"
+continent = "continent.txt"
+adjacencies = "adjacencies.csv"
+island_region = "island_region.txt"
+seasons = "seasons.txt"
+
+sea_zones = RANGE { 37 44 }
+lakes = LIST { 45 }
+impassable_mountains = LIST { 46 }

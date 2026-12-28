@@ -1,0 +1,4 @@
+﻿# Start the camera over the middle of our map.
+NCamera = {
+	START_LOOK_AT = { 1024.0 0 512.0 }
+}

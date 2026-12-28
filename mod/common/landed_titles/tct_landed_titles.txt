@@ -1,0 +1,137 @@
+﻿# The whole title hierarchy: empire > kingdoms > duchies > counties > baronies.
+# Each barony names its province number in map_data/definition.csv. The first
+# barony in a county is its capital.
+
+e_tct_example = {
+	color = { 150 60 60 }
+	capital = c_tct_harbour
+
+	k_tct_north = {
+		color = { 60 100 170 }
+		capital = c_tct_frost
+
+		d_tct_highlands = {
+			color = { 80 120 190 }
+			capital = c_tct_frost
+
+			c_tct_frost = {
+				color = { 95 135 205 }
+				b_tct_frost_1 = { province = 1 }
+				b_tct_frost_2 = { province = 2 }
+				b_tct_frost_3 = { province = 3 }
+			}
+
+			c_tct_pine = {
+				color = { 80 120 190 }
+				b_tct_pine_1 = { province = 4 }
+				b_tct_pine_2 = { province = 5 }
+				b_tct_pine_3 = { province = 6 }
+			}
+		}
+
+		d_tct_north_coast = {
+			color = { 40 80 150 }
+			capital = c_tct_harbour
+
+			c_tct_harbour = {
+				color = { 55 95 165 }
+				b_tct_harbour_1 = { province = 7 }
+				b_tct_harbour_2 = { province = 8 }
+				b_tct_harbour_3 = { province = 9 }
+			}
+
+			c_tct_ridge = {
+				color = { 40 80 150 }
+				b_tct_ridge_1 = { province = 10 }
+				b_tct_ridge_2 = { province = 11 }
+				b_tct_ridge_3 = { province = 12 }
+			}
+		}
+	}
+
+	k_tct_south = {
+		color = { 70 150 70 }
+		capital = c_tct_marsh
+
+		d_tct_lowlands = {
+			color = { 90 170 90 }
+			capital = c_tct_marsh
+
+			c_tct_marsh = {
+				color = { 105 185 105 }
+				b_tct_marsh_1 = { province = 13 }
+				b_tct_marsh_2 = { province = 14 }
+				b_tct_marsh_3 = { province = 15 }
+			}
+
+			c_tct_field = {
+				color = { 90 170 90 }
+				b_tct_field_1 = { province = 16 }
+				b_tct_field_2 = { province = 17 }
+				b_tct_field_3 = { province = 18 }
+			}
+		}
+
+		d_tct_riverlands = {
+			color = { 50 130 50 }
+			capital = c_tct_river
+
+			c_tct_river = {
+				color = { 65 145 65 }
+				b_tct_river_1 = { province = 19 }
+				b_tct_river_2 = { province = 20 }
+				b_tct_river_3 = { province = 21 }
+			}
+
+			c_tct_vale = {
+				color = { 50 130 50 }
+				b_tct_vale_1 = { province = 22 }
+				b_tct_vale_2 = { province = 23 }
+				b_tct_vale_3 = { province = 24 }
+			}
+		}
+	}
+
+	k_tct_east = {
+		color = { 190 130 50 }
+		capital = c_tct_lake
+
+		d_tct_lakeland = {
+			color = { 210 150 70 }
+			capital = c_tct_lake
+
+			c_tct_lake = {
+				color = { 225 165 85 }
+				b_tct_lake_1 = { province = 25 }
+				b_tct_lake_2 = { province = 26 }
+				b_tct_lake_3 = { province = 27 }
+			}
+
+			c_tct_steppe = {
+				color = { 210 150 70 }
+				b_tct_steppe_1 = { province = 28 }
+				b_tct_steppe_2 = { province = 29 }
+				b_tct_steppe_3 = { province = 30 }
+			}
+		}
+
+		d_tct_drylands = {
+			color = { 170 110 30 }
+			capital = c_tct_dune
+
+			c_tct_dune = {
+				color = { 185 125 45 }
+				b_tct_dune_1 = { province = 31 }
+				b_tct_dune_2 = { province = 32 }
+				b_tct_dune_3 = { province = 33 }
+			}
+
+			c_tct_coast = {
+				color = { 170 110 30 }
+				b_tct_coast_1 = { province = 34 }
+				b_tct_coast_2 = { province = 35 }
+				b_tct_coast_3 = { province = 36 }
+			}
+		}
+	}
+}
