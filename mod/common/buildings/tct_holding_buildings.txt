@@ -1,6 +1,7 @@
 ﻿# The main building of each kind of holding: its soldiers, garrison and tax.
 # The meshes, sounds and pictures are vanilla's.
 tct_castle_1 = {
+	type_icon = "holding_buildings/castle.dds"
 	construction_time = 1825
 	cost = { gold = 200 }
 
@@ -26,6 +27,7 @@ tct_castle_1 = {
 }
 
 tct_city_1 = {
+	type_icon = "holding_buildings/city.dds"
 	construction_time = 1825
 	cost = { gold = 200 }
 
@@ -48,6 +50,7 @@ tct_city_1 = {
 }
 
 tct_temple_1 = {
+	type_icon = "holding_buildings/temple.dds"
 	construction_time = 1825
 	cost = { gold = 200 }
 
@@ -70,7 +73,7 @@ tct_temple_1 = {
 }
 
 # For holdings that no province has. Each district needs its own.
-tct_tribal_1 = { construction_time = 365 }
-tct_nomad_1 = { construction_time = 365 }
-tct_herder_1 = { construction_time = 365 }
-tct_temple_citadel_1 = { construction_time = 365 }
+tct_tribal_1 = { type_icon = "holding_buildings/tribe.dds" construction_time = 365 }
+tct_nomad_1 = { type_icon = "holding_buildings/nomadic_settlement.dds" construction_time = 365 }
+tct_herder_1 = { type_icon = "holding_buildings/nomadic_settlement.dds" construction_time = 365 }
+tct_temple_citadel_1 = { type_icon = "holding_buildings/temple_citadel.dds" construction_time = 365 }

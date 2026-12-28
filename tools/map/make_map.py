@@ -258,6 +258,15 @@ def write_terrain(out: Path, terrains: list[str]) -> None:
     write_text(out / "tct_province_terrain.txt", "\n".join(lines) + "\n")
 
 
+def marker(number: int, x: int, z: int) -> str:
+    return (
+        f"\t\t{{\n\t\t\tid={number}\n"
+        f"\t\t\tposition={{ {x:.6f} 0.000000 {z:.6f} }}\n"
+        "\t\t\trotation={ 0.000000 0.000000 0.000000 1.000000 }\n"
+        "\t\t\tscale={ 1.000000 1.000000 1.000000 }\n\t\t}\n"
+    )
+
+
 def write_locators(out: Path, provinces, land_count: int, all_count: int) -> None:
     """Put each marker in open ground: near the point of its province furthest from any border."""
     margin = np.zeros((HEIGHT, WIDTH), dtype=np.float32)
@@ -270,17 +279,15 @@ def write_locators(out: Path, provinces, land_count: int, all_count: int) -> Non
         centres[number] = (int(column), int(row))
     for file, (name, layer, clamp, with_seas, (dx, dy)) in LOCATORS.items():
         blocks = []
+        if with_seas:
+            # The game looks up army markers for province 0 too, though no such province exists.
+            blocks.append(marker(0, 0, 0))
         for number in range(1, (all_count if with_seas else land_count) + 1):
             px, py = centres[number][0] + dx, centres[number][1] - dy
             if provinces[py, px] != number:
                 sys.exit(f"The {name} marker for province {number} is outside it.")
             # Map coordinates start at the bottom left, and images at the top left.
-            blocks.append(
-                f"\t\t{{\n\t\t\tid={number}\n"
-                f"\t\t\tposition={{ {px:.6f} 0.000000 {HEIGHT - 1 - py:.6f} }}\n"
-                "\t\t\trotation={ 0.000000 0.000000 0.000000 1.000000 }\n"
-                "\t\t\tscale={ 1.000000 1.000000 1.000000 }\n\t\t}\n"
-            )
+            blocks.append(marker(number, px, HEIGHT - 1 - py))
         write_text(
             out / f"{file}.txt",
             f'game_object_locator={{\n\tname="{name}"\n\trender_pass=Map\n'

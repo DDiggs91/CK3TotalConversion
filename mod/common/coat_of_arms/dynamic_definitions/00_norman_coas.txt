@@ -1,0 +1,1 @@
+﻿# Overrides vanilla: coats of arms that change during play, all for titles that do not exist here.
