@@ -52,16 +52,25 @@ is_secret_available_for_blackmail = {
 	always = no
 }
 
+# Who may be in a faction. scope:target is the ruler it is against.
 passes_faction_hard_block = {
-	always = no
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+	trigger_if = {
+		limit = { exists = scope:target }
+		this != scope:target
+		NOT = { is_allied_to = scope:target }
+	}
 }
 
 passes_faction_soft_block = {
-	always = no
+	always = yes
 }
 
+# Shows a warning to the ruler it is against
 is_dangerous_faction = {
-	always = no
+	faction_power >= faction_power_threshold
 }
 
 is_alliance_valid = {

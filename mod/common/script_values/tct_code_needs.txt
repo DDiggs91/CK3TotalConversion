@@ -45,3 +45,6 @@ activity_tenet_pick_score = 0
 activity_doctrine_pick_score = 0
 mandala_radiance_value = 0
 movement_power_character_individual_merit_value = 0
+
+# Used by a vanilla setting we keep
+auto_grant_county_cultural_acceptance_impact = 0

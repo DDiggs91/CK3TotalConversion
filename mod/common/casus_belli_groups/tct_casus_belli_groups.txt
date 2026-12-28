@@ -1,3 +1,10 @@
 ﻿tct_wars = {
 	allowed_for_character = { is_adult = yes }
 }
+
+# Never offered in the war window
+tct_civil_wars = {
+	should_check_for_interface_availability = no
+	can_only_start_via_script = yes
+	allowed_for_character = { always = yes }
+}

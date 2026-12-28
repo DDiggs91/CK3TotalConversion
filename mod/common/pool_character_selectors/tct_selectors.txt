@@ -1,0 +1,195 @@
+﻿# How the game finds someone to take over a barony, a temple or a company. It
+# looks these IDs up by name. If nobody fits, it creates a character instead.
+auto_generated_title_holder = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = stewardship }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = gender_law
+	culture = character
+}
+
+auto_generated_local_title_holder = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = stewardship }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = gender_law
+	culture = province
+}
+
+pool_city_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = stewardship }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	court = yes
+	gender = gender_law
+	culture = character
+}
+
+pool_court_chaplain = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = learning }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = clergy
+	culture = character
+}
+
+pool_theocratic_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = learning }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = clergy
+	culture = character
+}
+
+# These belong to systems we do not use, but the names must exist.
+pool_mercenary_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = martial }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = random
+	culture = company
+}
+
+pool_herder_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = martial }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = random
+	culture = character
+}
+
+pool_holy_order_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = martial }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = random
+	culture = character
+}
+
+pool_cultural_holy_order_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = martial }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = random
+	culture = character
+}
+
+pool_monastic_holy_order_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = martial }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = random
+	culture = character
+}
+
+pool_female_monastic_holy_order_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = martial }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = female
+	culture = character
+}
+
+pool_male_monastic_holy_order_succession = {
+	valid_character = { tct_can_inherit_by_choice = yes }
+	character_score = {
+		base = 1
+		compare_modifier = { value = martial }
+	}
+	config = {
+		age = { 20 60 }
+	}
+	selection_count = 10
+
+	pool = faith
+	gender = male
+	culture = character
+}

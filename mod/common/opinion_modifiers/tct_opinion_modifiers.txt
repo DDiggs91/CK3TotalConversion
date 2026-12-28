@@ -9,3 +9,27 @@ tct_enjoyed_fair_opinion = {
 	years = 5
 	decaying = yes
 }
+
+tct_imprisoned_me_opinion = {
+	opinion = -50
+	years = 10
+	decaying = yes
+}
+
+tct_revoked_my_title_opinion = {
+	opinion = -50
+	years = 10
+	decaying = yes
+}
+
+tct_refused_my_call_opinion = {
+	opinion = -25
+	years = 10
+	decaying = yes
+}
+
+tct_broke_betrothal_opinion = {
+	opinion = -25
+	years = 10
+	decaying = yes
+}

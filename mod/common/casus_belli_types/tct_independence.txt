@@ -1,0 +1,73 @@
+﻿# Vassals fight to leave the realm. It starts only from script: from a faction,
+# or when a vassal refuses to give up a title.
+tct_independence_war = {
+	icon = independence_faction_war
+	group = tct_civil_wars
+	ai_only_against_liege = yes
+	target_titles = independence_domain
+
+	allowed_against_character = {
+		scope:attacker = { is_vassal_of = scope:defender }
+	}
+
+	on_declaration = {}
+
+	on_victory = {
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+		}
+		if = {
+			limit = { exists = scope:attacker.joined_faction }
+			scope:attacker.joined_faction = {
+				every_faction_member = {
+					limit = { is_vassal_of = scope:defender }
+					tct_leave_liege_effect = yes
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:attacker = { is_vassal_of = scope:defender }
+			}
+			scope:attacker = { tct_leave_liege_effect = yes }
+		}
+		resolve_title_and_vassal_change = scope:change
+
+		scope:attacker = { add_prestige = 200 }
+		scope:defender = { add_prestige = -200 }
+	}
+	on_white_peace = {
+		scope:attacker = { add_prestige = -50 }
+	}
+	# The liege wins and locks up whoever led the war
+	on_defeat = {
+		scope:defender = {
+			add_prestige = 200
+			imprison = {
+				target = scope:attacker
+				type = dungeon
+			}
+		}
+	}
+	on_invalidated = {}
+
+	on_victory_desc = { desc = tct_independence_war_victory_desc }
+	on_white_peace_desc = { desc = tct_independence_war_white_peace_desc }
+	on_defeat_desc = { desc = tct_independence_war_defeat_desc }
+	on_invalidated_desc = { desc = tct_independence_war_invalidated_desc }
+
+	check_defender_inheritance_validity = no
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+	transfer_behavior = transfer
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+
+	war_name = "tct_independence_war_name"
+	war_name_base = "tct_independence_war_name_base"
+	cb_name = "tct_independence_war_cb_name"
+	truce_days = 1825
+
+	use_de_jure_wargoal_only = yes
+}

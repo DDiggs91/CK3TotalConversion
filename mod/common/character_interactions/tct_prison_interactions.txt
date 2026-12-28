@@ -1,0 +1,132 @@
+﻿# Taking prisoners, letting them go, and selling their freedom.
+tct_imprison_interaction = {
+	category = interaction_category_hostile
+	common_interaction = yes
+	icon = prison
+	interface_priority = 70
+	desc = tct_imprison_interaction_desc
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = {
+			OR = {
+				is_courtier_of = scope:actor
+				is_vassal_of = scope:actor
+			}
+			is_imprisoned = no
+		}
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			imprison = {
+				target = scope:recipient
+				type = dungeon
+			}
+			add_tyranny = 10
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = tct_imprisoned_me_opinion
+			}
+		}
+	}
+
+	# The computer never does this without a reason, and we don't give it one
+	ai_will_do = { base = 0 }
+}
+
+release_from_prison_interaction = {
+	category = interaction_category_prison
+	common_interaction = yes
+	special_interaction = release_from_prison_interaction
+	icon = prison
+	interface_priority = 30
+	desc = tct_release_interaction_desc
+
+	is_shown = {
+		scope:recipient = { is_imprisoned_by = scope:actor }
+	}
+	auto_accept = yes
+
+	on_accept = {
+		scope:recipient = { release_from_prison = yes }
+	}
+
+	ai_targets = { ai_recipients = prisoners }
+	ai_frequency = 36
+	ai_will_do = { base = 25 }
+}
+
+# The prisoner is secondary_recipient. The recipient is whoever pays: their
+# liege, or the prisoner if they are a ruler.
+ransom_interaction = {
+	category = interaction_category_prison
+	common_interaction = yes
+	special_interaction = ransom_interaction
+	icon = icon_gold
+	interface_priority = 50
+	use_diplomatic_range = no
+	desc = tct_ransom_interaction_desc
+
+	redirect = {
+		scope:recipient = {
+			save_scope_as = secondary_recipient
+			if = {
+				limit = {
+					is_ruler = no
+					exists = liege
+				}
+				liege = { save_scope_as = recipient }
+			}
+		}
+	}
+
+	is_shown = {
+		scope:secondary_recipient ?= { is_imprisoned_by = scope:actor }
+		scope:actor != scope:recipient
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = { gold >= tct_ransom_cost }
+	}
+
+	on_accept = {
+		scope:recipient = {
+			pay_short_term_gold = {
+				target = scope:actor
+				gold = tct_ransom_cost
+			}
+		}
+		scope:secondary_recipient = { release_from_prison = yes }
+	}
+
+	ai_accept = {
+		base = -10
+		modifier = {
+			add = 100
+			desc = tct_ransom_wants_family_back
+			scope:secondary_recipient = {
+				OR = {
+					this = scope:recipient
+					is_close_family_of = scope:recipient
+				}
+			}
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:secondary_recipient
+			multiplier = 0.5
+		}
+	}
+
+	ai_targets = { ai_recipients = prisoners }
+	ai_frequency = 12
+	ai_will_do = { base = 100 }
+}

@@ -40,7 +40,6 @@ common/decision_group_types
 common/guest_system
 common/holdings
 common/hook_types
-common/pool_character_selectors
 common/raids
 common/scripted_lists
 common/terrain_types

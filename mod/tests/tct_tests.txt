@@ -174,6 +174,24 @@ tct_council_builder_can_be_appointed = {
 	}
 }
 
+tct_council_chancellor_can_be_appointed = {
+	character_target = tct0001
+	target = {
+		flag = chancellor
+		character_target = tct0004
+	}
+	effect = {
+		assign_councillor_type = {
+			type = councillor_chancellor
+			target = scope:chancellor
+			remove_existing_councillor = yes
+		}
+	}
+	expect = {
+		scope:chancellor = { has_council_position = councillor_chancellor }
+	}
+}
+
 ### Gameplay
 
 tct_events_harvest_modifier_applies = {
@@ -318,4 +336,93 @@ tct_activities_king_can_host_a_fair = {
 	character_target = tct0001
 	effect = { add_gold = 500 }
 	expect = { can_host_activity = tct_activity_fair }
+}
+
+tct_interactions_king_can_imprison_a_vassal = {
+	character_target = tct0001
+	target = {
+		flag = vassal
+		character_target = tct0004
+	}
+	effect = {
+		run_interaction = {
+			interaction = tct_imprison_interaction
+			actor = root
+			recipient = scope:vassal
+			execute_threshold = accept
+			send_threshold = accept
+		}
+	}
+	expect = {
+		scope:vassal = { is_imprisoned_by = root }
+	}
+}
+
+tct_interactions_prisoner_can_be_released = {
+	character_target = tct0001
+	target = {
+		flag = vassal
+		character_target = tct0005
+	}
+	effect = {
+		imprison = {
+			target = scope:vassal
+			type = dungeon
+		}
+		run_interaction = {
+			interaction = release_from_prison_interaction
+			actor = root
+			recipient = scope:vassal
+			execute_threshold = accept
+			send_threshold = accept
+		}
+	}
+	expect = {
+		scope:vassal = { is_imprisoned = no }
+	}
+}
+
+tct_factions_vassal_can_start_one = {
+	character_target = tct0009
+	target = {
+		flag = liege
+		character_target = tct0006
+	}
+	effect = {
+		create_faction = {
+			type = tct_independence_faction
+			target = scope:liege
+		}
+	}
+	expect = { is_a_faction_member = yes }
+}
+
+tct_factions_vassal_can_leave_the_realm = {
+	character_target = tct0014
+	effect = {
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+		}
+		tct_leave_liege_effect = yes
+		resolve_title_and_vassal_change = scope:change
+	}
+	expect = { is_independent_ruler = yes }
+}
+
+tct_characters_warrior_template_works = {
+	character_target = tct0001
+	effect = {
+		create_character = {
+			template = tct_warrior
+			location = capital_province
+			save_scope_as = warrior
+		}
+	}
+	expect = {
+		scope:warrior = {
+			prowess >= 10
+			any_character_trait = { has_trait_category = education }
+		}
+	}
 }

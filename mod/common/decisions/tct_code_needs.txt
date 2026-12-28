@@ -1,0 +1,64 @@
+﻿# Buttons in vanilla's windows look these decisions up by name. They never show.
+commission_artifact_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}
+create_hof_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}
+create_holy_order_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}
+create_holy_order_monastic_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}
+hold_court_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}
+invite_claimants_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}
+invite_knights_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}
+petition_liege_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}
+recruit_court_position_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	ai_check_interval = 0
+	is_shown = { always = no }
+}

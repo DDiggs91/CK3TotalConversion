@@ -1,0 +1,25 @@
+﻿# Vanilla's windows look these up by name. They do nothing here.
+rename_character_after_birth = {
+	scope = character
+	effect = {}
+}
+using_tenet_popularity_gui = {
+	scope = faith
+	is_valid = { always = no }
+}
+tenet_popularity_gui_unpopular = {
+	scope = tenet
+	is_valid = { always = no }
+}
+tenet_popularity_gui_neutral = {
+	scope = tenet
+	is_valid = { always = no }
+}
+tenet_popularity_gui_popular = {
+	scope = tenet
+	is_valid = { always = no }
+}
+tenet_popularity_gui_very_popular = {
+	scope = tenet
+	is_valid = { always = no }
+}

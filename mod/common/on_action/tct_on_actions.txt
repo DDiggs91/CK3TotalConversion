@@ -23,3 +23,11 @@ tct_grow_up = {
 	}
 	effect = { tct_finish_education_effect = yes }
 }
+
+# People leaving a court. The game only announces it: script has to move them.
+on_courtier_ready_to_move_to_pool = {
+	effect = { tct_leave_court_effect = yes }
+}
+on_guest_ready_to_move_to_pool = {
+	effect = { tct_leave_court_effect = yes }
+}
