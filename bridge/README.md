@@ -64,6 +64,16 @@ Add `--no-mod` for the unmodified game. `launch` returns as soon as the game sta
 
 An error can be ours without naming our files, for example when we removed something the game expects.
 
+### Try the whole mod
+
+```bash
+python3 tools/try_mod.py
+```
+
+This loads the game's files, then plays as a ruler, then runs our scripted tests. After each step it closes the game and sorts the errors. It stops at the first crash or freeze and still fetches the logs and a picture. Expect about 25 minutes, or less with a smaller `--minutes`. Use `--only history` for the quickest check.
+
+Tried with a stand-in for the game, not with CK3 itself yet.
+
 ## Writing a test
 
 A test is a text file in `tests/bridge/`, with one step on each line. The whole file is checked before any of it runs.
