@@ -29,7 +29,7 @@ To try a change in the game, use the bridge: `python3 tools/ck3.py status`, then
 
 ## Rules
 
-- Make every change on a branch, and open a pull request for it.
+- Make every change on a branch. When the checks pass, merge it into `main` and push. No pull request is needed.
 - Never commit anything from `vanilla/` or `ate/`.
 - Never try to get around the bridge's limits. If a task needs something it does not allow, ask the owner.
 - Copy a vanilla file into `mod/` only when it must be edited to override it.
