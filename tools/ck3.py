@@ -10,8 +10,9 @@ import shutil
 import sys
 import time
 import uuid
-from collections import Counter
 from pathlib import Path
+
+import errors
 
 REPO = Path(__file__).resolve().parent.parent
 BRIDGE = REPO / ".bridge"
@@ -71,15 +72,10 @@ def send(command: str, args: dict, timeout: float) -> tuple[dict, Path]:
 
 def summarise_errors(folder: Path) -> None:
     log = folder / "logs/error.log"
-    if not log.is_file():
+    if log.is_file():
+        errors.report(log)
+    else:
         print("error.log: not written since launch")
-        return
-    lines = [line for line in log.read_text(encoding="utf-8", errors="replace").splitlines() if line.startswith("[")]
-    print(f"error.log: {len(lines)} entries")
-    # Lines look like [time][level][source.cpp:123]: message
-    sources = Counter(line.split("]: ")[0].rpartition("[")[2] for line in lines)
-    for source, count in sources.most_common(10):
-        print(f"  {count:6} {source}")
 
 
 def main() -> int:
