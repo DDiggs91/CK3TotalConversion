@@ -1,0 +1,36 @@
+﻿# How a realm becomes administrative during the game
+tct_adopt_administration_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	decision_group_type = major
+	desc = tct_adopt_administration_decision_desc
+	selection_tooltip = tct_adopt_administration_decision_tooltip
+
+	# The AI never takes it, so the three kingdoms keep their government
+	ai_check_interval = 0
+
+	is_shown = {
+		# This government needs the Roads to Power DLC
+		has_dlc_feature = roads_to_power
+		is_independent_ruler = yes
+		has_government = tct_council_government
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_valid = {
+		prestige_level >= 1
+	}
+
+	is_valid_showing_failures_only = {
+		tct_is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = { prestige = 300 }
+
+	effect = {
+		custom_tooltip = tct_adopt_administration_decision_effect_tt
+		hidden_effect = { tct_adopt_administration_effect = yes }
+	}
+}

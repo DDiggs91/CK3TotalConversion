@@ -11,6 +11,8 @@ tct_council_government = {
 	}
 
 	mechanic_type = feudal
+	# Used when the game finds no better match. One government must have this.
+	fallback = 1
 	royal_court = none
 
 	primary_holding = castle_holding

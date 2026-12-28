@@ -1,0 +1,28 @@
+﻿# Who can be the next governor. The candidate with the highest score gets the office.
+# The game adds the support that others have bought to this score by itself.
+tct_governor_appointment = {
+	default_candidates = {
+		holder_close_family
+		landed_vassal_close_family
+		unlanded_noble_house_head
+	}
+	allow_children = no
+
+	# A family title counts as county tier, the same as the office. With the default,
+	# "lower", heads of families without land could not be candidates.
+	allowed_candidate_tier = lower_or_equal
+	# Without a wait, people of the same tier could swap offices without end
+	cooldown = yes
+
+	candidate_score = {
+		value = 0
+		add = {
+			value = diplomacy
+			add = martial
+			add = stewardship
+			add = intrigue
+			add = learning
+			desc = tct_candidate_skills
+		}
+	}
+}

@@ -1,0 +1,57 @@
+﻿# An administrative government. Counties are offices that a ruler hands out, and a
+# family keeps its standing even when it holds no land.
+#
+# It has no "can_get_government", like vanilla's. With one, an heir who isn't a ruler
+# yet could fail it on the day they inherit, and lose the government.
+tct_administrative_government = {
+	government_rules = {
+		create_cadet_branches = yes
+		rulers_should_have_dynasty = yes
+		# A family that loses its office stays in the game, through its family title
+		noble_families = yes
+		landless_playable = yes
+		# New governors and kings take over the government of the one before them
+		use_as_base_on_landed = yes
+		use_as_base_on_rank_up = yes
+		allow_as_base_for_baronies = no
+		legitimacy = no
+	}
+
+	# Only one government of each mechanic type may be the default
+	mechanic_type = administrative
+	is_mechanic_type_default = yes
+	royal_court = none
+
+	# Our maps are small, so the offices are counties. Vanilla's Byzantium uses duchies.
+	main_administrative_tier = county
+	min_appointment_tier = county
+
+	# Every administrative government must set these two. No title has its own soldiers
+	# here: the contract turns them off.
+	minimum_provincial_maa_tier = duchy
+	title_maa_setup = main_tier_and_top_liege
+
+	house_power = { value = tct_house_power }
+
+	domicile_type = tct_estate
+	vassal_contract_group = tct_governor
+
+	primary_holding = castle_holding
+	valid_holdings = { city_holding }
+	required_county_holdings = { castle_holding city_holding church_holding }
+
+	# Vanilla's names. Its interface looks for them.
+	flags = {
+		government_is_administrative
+		government_has_influence
+		government_has_powerful_families
+		government_has_estate
+		government_is_settled
+		government_is_settled_non_tribal
+		government_uses_domicile_but_not_adventurer
+		government_uses_domain_limit
+		government_uses_admin_province_obligations
+	}
+
+	color = { 130 70 150 }
+}

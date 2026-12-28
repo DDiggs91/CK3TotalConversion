@@ -4,7 +4,10 @@ tct_eldest_child_law = {
 	index = 0
 
 	can_title_have = { always = yes }
-	should_start_with = { always = yes }
+	# Governors have tct_appointment_law instead
+	can_keep = { tct_is_governor = no }
+	can_have = { tct_is_governor = no }
+	should_start_with = { tct_is_governor = no }
 
 	succession = {
 		order_of_succession = inheritance
@@ -23,6 +26,9 @@ tct_shared_law = {
 	index = 1
 
 	can_title_have = { always = no }
+	can_keep = { tct_is_governor = no }
+	can_have = { tct_is_governor = no }
+	should_start_with = { always = no }
 
 	succession = {
 		order_of_succession = inheritance

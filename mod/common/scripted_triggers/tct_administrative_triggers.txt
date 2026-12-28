@@ -1,0 +1,17 @@
+﻿# Someone who serves a liege in an administrative realm
+tct_is_governor = {
+	government_has_mechanic = administrative
+	is_independent_ruler = no
+}
+
+# Used on a title. An office is the main title of a governor in the realm of $LIEGE$.
+tct_is_office_in_realm_of = {
+	exists = holder
+	is_noble_family_title = no
+	has_order_of_succession = appointment
+	holder = {
+		tct_is_governor = yes
+		top_liege = $LIEGE$
+		primary_title = prev
+	}
+}

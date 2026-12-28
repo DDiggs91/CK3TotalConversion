@@ -1,0 +1,35 @@
+﻿# Governors don't choose who follows them: the office goes to the best candidate.
+# The two ways to inherit in tct_laws.txt are closed to governors, so that they
+# always end up with this law. An independent ruler still inherits as before.
+tct_appointment_law = {
+	law_group_type = succession_order_laws
+	index = 2
+
+	can_keep = { tct_is_governor = yes }
+	can_have = { tct_is_governor = yes }
+	should_start_with = { tct_is_governor = yes }
+
+	succession = {
+		order_of_succession = appointment
+		appointment_type = tct_governor_appointment
+	}
+	flag = tct_appointment_succession
+
+	ai_will_do = 0
+}
+
+# The game's code looks this law up by name and gives it to each family title. The
+# title goes to the next head of the family.
+noble_family_succession_law = {
+	law_group_type = title_succession_laws
+	index = 0
+
+	can_title_have = { is_noble_family_title = yes }
+	should_show_for_title = { always = no }
+	can_remove_from_title = { always = no }
+
+	succession = {
+		order_of_succession = noble_family
+		title_division = single_heir
+	}
+}
