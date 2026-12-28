@@ -23,8 +23,8 @@ There are three deliverables:
 | Game version | CK3 1.21.2 on Steam. Support one version at a time. |
 | DLC | Build and test with every DLC that adds systems installed. The template may depend on them, and running without them is not a goal. Cosmetic DLC must not be required. |
 | Vanilla rules, UI and art | Keep, except for the large DLC systems (see below). |
-| Vanilla content | Remove all of it, including generic content such as traits, buildings, men-at-arms and events. Replace it with our own minimal examples. |
-| Large DLC systems (travel and activities, epidemics, nomads, administrative government, landless adventurers, trade and similar; Phase 3 sets the full list) | Iteration 1: turn off or remove, and document how. Iteration 2: remake each as a small example. |
+| Vanilla content | Remove all of it, including generic content such as traits, doctrines, buildings, men-at-arms and events. Replace it with our own minimal examples. |
+| Large DLC systems (travel and activities, epidemics, nomads, administrative government, landless adventurers, trade and similar; Phase 3 sets the full list) | Iteration 1: turn off or remove, and document how. Iteration 2: remake each as a small example. Exception: iteration 1 includes one example activity. |
 | Map | One small, finished, invented continent. A map generator is not a deliverable. Scripts used to make the map are fine. |
 | Style | Plain and unthemed ("Example Kingdom", "Example Faith"), so it is easy to search and replace. |
 | Docs | Markdown in the repo, one page per feature, linked to its working example. |
@@ -39,10 +39,10 @@ If the engine or UI needs a specific vanilla item to exist, keep the smallest po
 **One working example of each:**
 
 - **World:** map, landed titles, title and province history, bookmark and start date
-- **People:** characters, dynasties, traits
+- **People:** characters, dynasties, traits, education
 - **Society:** cultures, religions, a custom government
 - **Realm:** buildings, men-at-arms, council positions
-- **Gameplay:** events, decisions, formable titles, schemes, lifestyles
+- **Gameplay:** events, decisions, formable titles, schemes, lifestyles, one activity
 
 English text (localization) is needed for all of them. Supporting pieces, such as laws, reasons for war (casus belli) and character interactions, are included only as far as the rules need them to work.
 
