@@ -4,10 +4,13 @@
 	decaying = yes
 }
 
+# A guest can get this twice: from the host's choice in tct_fair.1, and when the fair
+# ends. Without stacking, the second would only restart the first.
 tct_enjoyed_fair_opinion = {
 	opinion = 15
 	years = 5
 	decaying = yes
+	stacking = yes
 }
 
 tct_imprisoned_me_opinion = {

@@ -76,8 +76,18 @@ tct_activity_fair = {
 		defaults = { 1 = tct_invite_vassals }
 	}
 	can_be_activity_guest = {
-		is_adult = yes
-		is_imprisoned = no
+		is_available_quick = {
+			adult = yes
+			alive = yes
+			in_army = no
+			imprisoned = no
+			incapable = no
+		}
+		# Not busy with a different activity
+		OR = {
+			NOT = { exists = involved_activity }
+			involved_activity ?= scope:host.involved_activity
+		}
 		in_diplomatic_range = scope:host
 	}
 	guest_join_chance = {
@@ -99,9 +109,10 @@ tct_activity_fair = {
 		default = tct_enjoy_intent
 	}
 
-	# --- The AI
+	# --- The AI. It ignores activities that score 20 or less, which is set by
+	# ACTIVITY_SCORE_THRESHOLD in vanilla's defines.
 	ai_will_do = {
-		value = 20
+		value = 50
 		if = {
 			limit = { gold < 300 }
 			value = 0

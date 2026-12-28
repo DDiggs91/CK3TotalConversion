@@ -314,10 +314,11 @@ tct_religions_rite_has_our_doctrines = {
 # Removes the king's education first, because a character has only one.
 tct_education_ends_with_a_trait = {
 	character_target = tct0001
-	effect = {
-		remove_trait = tct_education_craft_2
-		tct_finish_education_effect = yes
+	effect = { remove_trait = tct_education_craft_2 }
+	assert = {
+		NOT = { any_character_trait = { has_trait_category = education } }
 	}
+	effect = { tct_finish_education_effect = yes }
 	expect = {
 		OR = {
 			has_trait = tct_education_craft_1
@@ -332,8 +333,17 @@ tct_education_child_can_learn = {
 	expect = { has_focus = tct_education_war }
 }
 
+# His stewardship is at least as high as his martial skill, so the default is crafts.
+tct_education_child_gets_a_default = {
+	character_target = tct0008
+	effect = { set_default_education = yes }
+	expect = { has_focus = tct_education_craft }
+}
+
+# Not the northern king: tct_wars_conquest_can_start puts him at war, and a ruler at war
+# can't host a fair.
 tct_activities_king_can_host_a_fair = {
-	character_target = tct0001
+	character_target = tct0011
 	effect = { add_gold = 500 }
 	expect = { can_host_activity = tct_activity_fair }
 }

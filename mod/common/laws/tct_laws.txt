@@ -73,5 +73,12 @@ tct_large_army_law = {
 		domain_tax_mult = -0.15
 	}
 	pass_cost = { prestige = 200 }
-	ai_will_do = 0
+	# The AI only passes laws that score above 0. It wants this one during a war.
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { is_at_war = yes }
+			add = 10
+		}
+	}
 }

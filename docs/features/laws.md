@@ -17,6 +17,7 @@ Laws are rules a ruler sets for the whole realm. Contracts set what each vassal 
 ## How it fits together
 
 - Every ruler needs a law that says who inherits. `should_start_with` hands it out at the start of the game.
+- The AI only passes a law whose `ai_will_do` is above 0. Here that is only the larger army, during a war.
 - The `succession` block picks one of the game's own ways to inherit. Its options are listed in vanilla's `_laws.info`.
 - Our government names the contract group in `vassal_contract_group`.
 
