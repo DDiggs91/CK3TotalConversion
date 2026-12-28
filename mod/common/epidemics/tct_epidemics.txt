@@ -1,0 +1,123 @@
+﻿# A mild fever. The chances suit a world of 36 baronies, because an outbreak is
+# rolled for every barony once a year. Lower them for a larger map.
+tct_fever = {
+	trait = tct_fever
+	color = { 150 150 40 }
+	priority = 1
+
+	# How it looks on the map. The texture is vanilla's.
+	shader_data = {
+		strength = 0.5
+		edge_fade = 0.3
+		tile_multiplier = 0.006
+		texture_index = 0
+		channel = blue
+	}
+
+	name = { desc = epidemic_tct_fever }
+
+	can_infect_character = {
+		NOT = { has_trait = tct_fever }
+		NOT = { has_character_flag = tct_fever_immunity }
+	}
+
+	# Percent per month for each person in an infected barony
+	character_infection_chance = {
+		value = 4
+		if = {
+			limit = {
+				scope:epidemic = { outbreak_intensity >= major }
+			}
+			add = 4
+		}
+	}
+
+	# The game does not add the trait by itself
+	on_character_infected = { tct_catch_fever_effect = yes }
+
+	on_province_infected = {
+		county.holder ?= {
+			if = {
+				limit = { capital_province = root }
+				trigger_event = tct_epidemic.1
+			}
+		}
+	}
+
+	# Read by tct_fever_cooldown_mult, so that the fever does not come straight back
+	on_province_recovered = {
+		set_variable = {
+			name = tct_had_fever
+			years = 10
+		}
+	}
+
+	# How bad it is in one barony, from 0 to 100. The highest level reached applies.
+	infection_levels = {
+		10 = {
+			province_modifier = { all_tax_mult = -0.05 }
+		}
+		50 = {
+			province_modifier = {
+				all_tax_mult = -0.1
+				popular_opinion_add = -2
+			}
+		}
+		80 = {
+			province_modifier = {
+				all_tax_mult = -0.2
+				popular_opinion_add = -5
+			}
+			county_modifier = { control_baseline_add = -5 }
+		}
+	}
+
+	# How far one outbreak goes. All chances are percentages.
+	outbreak_intensities = {
+		minor = {
+			outbreak_chance = {
+				value = 0.15
+				multiply = tct_fever_cooldown_mult
+			}
+			spread_chance = {
+				value = 10
+				multiply = tct_fever_cooldown_mult
+			}
+			max_provinces = { 3 6 }
+			infection_progress_duration = { days = { 40 60 } }
+			infection_duration = { months = { 2 3 } }
+			infection_recovery_duration = { days = 30 }
+		}
+
+		major = {
+			outbreak_chance = {
+				value = 0.03
+				multiply = tct_fever_cooldown_mult
+			}
+			spread_chance = {
+				value = 15
+				multiply = tct_fever_cooldown_mult
+			}
+			max_provinces = { 8 12 }
+			infection_progress_duration = { days = { 30 40 } }
+			infection_duration = { months = { 3 5 } }
+			infection_recovery_duration = { days = 30 }
+		}
+
+		# Never starts by itself. It is here so that script or the console can start one.
+		apocalyptic = {
+			outbreak_chance = {
+				value = 0
+				multiply = tct_fever_cooldown_mult
+			}
+			spread_chance = {
+				value = 20
+				multiply = tct_fever_cooldown_mult
+			}
+			max_provinces = { 12 18 }
+			infection_progress_duration = { days = { 20 30 } }
+			infection_duration = { months = { 5 8 } }
+			infection_recovery_duration = { days = 30 }
+		}
+	}
+}

@@ -1,0 +1,23 @@
+﻿l_english:
+ epidemic_tct_fever: "Example Fever"
+ trait_tct_fever: "Example Fever"
+ trait_tct_fever_desc: "This character has a fever, and needs rest."
+ tct_death_fever: "died from [GetTrait('tct_fever').GetName( CHARACTER.Self )]"
+ tct_fever_caught_title: "Caught the Example Fever"
+ tct_fever_recovered_title: "Recovered from the Example Fever"
+
+ tct_infirmary_1: "Example Infirmary"
+ tct_infirmary_1_desc: "An example building that keeps disease down."
+ building_type_tct_infirmary_1: "Example Infirmaries"
+ building_type_tct_infirmary_1_desc: "An example building that keeps disease down."
+ tct_physician_treatment_desc: "People at court recover from the Example Fever in about half the time"
+
+ tct_closed_gates_modifier: "Example Closed Gates"
+ tct_closed_gates_modifier_desc: "Few people come or go, so disease finds it harder to spread."
+ tct_care_for_the_sick_modifier: "Example Care for the Sick"
+ tct_care_for_the_sick_modifier_desc: "The ruler pays for the care of the sick."
+
+ tct_epidemic.1.t: "Fever in the Capital"
+ tct_epidemic.1.desc: "The [epidemic.GetName] has reached my capital. People are falling ill, and they look to me."
+ tct_epidemic.1.a: "Close the gates."
+ tct_epidemic.1.b: "Pay for their care."

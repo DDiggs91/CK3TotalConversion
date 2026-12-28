@@ -1,0 +1,87 @@
+﻿# Tests for epidemics. Run them in the game with: scripted_tests tct_epidemic
+# They change the game they run in, so use a new game each time.
+
+tct_epidemic_outbreak_infects_a_barony = {
+	title_target = b_tct_dune_1
+	effect = {
+		title_province = {
+			create_epidemic_outbreak = {
+				type = tct_fever
+				intensity = minor
+			}
+		}
+	}
+	expect = {
+		title_province = {
+			any_province_epidemic = { epidemic_type = epidemic_type:tct_fever }
+		}
+	}
+}
+
+tct_epidemic_person_falls_ill = {
+	character_target = tct0002
+	assert = { NOT = { has_trait = tct_fever } }
+	effect = { tct_catch_fever_effect = yes }
+	expect = { has_trait = tct_fever }
+}
+
+tct_epidemic_person_recovers_and_is_immune = {
+	character_target = tct0004
+	effect = {
+		tct_catch_fever_effect = yes
+		tct_recover_from_fever_effect = yes
+	}
+	expect = {
+		NOT = { has_trait = tct_fever }
+		has_character_flag = tct_fever_immunity
+	}
+}
+
+tct_epidemic_fever_can_be_a_cause_of_death = {
+	character_target = tct0001
+	effect = {
+		create_character = {
+			template = tct_wanderer
+			location = capital_province
+			save_scope_as = patient
+		}
+		scope:patient = {
+			add_trait = tct_fever
+			death = { death_reason = tct_death_fever }
+		}
+	}
+	expect = {
+		scope:patient = {
+			is_alive = no
+			death_reason = tct_death_fever
+		}
+	}
+}
+
+tct_epidemic_physician_can_be_appointed = {
+	character_target = tct0001
+	target = {
+		flag = physician
+		character_target = tct0002
+	}
+	effect = {
+		appoint_court_position = {
+			recipient = scope:physician
+			court_position = court_physician_court_position
+		}
+	}
+	expect = { employs_court_position = court_physician_court_position }
+}
+
+tct_epidemic_closed_gates_give_resistance = {
+	title_target = c_tct_pine
+	effect = {
+		add_county_modifier = {
+			modifier = tct_closed_gates_modifier
+			years = 1
+		}
+	}
+	expect = {
+		title_province = { epidemic_resistance >= 20 }
+	}
+}

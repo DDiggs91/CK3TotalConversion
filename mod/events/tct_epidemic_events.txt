@@ -1,0 +1,58 @@
+﻿namespace = tct_epidemic
+
+# The fever reaches a ruler's capital. Fired by on_province_infected in
+# common/epidemics/tct_epidemics.txt, which also passes on scope:epidemic.
+tct_epidemic.1 = {
+	type = character_event
+	title = tct_epidemic.1.t
+	desc = tct_epidemic.1.desc
+	theme = plague
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		tct_is_available_adult = yes
+		exists = capital_county
+	}
+
+	cooldown = { years = 5 }
+
+	# Close the gates
+	option = {
+		name = tct_epidemic.1.a
+		capital_county = {
+			add_county_modifier = {
+				modifier = tct_closed_gates_modifier
+				years = 1
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	# Pay for care
+	option = {
+		name = tct_epidemic.1.b
+		trigger = { short_term_gold >= 50 }
+		remove_short_term_gold = 50
+		capital_county = {
+			add_county_modifier = {
+				modifier = tct_care_for_the_sick_modifier
+				years = 1
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# Recovery, planned by tct_catch_fever_effect. It does not fire if the person has died.
+tct_epidemic.2 = {
+	type = character_event
+	hidden = yes
+
+	trigger = { has_trait = tct_fever }
+
+	immediate = { tct_recover_from_fever_effect = yes }
+}
