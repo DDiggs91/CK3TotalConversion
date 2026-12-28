@@ -41,7 +41,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $modFolder 'descriptor.mod'))) { thr
 New-Item -ItemType Directory -Path $installDir -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ck3-bridge.ps1') -Destination $installDir -Force
 
-$config = @{
+$settings = @{
     RepoPath        = $repo
     GameExe         = $GameExe
     UserDir         = $userDir
@@ -49,17 +49,17 @@ $config = @{
     # The only console commands a test may use.
     ConsoleCommands = @('scripted_tests', 'observe', 'save_every', 'script_docs', 'dump_data_types')
 }
-[IO.File]::WriteAllText((Join-Path $installDir 'config.json'), (ConvertTo-Json $config), $utf8)
+[IO.File]::WriteAllText((Join-Path $installDir 'config.json'), (ConvertTo-Json $settings), $utf8)
 
 $launcher = "@echo off`r`ntitle CK3 bridge`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0ck3-bridge.ps1`"`r`npause`r`n"
 [IO.File]::WriteAllText((Join-Path $installDir 'Start CK3 bridge.cmd'), $launcher, (New-Object Text.ASCIIEncoding))
 
 # The game finds mods through small files in its user folder that point at the real one.
-$modList = Join-Path $userDir 'mod'
-New-Item -ItemType Directory -Path $modList -Force | Out-Null
-$descriptor = [IO.File]::ReadAllText((Join-Path $modFolder 'descriptor.mod')).TrimEnd()
-$pointer = "$descriptor`npath=`"$($modFolder.Replace('\', '/'))`"`n"
-[IO.File]::WriteAllText((Join-Path $modList 'tct_template.mod'), $pointer, $utf8)
+# The helper writes that file, and does so again before each launch.
+# Its variables are shared with this script, and $Config is one of them.
+. (Join-Path $installDir 'ck3-bridge.ps1') -LoadOnly
+$script:Config = [pscustomobject]$settings
+Write-ModPointer
 
 Write-Host 'Installed the CK3 bridge.'
 Write-Host "  Game:       $GameExe"

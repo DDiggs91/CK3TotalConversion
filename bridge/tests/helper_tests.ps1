@@ -119,6 +119,16 @@ try {
         try { Assert-Refused { Wait-WithStatus 30 } 'interrupted by a stop request' }
         finally { Remove-Item "$repo/.bridge/requests/stop-request.json" }
     }
+    Test-Case 'the game gets the current replace_path lines' {
+        New-Item -ItemType Directory -Path "$repo/mod" | Out-Null
+        $file = "$repo/mod/descriptor.mod"
+        [IO.File]::WriteAllText($file, "name=`"My mod`"`ntags={`n`t`"X`"`n}`npath=`"C:/other`"`narchive=`"x.zip`"`nreplace_path=`"common/traits`"`n")
+        Write-ModPointer
+        $folder = "$repo/mod".Replace('\', '/')
+        Assert-Equal ([IO.File]::ReadAllText("$user/mod/tct_template.mod")) "name=`"My mod`"`nreplace_path=`"common/traits`"`npath=`"$folder`"`n"
+        [IO.File]::WriteAllText($file, 'replace_path="../other"')
+        Assert-Refused { Write-ModPointer } 'cannot use'
+    }
     Test-Case 'the mod list and autosaves are restored' {
         [IO.File]::WriteAllText("$user/dlc_load.json", 'mine')
         [IO.File]::WriteAllText("$user/save games/autosave.ck3", 'my save')
