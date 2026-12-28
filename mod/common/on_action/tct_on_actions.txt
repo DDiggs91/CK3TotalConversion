@@ -11,13 +11,28 @@ tct_yearly = {
 	}
 }
 
-# Every character's birthday. A child gets a personality from the age of 8, and education ends
-# at 16.
+# Every character's birthday. A child starts learning at 6 and gets a personality from the
+# age of 8. Education ends at 16.
 on_birthday = {
 	on_actions = {
+		tct_start_education
 		tct_find_personality
 		tct_grow_up
 	}
+}
+
+# The game does not choose an education by itself. This picks the one whose is_default
+# is true, unless the child already has one.
+tct_start_education = {
+	trigger = {
+		age >= 6
+		is_adult = no
+		NOR = {
+			has_focus = tct_education_craft
+			has_focus = tct_education_war
+		}
+	}
+	effect = { set_default_education = yes }
 }
 
 tct_find_personality = {
