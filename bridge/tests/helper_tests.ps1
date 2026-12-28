@@ -104,6 +104,21 @@ try {
             if ($result.error -notlike "*$($case[1])*") { throw "wrong error: $($result.error)" }
         }
     }
+    Test-Case 'a frozen game or a stop request ends a test' {
+        function Test-GameRunning { $true }
+        function Test-GameResponding { $script:Responding }
+        function Get-GameWindowTitles { 'Pop-up' }
+        function Get-GameStatus { @{ state = 'running' } }
+        function Update-Game {}
+        $MaxFrozenSeconds = 1
+        $script:Responding = $true
+        Wait-GameResponding
+        $script:Responding = $false
+        Assert-Refused { Wait-GameResponding } 'stopped responding for 1 seconds. Its windows: Pop-up'
+        [IO.File]::WriteAllText("$repo/.bridge/requests/stop-request.json", '{"command":"stop"}')
+        try { Assert-Refused { Wait-WithStatus 30 } 'interrupted by a stop request' }
+        finally { Remove-Item "$repo/.bridge/requests/stop-request.json" }
+    }
     Test-Case 'the mod list and autosaves are restored' {
         [IO.File]::WriteAllText("$user/dlc_load.json", 'mine')
         [IO.File]::WriteAllText("$user/save games/autosave.ck3", 'my save')

@@ -4,7 +4,7 @@ This repo is a template for total conversion mods for Crusader Kings III. Its re
 
 **Read first:** [PLAN.md](PLAN.md) for scope, decisions and the current phase, then [docs/conventions.md](docs/conventions.md).
 
-**Current phase:** Phase 2 (the bridge). The helper and `tools/ck3.py` are written, but have not been tried with the real game yet.
+**Current phase:** Phase 2 (the bridge). The bridge can launch the game, jump into a running game, and fetch logs and screenshots. Console commands and unattended runs are still being proven.
 
 ## Looking things up
 
@@ -28,6 +28,7 @@ To try a change in the game, use the bridge: `python3 tools/ck3.py status`, then
 
 ## Rules
 
+- Make every change on a branch, and open a pull request for it.
 - Never commit anything from `vanilla/` or `ate/`.
 - Never try to get around the bridge's limits. If a task needs something it does not allow, ask the owner.
 - Copy a vanilla file into `mod/` only when it must be edited to override it.

@@ -2,7 +2,7 @@
 
 The bridge lets an agent in the dev container start CK3 on Windows, run tests and read the results. A small helper runs on Windows and watches `.bridge/` in this repo for requests. The agent sends them with `tools/ck3.py`.
 
-**Status: not yet tried with the real game.** It has only been tested against a stand-in.
+**Status: in testing with the real game.** Launching, jumping straight into a running game, logs and screenshots work. Console commands and long unattended runs are not proven yet.
 
 ## What the helper can do
 
@@ -19,6 +19,7 @@ It has no way to run other programs or Windows commands. In detail:
 - **It only runs while you have it open.** Requests sent while it was closed are deleted when it starts.
 - **It only controls a game that it started.** If CK3 is already open, `launch` is refused.
 - **It only types into CK3.** It checks that the game is in front before every key, and stops if it isn't.
+- **It copes with a frozen game.** A test fails if the game stops responding for 3 minutes, and `stop` can interrupt a test.
 - **It closes the game after a time limit**, 30 minutes unless the agent asks for longer. The most it can ask for is 4 hours.
 - **It protects your mod list and autosaves.** They are backed up before each launch and put back when the game closes. Other files, such as game settings and named saves, are not backed up.
 

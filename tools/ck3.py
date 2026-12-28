@@ -27,7 +27,7 @@ def read_json(path: Path) -> dict | None:
         return None
 
 
-def live_status(timeout: float = 8) -> dict | None:
+def live_status(timeout: float = 20) -> dict | None:
     """Return the helper's status, or None if its beat does not change."""
     first = read_json(BRIDGE / "status.json")
     end = time.monotonic() + timeout
@@ -99,6 +99,7 @@ def main() -> int:
     commands.add_parser("screenshot", help="take a picture of the game window")
     test = commands.add_parser("test", help="run a test from tests/bridge")
     test.add_argument("name")
+    test.add_argument("--timeout", type=int, default=900, help="seconds to wait for the test (default 900)")
     options = parser.parse_args()
 
     if options.command == "status":
@@ -114,7 +115,7 @@ def main() -> int:
                 args[name] = getattr(options, name)
     elif options.command == "test":
         args = {"name": options.name}
-        timeout = 60 * 60
+        timeout = options.timeout
 
     result, folder = send(options.command, args, timeout)
     if not result["ok"]:

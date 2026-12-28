@@ -18,9 +18,10 @@ param(
 Set-StrictMode -Version 2
 $ErrorActionPreference = 'Stop'
 
-$HelperVersion = 1
+$HelperVersion = 2
 $ModFile = 'mod/tct_template.mod'
 $RelaunchGraceSeconds = 20
+$MaxFrozenSeconds = 180
 $MaxLogBytes = 50MB
 $MaxRequestBytes = 8KB
 
@@ -207,9 +208,12 @@ function Read-TestSteps([string]$Name) {
 function Initialize-Native {
     Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
 
 public static class BridgeNative
 {
@@ -223,16 +227,47 @@ public static class BridgeNative
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr window);
-    [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int command);
+    [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr window, int command);
     [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out RECT rect);
     [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr window, IntPtr dc, uint flags);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
+    delegate bool WindowCallback(IntPtr window, IntPtr data);
+    [DllImport("user32.dll")] static extern bool EnumWindows(WindowCallback callback, IntPtr data);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr window, StringBuilder text, int size);
     [DllImport("user32.dll", SetLastError = true)] static extern uint SendInput(uint count, INPUT[] inputs, int size);
 
     const uint KeyUp = 2, Unicode = 4, ScanCode = 8;
 
     public static void Init() { SetProcessDPIAware(); }
     public static bool IsForeground(IntPtr window) { return GetForegroundWindow() == window; }
+
+    static uint OwnerOf(IntPtr window)
+    {
+        uint process;
+        GetWindowThreadProcessId(window, out process);
+        return process;
+    }
+
+    // True for the game's own pop-ups as well as its main window.
+    public static bool IsProcessInFront(int process) { return OwnerOf(GetForegroundWindow()) == (uint)process; }
+
+    public static string[] WindowTitles(int process)
+    {
+        var titles = new List<string>();
+        EnumWindows(delegate(IntPtr window, IntPtr data)
+        {
+            if (IsWindowVisible(window) && OwnerOf(window) == (uint)process)
+            {
+                var text = new StringBuilder(200);
+                GetWindowText(window, text, text.Capacity);
+                titles.Add(text.ToString());
+            }
+            return true;
+        }, IntPtr.Zero);
+        return titles.ToArray();
+    }
 
     static void Send(ushort vk, ushort scan, uint flags)
     {
@@ -247,7 +282,7 @@ public static class BridgeNative
 
     public static void Focus(IntPtr window)
     {
-        if (IsIconic(window)) ShowWindow(window, 9);
+        if (IsIconic(window)) ShowWindowAsync(window, 9);
         if (IsForeground(window)) return;
         // Windows only lets a background program change focus after input, so tap Alt.
         Send(0x12, 0, 0);
@@ -258,7 +293,7 @@ public static class BridgeNative
     public static void PressScanCode(ushort code)
     {
         Send(0, code, ScanCode);
-        System.Threading.Thread.Sleep(50);
+        Thread.Sleep(50);
         Send(0, code, ScanCode | KeyUp);
     }
 
@@ -268,8 +303,25 @@ public static class BridgeNative
         Send(0, c, Unicode | KeyUp);
     }
 
-    // Returns false if the picture came out as one flat colour.
+    // Returns false if the picture came out as one flat colour. Asking a frozen
+    // window for its picture never returns, so that runs on a thread we can abandon.
     public static bool Capture(IntPtr window, string path, bool fromScreen)
+    {
+        bool good = false;
+        Exception problem = null;
+        var thread = new Thread(delegate()
+        {
+            try { good = CaptureNow(window, path, fromScreen); }
+            catch (Exception e) { problem = e; }
+        });
+        thread.IsBackground = true;
+        thread.Start();
+        if (!thread.Join(10000)) throw new TimeoutException("The game did not answer the screenshot request.");
+        if (problem != null) throw problem;
+        return good;
+    }
+
+    static bool CaptureNow(IntPtr window, string path, bool fromScreen)
     {
         RECT r;
         if (!GetWindowRect(window, out r) || r.Right <= r.Left || r.Bottom <= r.Top)
@@ -348,12 +400,17 @@ function Send-ConsoleCommand([string]$Text) {
 
 function Save-Screenshot([string]$Path) {
     $window = Get-GameWindow
-    if ([BridgeNative]::Capture($window, $Path, $false)) { return 'window' }
-    # Some graphics modes cannot be captured directly. Copying from the screen
-    # works, but only when the game is in front, so other windows stay private.
-    $window = Set-GameFocus
+    if (Test-GameResponding) {
+        try { if ([BridgeNative]::Capture($window, $Path, $false)) { return 'window' } }
+        catch { Write-Host "  $($_.Exception.Message)" }
+    }
+    # Some graphics modes, and a frozen game, cannot be captured directly.
+    # Copying from the screen works, but only when the game or one of its
+    # pop-ups is in front, so other windows stay private.
+    $process = $script:Game.Process.Id
+    if (-not [BridgeNative]::IsProcessInFront($process)) { [BridgeNative]::Focus($window) }
     Start-Sleep -Milliseconds 500
-    Assert-GameFocus $window
+    if (-not [BridgeNative]::IsProcessInFront($process)) { throw 'The game is not in front, so no screenshot was taken.' }
     if ([BridgeNative]::Capture($window, $Path, $true)) { return 'screen' }
     'blank'
 }
@@ -364,6 +421,27 @@ function Get-GameProcess { @(Get-Process -Name ck3 -ErrorAction SilentlyContinue
 
 function Test-GameRunning {
     [bool]($script:Game -and -not $script:Game.ExitSeen -and -not $script:Game.Process.HasExited)
+}
+
+function Test-GameResponding {
+    if (-not (Test-GameRunning)) { return $false }
+    $script:Game.Process.Refresh()
+    # Windows itself waits up to 5 seconds before calling a program frozen.
+    $script:Game.Process.Responding
+}
+
+function Get-GameWindowTitles { [BridgeNative]::WindowTitles($script:Game.Process.Id) }
+
+function Test-StopRequested {
+    foreach ($file in @(Get-ChildItem -LiteralPath (Get-BridgePath 'requests') -Filter '*.json' -File)) {
+        try {
+            Assert-NoLinks $file.FullName
+            if ($file.Length -le $MaxRequestBytes -and
+                ([IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json).command -ceq 'stop') { return $true }
+        }
+        catch { continue }
+    }
+    $false
 }
 
 function Update-Game {
@@ -496,8 +574,8 @@ function Get-GameStatus {
     if (Test-GameRunning) {
         $game.Process.Refresh()
         $status.state = 'running'
-        $status.window = $game.Process.MainWindowTitle
-        $status.responding = $game.Process.Responding
+        $status.windows = @(Get-GameWindowTitles)
+        $status.responding = Test-GameResponding
         $status.cpu_seconds = [int]$game.Process.TotalProcessorTime.TotalSeconds
         $status.closes_at = $game.Deadline.ToString('s')
     }
@@ -513,13 +591,31 @@ function Write-Status {
     catch { Write-Host "Could not write status: $($_.Exception.Message)" }
 }
 
+function Assert-TestCanContinue {
+    # A stop request is left in place here. The main loop handles it next.
+    Update-Game
+    Write-Status
+    if (-not (Test-GameRunning)) { throw 'The game closed during the test.' }
+    if (Test-StopRequested) { throw 'The test was interrupted by a stop request.' }
+}
+
 function Wait-WithStatus([int]$Seconds) {
     $end = (Get-Date).AddSeconds($Seconds)
     while ((Get-Date) -lt $end) {
         Start-Sleep -Milliseconds 1000
-        Update-Game
-        Write-Status
-        if (-not (Test-GameRunning)) { throw 'The game closed during the test.' }
+        Assert-TestCanContinue
+    }
+}
+
+function Wait-GameResponding {
+    # Long pauses are normal while the game loads or runs heavy script.
+    $end = (Get-Date).AddSeconds($MaxFrozenSeconds)
+    while (-not (Test-GameResponding)) {
+        Assert-TestCanContinue
+        if ((Get-Date) -gt $end) {
+            throw "The game stopped responding for $MaxFrozenSeconds seconds. Its windows: $((Get-GameWindowTitles) -join ', ')"
+        }
+        Start-Sleep -Milliseconds 1000
     }
 }
 
@@ -552,6 +648,9 @@ function Invoke-BridgeCommand($Request, [string]$Folder) {
             $files = @()
             foreach ($step in $steps) {
                 Write-Host "  $($step.Verb) $($step.Value)"
+                Assert-TestCanContinue
+                # A picture of a frozen game is still useful, so don't wait for that.
+                if ($step.Verb -ne 'screenshot') { Wait-GameResponding }
                 switch ($step.Verb) {
                     'console' { Send-ConsoleCommand $step.Value }
                     'key' { Send-GameKey $step.Value }
