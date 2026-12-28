@@ -102,7 +102,7 @@ Build and prove the bridge, first on the unmodified game and then on the empty m
 **Done when:** an agent can complete the full launch, test, collect and close cycle alone, including after a crash or a hang.
 
 ### Phase 3: Strip-down investigation
-Use the bridge to find out what can be removed, what must stay as a stub, and how to turn off the large DLC systems.
+Use the bridge to find out what can be removed, what must stay as a stub, and how to turn off the large DLC systems. Desk research is in [docs/vanilla-removal.md](docs/vanilla-removal.md).
 
 **Done when:** there is a tested list of what can and cannot be removed. This list is also a key part of the guide. Expect to update it in Phase 4, because some removals can only be confirmed once our own map and history replace vanilla's.
 
@@ -139,7 +139,7 @@ Remake each system as a small example, one at a time, using the same example, te
 |---|---|
 | CK3's no-graphics mode has reportedly crashed on launch since 1.16. | Plan for a visible game window. Retest in Phase 2. |
 | It is not yet known how to get into a running game, start a test, or run 50 years unattended. | Solve this first in Phase 2, because later phases depend on it. Section 5 lists promising leads. |
-| Vanilla scripts and the engine refer to each other heavily, so removing all content may break things in unexpected ways. | Remove one area at a time in Phase 3 and test each step. Fall back to stubs. |
+| Vanilla scripts and the engine refer to each other heavily, so removing all content may break things in unexpected ways. | Simulations show that clearing all content together breaks far less than removing one area at a time. Clear it, then add back stubs until the game loads without errors. |
 | `ck3-tiger` has no release for 1.21. We build a pinned development version that covers 1.21.2. | Treat it as a helpful first check. The game's own logs decide. |
 | A new game patch arrives mid-project. | Stay on 1.21.2 until iteration 1 is finished, then update on purpose. |
 

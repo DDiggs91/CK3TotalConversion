@@ -1,0 +1,131 @@
+# Removing vanilla content
+
+What can be removed from vanilla, and what has to stay. **Status: desk research for 1.21.2. None of it has been tested in the game yet.**
+
+It comes from two sources, and each misses things the other finds:
+
+- **Simulated removals** with `tools/simulate_removal.py`, which counts broken references between files. It cannot see what the game's own code needs. For example, removing `common/guest_system` breaks no references, but vanilla's notes say the code requires it.
+- **Vanilla's own comments**, such as "used in code, do not remove". Developers don't mark everything, so that list is incomplete.
+
+## Main finding: clear everything, then add back
+
+Removing one area at a time is the hard way, because everything left behind still refers to it. Removing all the content together takes most of those references with it.
+
+| Removed | Broken references left |
+|---|---|
+| Traits only | about 164,000 |
+| All content, but keeping the shared script folders (`scripted_effects`, `scripted_triggers`, `script_values` and similar) | about 88,000 |
+| All of `common`, `events` and the main `history` folders | about 30,000 |
+| All content and shared scripts, but keeping the support folders below | about 24,000 |
+
+Of those 24,000, about 10,000 are in `map_data`, which our own map replaces. Most of the rest are in art files: portraits, icons and the royal court scene.
+
+**Suggested approach:**
+
+1. Keep the support folders.
+2. Clear everything else, including the shared scripts.
+3. Add back small stubs for what the code, the interface and the art need.
+4. Load the game, read the log and repeat.
+
+## Support folders to keep
+
+These hold rules, interface and art settings, not content.
+
+- **Art and interface:** `accolade_icons`, `coat_of_arms`, `combat_effects`, `connection_arrows`, `console_groups`, `defines`, `ethnicities`, `event_2d_effects`, `event_backgrounds`, `event_themes`, `event_transitions`, `game_concepts`, `genes`, `graphical_unit_types`, `holding_sprawl_graphics`, `holding_sprawl_patterns`, `menu_scenes`, `message_filter_types`, `message_group_types`, `modifier_definition_formats`, `modifier_icons`, `morpheme_strip_rules`, `named_colors`, `playable_difficulty_infos`, `portrait_types`, `scripted_animations`, `trade_goods_graphics`
+- **Rules:** `ai_goaltypes`, `ai_war_stances`, `casus_belli_groups`, `character_backgrounds`, `character_interaction_categories`, `deathreasons`, `decision_group_types`, `guest_system`, `holdings`, `hook_types`, `law_groups`, `pool_character_selectors`, `raids`, `scripted_lists`, `succession_election`, `suggestions`, `terrain_types`, `title_types`, `vassal_stances`
+
+Some of these still mention vanilla content and will need editing. The largest are `coat_of_arms`, `ethnicities`, `trade_goods_graphics`, `terrain_types` and `succession_election`, with 150 to 600 broken references each.
+
+## What the interface needs
+
+With all of `common` except its settings removed, the interface files have about 700 broken references. Most are to these:
+
+| Kind | How many | Examples |
+|---|---|---|
+| Game concepts | 130 | Solved by keeping `game_concepts` |
+| Decisions | 48 | `create_holy_order_decision`, `commission_artifact_decision` |
+| Script values | 36 | `ai_men_at_arms_expense_gold_min` |
+| Scripted GUIs | 31 | `join_great_holy_war_directed` |
+| Custom localization | 21 | `GetCourtPositionConcept` |
+| Situation groups | 17 | Large DLC systems |
+| Relations | 14 | `friend`, `rival`, `lover`, `guardian` |
+| Activity guest groups | 11 | Large DLC systems |
+
+## Easiest to remove
+
+Removing any one of these broke at most one reference: `accolade_icons`, `accolade_names`, `ai_goaltypes`, `bookmarks`, `combat_phase_events`, `confederation_aspirations`, `connection_arrows`, `console_groups`, `courtier_guest_management`, `dynasty_house_mottos`, `effect_localization`, `flavorization`, `graphical_unit_types`, `guest_system`, `holding_sprawl_graphics`, `holy_orders`, `menu_scenes`, `modifier_icons`, `morpheme_strip_rules`, `province_terrain`, `ruler_objective_advice_types`, `scripted_costs`, `suggestions`, `tutorial_lessons`, and `history/cultures`, `history/provinces` and `history/titles`.
+
+That does not mean they are safe. The code may still need them, as with `guest_system`.
+
+## Marked as needed by the game's code
+
+Vanilla's comments say the code refers to these 118 items by name. Expect each to need at least a stub with the same name, unless a test in the game shows otherwise. Vanilla's `_scripted_character_templates.info`, `_character_backgrounds.info` and `_guest_system.info` add that `herder_character`, the `commander` background and both guest system keys are required.
+
+| File | Items |
+|---|---|
+| `common/activities/activity_group_types/00_activity_group_types.txt` | `joinable`, `invitations`, `grand`, `activities`, `unavailable`, `debug` |
+| `common/ai_war_stances/00_ai_war_stances.txt` | *(every stance in the file)* |
+| `common/buildings/tgp_great_project_buildings.txt` | `mandala_capital_01` |
+| `common/casus_belli_types/09_mpo_wars.txt` | `migration_cb` |
+| `common/character_interactions/00_alliance.txt` | `join_vassal_war_interaction` |
+| `common/character_interactions/00_education_interactions.txt` | `offer_ward_interaction` |
+| `common/character_interactions/00_grant_titles_interaction.txt` | `grant_title_to_new_random_character_interaction` |
+| `common/character_interactions/00_heir.txt` | `designate_heir_interaction` |
+| `common/character_interactions/00_marriage_interactions.txt` | `marry_off_interaction` |
+| `common/character_interactions/00_religious_interactions.txt` | `hof_redirect_great_holy_war_interaction` |
+| `common/character_interactions/00_tributary_interactions.txt` | `cease_paying_tribute_interaction` |
+| `common/character_interactions/06_ep3_interactions.txt` | `support_candidacy_interaction`, `demand_admin_interaction`, `request_ally_title_troops_interaction` |
+| `common/character_interactions/10_tgp_interactions.txt` | `request_great_project_contribution_interaction`, `create_ceremonial_claimant_faction_against_interaction` |
+| `common/character_interactions/gdp_merchant_sponsor_construction_interaction.txt` | `merchant_sponsor_construction_interaction` |
+| `common/council_tasks/00_steward_tasks.txt` | `task_accept_culture` |
+| `common/diarchies/diarchy_types/00_regencies.txt` | `temporary_regency`, `regency` |
+| `common/event_backgrounds/01_event_backgrounds.txt` | `study` |
+| `common/governments/00_government_types.txt` | `feudal_government`, `mercenary_government`, `holy_order_government`, `landless_adventurer_government`, `nomad_government`, `herder_government`, `merchant_government` |
+| `common/governments/02_theocratic_government_types.txt` | `theocracy_government` |
+| `common/holding_sprawl_graphics/00_holding_sprawl_graphics.txt` | `default` |
+| `common/laws/04_republic_laws.txt` | `republic_assembly_voting_thresholds_simple_majority` |
+| `common/message_group_types/00_message_group_types.txt` | `default` |
+| `common/modifiers/00_province_modifiers.txt` | `recently_looted_modifier`, `recently_bartered_modifier` |
+| `common/modifiers/01_court_grandeur_modifiers.txt` | `court_grandeur_level_0` |
+| `common/modifiers/trade_good_price_modifiers.txt` | `trade_good_wood_buy_price_add_modifier` |
+| `common/on_action/dlc/pam/pam_on_actions.txt` | `on_rite_yearly`, `on_clerical_region_faith_mismatch`, `on_challenger_removed` |
+| `common/opinion_modifiers/00_intrigue_scheme_opinions.txt` | `scheming_against_me` |
+| `common/pool_character_selectors/00_clergy.txt` | `pool_theocratic_succession` |
+| `common/roads/road_modifiers/00_road_modifiers.txt` | `road_modifiers_default` |
+| `common/schemes/scheme_types/find_follower_of_faith.txt` | `find_follower_of_faith` |
+| `common/script_values/00_ai_values.txt` | `ai_men_at_arms_expense_gold_min`, `ai_men_at_arms_expense_gold_ideal`, `ai_men_at_arms_expense_gold_max`, `ai_men_at_arms_expense_prestige_min`, `ai_men_at_arms_expense_prestige_ideal`, `ai_men_at_arms_expense_prestige_max`, `ai_men_at_arms_expense_herd_min`, `ai_men_at_arms_expense_herd_ideal`, `ai_men_at_arms_expense_herd_max`, `ai_men_at_arms_expense_treasury_min`, `ai_men_at_arms_expense_treasury_ideal`, `ai_men_at_arms_expense_treasury_max`, `ai_men_at_arms_expense_barter_goods_min`, `ai_men_at_arms_expense_barter_goods_ideal`, `ai_men_at_arms_expense_barter_goods_max` |
+| `common/script_values/00_character_legacy_values.txt` | `legacy_score` |
+| `common/script_values/00_court_amenities_values.txt` | `court_amenity_cooldown_months` |
+| `common/script_values/00_culture_values.txt` | `court_language_ai_score` |
+| `common/script_values/00_ep1_script_values.txt` | `court_grandeur_minimum_expected_value`, `court_grandeur_level_difference_modifier_multiplier` |
+| `common/script_values/00_title_tiers_values.txt` | `create_title_counties_percentage`, `usurp_title_counties_percentage` |
+| `common/script_values/01_dynamic_values.txt` | `battle_winner_gold_gain`, `battle_winner_prestige_gain`, `battle_winner_piety_gain`, `random_ruler_chance_for_female`, `random_theocratic_ruler_chance_for_female`, `num_perk_points` |
+| `common/script_values/02_religion_values.txt` | `great_holy_war_target_kingdom_weight`, `ghw_score_mult`, `ghw_max_score_percentage`, `ghw_war_start_handout_percentage`, `holy_war_defensive_join_value` |
+| `common/script_values/07_ep3_values.txt` | `ep3_hire_laamp_mercs_cost_value`, `administrative_house_power_score` |
+| `common/script_values/09_mpo_values.txt` | `initial_nomad_herd`, `obedience_threshold`, `obedience_value` |
+| `common/script_values/pam_values.txt` | `gain_personal_tenet_sf_change`, `lose_personal_tenet_sf_change`, `activity_tenet_pick_score`, `activity_doctrine_pick_score` |
+| `common/script_values/tgp_mandala_values.txt` | `mandala_radiance_value` |
+| `common/script_values/tgp_values.txt` | `movement_power_character_individual_merit_value` |
+| `common/scripted_character_templates/09_mpo_character_templates.txt` | `herder_character` |
+| `common/scripted_effects/10_dlc_tgp_korea_scripted_effects.txt` | `tgp_create_meritocratic_ruling_regent_title_effect` |
+| `common/scripted_effects/11_dlc_pam_scripted_effects.txt` | `head_of_faith_set_up_change_core_tenet_effect` |
+| `common/scripted_effects/gdp_merchant_scripted_effects.txt` | `trade_route_edited_summary_effect` |
+| `common/scripted_relations/00_scripted_relations.txt` | `guardian` |
+| `common/scripted_rules/00_rules.txt` | `should_have_diarchy` |
+| `common/scripted_triggers/00_diarchy_scripted_triggers.txt` | `is_diarch_valid_trigger`, `is_diarch_able_trigger` |
+| `common/situation/situation_group_types/00_situation_group_types.txt` | `major`, `struggles`, `minor`, `debug` |
+| `common/subject_contracts/contracts/administrative.txt` | `administrative_themes` |
+| `common/subject_contracts/contracts/celestial.txt` | `celestial_provinces` |
+| `common/subject_contracts/contracts/japan_administrative.txt` | `japan_administrative_provinces` |
+| `common/subject_contracts/contracts/meritocratic.txt` | `meritocratic_provinces` |
+| `common/subject_contracts/contracts/special_contracts.txt` | `suzerain_war_participation_guarantee`, `mandala_suzerain_war_participation_guarantee` |
+| `common/title_types/00_title_types.txt` | `title_type_default_static`, `title_type_default_dynamic`, `title_type_mercenary_company`, `title_type_holy_order`, `title_type_landless_adventurer`, `title_type_nomad`, `title_type_noble_family` |
+| `common/trade_goods_graphics/00_trade_goods_graphics.txt` | `default` |
+
+Some of these belong to large DLC systems, such as nomads, trade and the mandala governments. Turning a system off may still mean keeping its named items as stubs.
+
+## Next steps, in the game
+
+1. Clear everything except the support folders and see whether the game gets as far as the main menu.
+2. Add stubs for the items above until it does.
+3. Record which stubs turned out to be needed.
