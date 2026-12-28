@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import cache_vanilla
+
 REPO = Path(__file__).resolve().parent.parent
 VANILLA = REPO / "vanilla"
 # ck3-tiger reads the two engine folders as well as the game folder.
@@ -58,9 +60,9 @@ def check_conventions(mod: Path) -> list[str]:
     return problems
 
 
-def run_tiger(mod: Path) -> list[str]:
+def run_tiger(mod: Path, vanilla: Path) -> list[str]:
     result = subprocess.run(
-        [TIGER, "--json", "--game", VANILLA, "--config", REPO / "tools/ck3-tiger.conf", mod],
+        [TIGER, "--json", "--game", vanilla, "--config", REPO / "tools/ck3-tiger.conf", mod],
         capture_output=True,
         text=True,
     )
@@ -104,7 +106,12 @@ def main() -> int:
         incomplete = True
         print("ck3-tiger: NOT RUN, run tools/install_tiger.sh first")
     else:
-        report("ck3-tiger", run_tiger(mod))
+        vanilla = VANILLA
+        if cache_vanilla.cache_is_current():
+            vanilla = cache_vanilla.CACHE
+        else:
+            print("Reading vanilla/ directly, which is slow. Run tools/cache_vanilla.py to speed this up.")
+        report("ck3-tiger", run_tiger(mod, vanilla))
 
     return 1 if failed else 2 if incomplete else 0
 

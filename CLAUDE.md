@@ -12,7 +12,8 @@ This repo is a template for total conversion mods for Crusader Kings III. Its re
 - Most vanilla folders contain a `_<name>.info` file documenting every field. Read it before writing that kind of content.
 - `vanilla/game/_commandline_options.info` lists the launch options. `vanilla/game/tests/_tests.info` documents scripted tests.
 - `ate/` is the After the End mod. Use it only to see how a large conversion is organised. It targets 1.19 and is out of date in places. Never copy from it.
-- Both folders are large. Search specific subfolders, not the whole tree. They may be missing on a fresh clone; see the setup steps in [README.md](README.md).
+- **Search `~/.cache/ck3-vanilla/` instead of `vanilla/`.** It has the same text files, but is far faster. If it's missing, run `python3 tools/cache_vanilla.py` (about a minute). Art and sound files there hold only their first bytes, so open those from `vanilla/`.
+- `vanilla/` and `ate/` are large and slow to read. Search specific subfolders, not the whole tree. They may be missing on a fresh clone; see the setup steps in [README.md](README.md).
 
 ## Checking your work
 

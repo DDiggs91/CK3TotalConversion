@@ -24,8 +24,9 @@ Targets CK3 1.21.2, with the DLC that adds game systems.
 1. Open the repo in its dev container.
 2. Copy the `game`, `clausewitz` and `jomini` folders from your CK3 install into `vanilla/`, so that `vanilla/game/common` exists. On Steam, the install folder is usually `steamapps/common/Crusader Kings III`.
 3. Run `tools/install_tiger.sh` to build [ck3-tiger](https://github.com/amtep/tiger), a script checker. This takes a few minutes.
-4. Run `python3 tools/check.py`.
-5. To let agents run the game, install the [bridge](bridge/README.md).
+4. Run `python3 tools/cache_vanilla.py`. It copies the game's text files into the container, which makes checks and searches about ten times faster. Run it again whenever you replace `vanilla/`.
+5. Run `python3 tools/check.py`.
+6. To let agents run the game, install the [bridge](bridge/README.md).
 
 ## Licence
 
