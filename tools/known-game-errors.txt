@@ -4,3 +4,5 @@
 # To refresh the list after a game update, launch with --no-mod, fetch the logs,
 # then run: python3 tools/errors.py --list
 # Add only errors seen in an unmodified game.
+coat_of_arms_graphics.cpp: Invalid colored emblem texture gfx/coat_of_arms/colored_emblems/ce_scroll.dds
+virtualfilesystem.cpp: Could not find texture due to 'VFSOpen Error: gfx/coat_of_arms/colored_emblems/ce_scroll.dds not found'
