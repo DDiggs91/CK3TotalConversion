@@ -12,20 +12,20 @@ A feature is finished when it has a working example, a passing test and a page h
 | Area | Feature | Status |
 |---|---|---|
 | World | [Map](features/map.md) | Drafted, not tested in the game |
-| World | Landed titles | Drafted, not tested in the game |
-| World | Title and province history | Not started |
-| World | Bookmark and start date | Not started |
-| People | Characters | Not started |
-| People | Dynasties | Not started |
-| People | Traits | Not started |
-| Society | Cultures | Not started |
-| Society | Religions | Not started |
-| Society | Custom government | Not started |
-| Realm | Buildings | Not started |
-| Realm | Men-at-arms | Not started |
-| Realm | Council positions | Not started |
-| Gameplay | Events | Not started |
-| Gameplay | Decisions | Not started |
-| Gameplay | Formable titles | Not started |
-| Gameplay | Schemes | Not started |
-| Gameplay | Lifestyles | Not started |
+| World | [Landed titles](features/landed-titles.md) | Drafted, not tested in the game |
+| World | [Title and province history](features/history.md) | Drafted, not tested in the game |
+| World | [Bookmark and start date](features/bookmark.md) | Drafted, not tested in the game |
+| People | [Characters](features/characters.md) | Drafted, not tested in the game |
+| People | [Dynasties](features/dynasties.md) | Drafted, not tested in the game |
+| People | [Traits](features/traits.md) | Drafted, not tested in the game |
+| Society | [Cultures](features/cultures.md) | Drafted, not tested in the game |
+| Society | [Religions](features/religions.md) | Drafted, not tested in the game |
+| Society | [Custom government](features/government.md) | Drafted, not tested in the game |
+| Realm | [Buildings](features/buildings.md) | Drafted, not tested in the game |
+| Realm | [Men-at-arms](features/men-at-arms.md) | Drafted, not tested in the game |
+| Realm | [Council positions](features/council-positions.md) | Drafted, not tested in the game |
+| Gameplay | [Events](features/events.md) | Drafted, not tested in the game |
+| Gameplay | [Decisions](features/decisions.md) | Drafted, not tested in the game |
+| Gameplay | [Formable titles](features/formable-titles.md) | Drafted, not tested in the game |
+| Gameplay | [Schemes](features/schemes.md) | Drafted, not tested in the game |
+| Gameplay | [Lifestyles](features/lifestyles.md) | Drafted, not tested in the game |

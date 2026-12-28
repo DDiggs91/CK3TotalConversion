@@ -1,0 +1,36 @@
+# Custom government
+
+How a ruler governs. The example is close to feudalism, with more vassals, less prestige and an extra council seat.
+
+**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+
+## Files
+
+| File in `mod/` | What it does |
+|---|---|
+| `common/governments/tct_governments.txt` | The government |
+| `history/titles/tct_titles.txt` | Gives it to every ruler |
+| `localization/english/tct_realm_l_english.yml` | Names and descriptions |
+
+## How it fits together
+
+- `mechanic_type` picks one of the game's built-in rule sets.
+- `flags` turn features on. Vanilla's script looks for its own flags by name.
+- Our flag `tct_government_has_builder` unlocks the [council position](council-positions.md).
+
+## Make your own
+
+1. Copy the government and choose its rules and flags. `vanilla/game/common/governments/_governments.info` lists them.
+2. Add its text entries.
+3. Set `government` in title history for the rulers who should have it.
+
+## Vanilla parts we kept
+
+- The `feudal_vassal` contract between lieges and vassals.
+- The castle, city and church holdings.
+
+## Test
+
+These are in `mod/tests/tct_tests.txt`.
+
+- `tct_governments_king_has_ours`: a king has our government and its flag

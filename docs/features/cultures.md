@@ -1,0 +1,43 @@
+# Cultures
+
+The example has three cultures. Two share a heritage and language, and one is unrelated.
+
+**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+
+## Files
+
+| File in `mod/` | What it does |
+|---|---|
+| `common/culture/cultures/tct_cultures.txt` | The cultures |
+| `common/culture/pillars/tct_pillars.txt` | Ethos, heritage, language, martial custom, and how the culture's head is chosen |
+| `common/culture/traditions/tct_traditions.txt` | Optional extras |
+| `common/culture/eras/tct_eras.txt` | Two eras |
+| `common/culture/innovations/tct_innovations.txt` | Three innovations |
+| `common/culture/name_lists/tct_name_lists.txt` | Names for generated characters and dynasties |
+| `history/cultures/tct_*.txt` | Starting era and innovations |
+| `localization/english/tct_culture_l_english.yml` | Names and descriptions |
+
+## How it fits together
+
+- A culture needs one pillar of each of the five types and a name list.
+- Each name in a name list is a localization key.
+- Provinces and characters use a culture by its ID.
+- `tct_innovation_drill` unlocks our [men-at-arms](men-at-arms.md).
+
+## Make your own
+
+1. Copy a culture and change its color and name.
+2. Reuse our pillars, or add your own.
+3. Add a file for it in `history/cultures/`.
+4. Set it on some provinces and characters.
+
+## Vanilla parts we kept
+
+- The parameter `martial_custom_equal_combatant`, because vanilla's rules look for that name.
+- The names ending in `_gfx` and the ethnicities, because they point to vanilla's art.
+
+## Test
+
+These are in `mod/tests/tct_tests.txt`.
+
+- `tct_cultures_north_has_our_traits`: a culture has the right heritage, tradition and innovation

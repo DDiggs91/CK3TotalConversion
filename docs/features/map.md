@@ -1,6 +1,6 @@
 # Map
 
-**Status: drafted. It passes our file checks but has never been loaded in the game, and it has no scripted test yet.**
+**Status: drafted. It passes our file checks but has never been loaded in the game, and its test has not been run.**
 
 The example world is one continent with 36 baronies, 8 sea zones, a lake, a river and an impassable mountain ridge. Three kingdoms of four counties each make up one empire.
 
@@ -51,3 +51,8 @@ You can also stop using the script and paint the images by hand. After editing `
 - No trees or other scenery.
 - Vanilla's road shapes, foam, water flow and snow pictures are still in place.
 - The camera can zoom out much further than this small map needs.
+
+## Test
+
+- `tct_titles_barony_is_on_the_map` in `mod/tests/tct_tests.txt`: a barony is linked to its province
+- `tct_map_terrain_is_set`: a province has the terrain we gave it

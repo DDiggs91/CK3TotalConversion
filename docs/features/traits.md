@@ -1,0 +1,33 @@
+# Traits
+
+Qualities of a character. The example has a pair of opposite personality traits, one that children can inherit, and one that grows with experience.
+
+**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+
+## Files
+
+| File in `mod/` | What it does |
+|---|---|
+| `common/traits/tct_traits.txt` | The four traits |
+| `localization/english/tct_traits_l_english.yml` | Names and descriptions |
+
+## How it fits together
+
+- Text keys are `trait_<id>` and `trait_<id>_desc`. A trait that gains experience also needs `trait_track_<id>`.
+- `icon` is a file in `gfx/interface/icons/traits/`. We reuse vanilla's pictures.
+- Traits marked `category = personality` are given to generated characters.
+- `ai_boldness` and similar settings change how the AI behaves.
+- The tenet `tct_tenet_courage` and both religions use these traits as virtues and sins.
+
+## Make your own
+
+1. Copy the trait closest to what you want.
+2. Add its two text entries.
+3. Give it out: in `history/characters/`, or with `add_trait` in an event or decision.
+
+## Test
+
+These are in `mod/tests/tct_tests.txt`.
+
+- `tct_traits_brave_adds_and_removes`: a trait can be given to a character
+- `tct_traits_traveler_gains_experience`: a trait can gain experience
