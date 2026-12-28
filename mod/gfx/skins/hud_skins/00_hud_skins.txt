@@ -1,0 +1,9 @@
+﻿# Overrides vanilla: these looks for the main window belong to vanilla's cultures and
+# religions, which are gone. The game crashed when it compared a ruler with them.
+norse = { is_shown = { always = no } }
+iberian = { is_shown = { always = no } }
+iranian = { is_shown = { always = no } }
+byzantine = { is_shown = { always = no } }
+nomad = { is_shown = { always = no } }
+asia = { is_shown = { always = no } }
+christian = { is_shown = { always = no } }
