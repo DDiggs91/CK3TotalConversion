@@ -1,0 +1,10 @@
+# Local reference copies: never commit
+/ate/
+/vanilla/
+*.zip
+*.7z
+
+# Bridge requests and results
+/.bridge/
+
+__pycache__/

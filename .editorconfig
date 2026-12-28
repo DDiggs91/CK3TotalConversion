@@ -1,0 +1,16 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{py,sh}]
+indent_style = space
+indent_size = 4
+
+# CK3 script and localization files need a byte order mark (BOM).
+[mod/**.{txt,yml,gui,map}]
+charset = utf-8-bom
+indent_style = tab

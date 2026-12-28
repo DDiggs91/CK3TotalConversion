@@ -1,2 +1,29 @@
-# CK3TotalConversion
-A template for total conversion mods of CK3
+# CK3 Total Conversion Template
+
+A starting point for total conversion mods for Crusader Kings III, for modders who have already made a small mod and for the AI agents working with them. It aims to have one small, documented, working example of each feature a total conversion needs.
+
+**Status: early development.** The mod is still empty. [PLAN.md](PLAN.md) shows what is coming and in what order.
+
+Targets CK3 1.21.2, with the DLC that adds game systems.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| [mod/](mod/) | The mod itself. Only this folder is loaded by the game. |
+| [docs/](docs/README.md) | The guide: conventions, and one page per feature |
+| [tools/](tools/) | Scripts for checking the mod |
+| [PLAN.md](PLAN.md) | Goal, scope, decisions and phases |
+| [CLAUDE.md](CLAUDE.md) | Instructions for AI agents |
+| `vanilla/` | Your own copy of the game files. Not in git. |
+
+## Setup
+
+1. Open the repo in its dev container.
+2. Copy the `game`, `clausewitz` and `jomini` folders from your CK3 install into `vanilla/`, so that `vanilla/game/common` exists. On Steam, the install folder is usually `steamapps/common/Crusader Kings III`.
+3. Run `tools/install_tiger.sh` to build [ck3-tiger](https://github.com/amtep/tiger), a script checker. This takes a few minutes.
+4. Run `python3 tools/check.py`.
+
+## Licence
+
+Our own work is under the [MIT licence](LICENSE). Crusader Kings III and its files belong to Paradox Interactive and are not covered by it.
