@@ -1,0 +1,6 @@
+# Errors the unmodified game reports by itself, so they are not our fault.
+# tools/errors.py leaves these out. One per line, without the time.
+#
+# To refresh the list after a game update, launch with --no-mod, fetch the logs,
+# then run: python3 tools/errors.py --list
+# Add only errors seen in an unmodified game.
