@@ -11,6 +11,7 @@ A casus belli is a reason for war. It says who can be attacked, for what, and wh
 | `common/casus_belli_types/tct_conquest.txt` | The reason for war |
 | `common/casus_belli_types/tct_independence.txt` | The war for independence |
 | `common/casus_belli_groups/tct_casus_belli_groups.txt` | Its group, which holds limits shared by several |
+| `common/scripted_effects/tct_war_effects.txt` | The truce after a war |
 | `common/character_interactions/tct_war_interactions.txt` | Declaring war and making peace |
 | `localization/english/tct_basics_l_english.yml` | Names and descriptions |
 
@@ -20,6 +21,9 @@ A casus belli is a reason for war. It says who can be attacked, for what, and wh
 - `on_victory` hands over the land. The other results only change prestige.
 - The game reports an error if any of the four `_desc` fields is missing.
 - The interactions use vanilla's IDs. `special_interaction` links each one to the game's own war rules, and `interface` picks its window.
+
+- **Truces are not automatic.** `tct_truce_effect` adds one at the end of every war.
+- **Neither are prisoners.** `on_combat_end_winner` in `common/on_action/tct_on_actions.txt` gives each beaten knight and commander a 10% chance to be captured.
 
 ## Make your own
 

@@ -55,3 +55,4 @@
  tct_faction.1.desc: "[faction_leader.GetShortUIName|U] speaks for a group of vassals who want to leave the realm."
  tct_faction.1.accept: "Let them go."
  tct_faction.1.refuse: "Never!"
+ tct_joined_our_families_opinion: "Joined our families"

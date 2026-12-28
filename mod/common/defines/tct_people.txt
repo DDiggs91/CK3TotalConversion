@@ -9,3 +9,9 @@ NSetup = {
 		1
 	}
 }
+
+# Vanilla gives new characters three personality traits. Our only two are opposites,
+# so nobody can have more than one.
+NCharacter = {
+	RANDOM_PERSONALITY_TRAITS_BASE = 1
+}

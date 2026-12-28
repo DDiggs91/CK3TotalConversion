@@ -10,10 +10,27 @@ tct_is_available_adult = {
 	}
 }
 
+# Free to marry someone. The faith and the law decide how many spouses are allowed.
 tct_can_marry = {
-	is_married = no
-	is_betrothed = no
+	is_alive = yes
 	is_imprisoned = no
+	is_betrothed = no
+	allowed_more_spouses = yes
+}
+
+# Could these two marry? Use it on one of them, and pass the other as CHARACTER.
+tct_can_marry_character = {
+	sex_opposite_of = $CHARACTER$
+	NOT = { is_close_family_of = $CHARACTER$ }
+	NOT = { is_spouse_of = $CHARACTER$ }
+	# People who are already betrothed to each other may always marry
+	trigger_if = {
+		limit = {
+			NOT = { betrothed ?= $CHARACTER$ }
+		}
+		tct_can_marry = yes
+		$CHARACTER$ = { tct_can_marry = yes }
+	}
 }
 
 tct_can_sit_on_council = {

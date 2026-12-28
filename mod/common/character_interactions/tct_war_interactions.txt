@@ -23,6 +23,8 @@ declare_war_interaction = {
 	is_valid_showing_failures_only = {
 		scope:actor = {
 			has_any_display_cb_on = scope:recipient
+			can_attack_in_hierarchy = scope:recipient
+			NOT = { has_truce = scope:recipient }
 		}
 	}
 

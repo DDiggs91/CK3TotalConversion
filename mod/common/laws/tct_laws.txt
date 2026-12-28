@@ -46,6 +46,11 @@ tct_equal_law = {
 
 	succession = { gender_law = equal }
 
+	# Lets both have several spouses, if their faith allows it too. Without these
+	# flags, tct_doctrine_two_spouses would do nothing.
+	flag = men_can_have_multiple_spouses
+	flag = women_can_have_multiple_spouses
+
 	ai_will_do = 0
 }
 

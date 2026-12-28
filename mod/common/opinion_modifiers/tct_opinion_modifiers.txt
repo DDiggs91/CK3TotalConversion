@@ -33,3 +33,9 @@ tct_broke_betrothal_opinion = {
 	years = 10
 	decaying = yes
 }
+
+tct_joined_our_families_opinion = {
+	opinion = 10
+	years = 10
+	decaying = yes
+}

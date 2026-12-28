@@ -426,3 +426,29 @@ tct_characters_warrior_template_works = {
 		}
 	}
 }
+
+# The king has a wife and his faith allows one. The eastern king's faith allows two.
+tct_marriage_faith_limits_spouses = {
+	character_target = tct0011
+	target = {
+		flag = one_spouse
+		character_target = tct0001
+	}
+	expect = {
+		tct_can_marry = yes
+		scope:one_spouse = { tct_can_marry = no }
+	}
+}
+
+tct_marriage_close_family_is_refused = {
+	character_target = tct0011
+	target = {
+		flag = child
+		character_target = tct0013
+	}
+	expect = {
+		tct_can_marry = yes
+		scope:child = { tct_can_marry = yes }
+		NOT = { tct_can_marry_character = { CHARACTER = scope:child } }
+	}
+}

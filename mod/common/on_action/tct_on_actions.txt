@@ -11,9 +11,27 @@ tct_yearly = {
 	}
 }
 
-# Every character's birthday. Education ends at 16.
+# Every character's birthday. A child gets a personality from the age of 8, and education ends
+# at 16.
 on_birthday = {
-	on_actions = { tct_grow_up }
+	on_actions = {
+		tct_find_personality
+		tct_grow_up
+	}
+}
+
+tct_find_personality = {
+	trigger = {
+		age >= 8
+		is_adult = no
+		number_of_personality_traits = 0
+	}
+	effect = {
+		random_list = {
+			50 = { add_trait = tct_brave }
+			50 = { add_trait = tct_timid }
+		}
+	}
 }
 
 tct_grow_up = {
@@ -21,7 +39,10 @@ tct_grow_up = {
 		age = 16
 		NOT = { any_character_trait = { has_trait_category = education } }
 	}
-	effect = { tct_finish_education_effect = yes }
+	effect = {
+		tct_finish_education_effect = yes
+		set_focus = no
+	}
 }
 
 # People leaving a court. The game only announces it: script has to move them.
@@ -30,4 +51,71 @@ on_courtier_ready_to_move_to_pool = {
 }
 on_guest_ready_to_move_to_pool = {
 	effect = { tct_leave_court_effect = yes }
+}
+
+# root is the newborn. A child takes the father's house, or the mother's if the
+# marriage says so. This covers the case the game misses: when that parent has none.
+on_birth_child = {
+	effect = {
+		if = {
+			limit = {
+				is_lowborn = yes
+				scope:is_bastard = no
+			}
+			if = {
+				limit = { exists = mother.house }
+				set_house = mother.house
+			}
+			else_if = {
+				limit = { exists = father.house }
+				set_house = father.house
+			}
+		}
+	}
+}
+
+# root is the side that won a battle. The game takes no prisoners by itself.
+on_combat_end_winner = {
+	trigger = {
+		side_primary_participant = {
+			is_at_war_with = root.enemy_side.side_primary_participant
+		}
+	}
+	effect = {
+		side_primary_participant = { save_scope_as = tct_captor }
+		enemy_side = {
+			every_side_knight = {
+				limit = {
+					is_alive = yes
+					is_imprisoned = no
+				}
+				random = {
+					chance = 10
+					add_to_list = tct_captives
+				}
+			}
+			side_commander ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						is_imprisoned = no
+					}
+					random = {
+						chance = 10
+						add_to_list = tct_captives
+					}
+				}
+			}
+		}
+		every_in_list = {
+			list = tct_captives
+			save_scope_as = tct_captive
+			scope:tct_captor = {
+				imprison = {
+					target = scope:tct_captive
+					type = dungeon
+				}
+			}
+		}
+	}
 }

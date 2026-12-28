@@ -1,0 +1,26 @@
+﻿# Used at the end of a war. Neither side may attack the other for five years.
+# RESULT is victory, defeat or white_peace.
+tct_truce_effect = {
+	scope:attacker = {
+		add_truce_both_ways = {
+			character = scope:defender
+			days = 1825
+			war = root.war
+			result = $RESULT$
+		}
+	}
+}
+
+# Breaks up the attacker's faction after a war it did not win. The flag keeps its
+# members out of factions for a while. See passes_faction_hard_block.
+tct_break_up_faction_effect = {
+	scope:attacker.joined_faction ?= {
+		every_faction_member = {
+			add_character_flag = {
+				flag = tct_recently_rebelled
+				years = 10
+			}
+		}
+		destroy_faction = yes
+	}
+}

@@ -7,9 +7,6 @@ tct_sun_religion = {
 	}
 
 	# One from each group
-	# One from each group
-	# One from each group
-	# One from each group
 	doctrine = tct_hostility_doctrine
 	doctrine = doctrine_no_head
 	doctrine = doctrine_theocracy_temporal
@@ -164,9 +161,6 @@ tct_moon_religion = {
 		graphical_faith = pagan_gfx
 	}
 
-	# One from each group
-	# One from each group
-	# One from each group
 	# One from each group
 	doctrine = tct_hostility_doctrine
 	doctrine = doctrine_no_head

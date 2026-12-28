@@ -41,6 +41,7 @@ tct_conquest = {
 	on_declaration = {}
 
 	on_victory = {
+		tct_truce_effect = { RESULT = victory }
 		create_title_and_vassal_change = {
 			type = conquest
 			save_scope_as = change
@@ -56,9 +57,11 @@ tct_conquest = {
 		resolve_title_and_vassal_change = scope:change
 	}
 	on_white_peace = {
+		tct_truce_effect = { RESULT = white_peace }
 		scope:attacker = { add_prestige = -50 }
 	}
 	on_defeat = {
+		tct_truce_effect = { RESULT = defeat }
 		scope:attacker = { add_prestige = -100 }
 		scope:defender = { add_prestige = 100 }
 	}

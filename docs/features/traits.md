@@ -15,7 +15,8 @@ Qualities of a character. Education traits have [their own page](education.md). 
 
 - Text keys are `trait_<id>` and `trait_<id>_desc`. A trait that gains experience also needs `trait_track_<id>`.
 - `icon` is a file in `gfx/interface/icons/traits/`. We reuse vanilla's pictures.
-- Traits marked `category = personality` are given to generated characters.
+- Traits marked `category = personality` are given to generated characters. `RANDOM_PERSONALITY_TRAITS_BASE` in `common/defines/tct_people.txt` says how many. Raise it when you add more.
+- Children born in the game get nothing by themselves. `tct_find_personality` in `common/on_action/tct_on_actions.txt` gives them a personality from the age of 8.
 - `ai_boldness` and similar settings change how the AI behaves.
 - The tenet `tct_tenet_courage` and both religions use these traits as virtues and sins.
 
