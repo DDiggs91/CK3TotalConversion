@@ -74,6 +74,10 @@ This loads the game's files, then plays as a ruler, then runs our scripted tests
 
 Tried with a stand-in for the game, not with CK3 itself yet.
 
+### When the game does not load
+
+If the game crashes or freezes while loading, a vanilla folder that we removed may be the cause. `python3 tools/find_folder.py` puts folders back and tries again until it can name the ones the game needs. One folder takes about ten tries, and each try loads the game.
+
 ## Writing a test
 
 A test is a text file in `tests/bridge/`, with one step on each line. The whole file is checked before any of it runs.

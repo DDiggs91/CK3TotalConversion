@@ -1,6 +1,6 @@
 # Conventions
 
-`tools/check.py` enforces the rules marked **(checked)**.
+`tools/check.py` enforces the rules marked **(checked)**. GitHub runs those checks and the tests of our tools on every push. It can't run ck3-tiger, which needs the game's files, so a green tick there is not a full pass.
 
 ## Names
 

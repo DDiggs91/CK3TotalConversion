@@ -109,7 +109,9 @@ def run_tiger_with_tests(mod: Path, vanilla: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mod", type=Path, default=REPO / "mod", help="mod folder to check")
-    mod = parser.parse_args().mod.resolve()
+    parser.add_argument("--conventions-only", action="store_true", help="skip ck3-tiger; needs no game files")
+    options = parser.parse_args()
+    mod = options.mod.resolve()
     if not (mod / "descriptor.mod").is_file():
         parser.error(f"no descriptor.mod in {mod}")
 
@@ -123,6 +125,8 @@ def main() -> int:
             print(f"  {problem}")
 
     report("conventions", check_conventions(mod))
+    if options.conventions_only:
+        return 1 if failed else 0
 
     missing = [f"vanilla/{name}" for name in VANILLA_FOLDERS if not (VANILLA / name).is_dir()]
     if missing:
