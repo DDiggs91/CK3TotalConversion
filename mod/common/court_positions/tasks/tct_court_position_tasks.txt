@@ -1,0 +1,22 @@
+﻿# Extra work for someone with a court position. It is optional: the gardener has no task.
+tct_task_tell_tales = {
+	court_position_types = { tct_storyteller_court_position }
+
+	is_shown = { has_royal_court = yes }
+
+	# Gold each month, on top of the salary
+	cost = {
+		round = no
+		gold = { value = 0.1 }
+	}
+
+	scaling_employer_modifiers = {
+		terrible = { court_grandeur_baseline_add = 1 }
+		poor = { court_grandeur_baseline_add = 2 }
+		average = { court_grandeur_baseline_add = 3 }
+		good = { court_grandeur_baseline_add = 4 }
+		excellent = { court_grandeur_baseline_add = 5 }
+	}
+
+	ai_will_do = { value = 50 }
+}
