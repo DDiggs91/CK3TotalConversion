@@ -29,7 +29,7 @@ After changing a script in `tools/`, run `python3 -m unittest discover tests/too
 
 ck3-tiger can be wrong. If it disagrees with vanilla's files, trust vanilla. The game's own logs have the final word.
 
-To try a change in the game, use the bridge: `python3 tools/ck3.py status`, then see [bridge/README.md](bridge/README.md). It works only while the owner has it open on Windows. If it is off, say plainly that the change has not been tested in the game.
+To try a change in the game, use the bridge: `python3 tools/ck3.py status`. `python3 tools/try_mod.py` then does a full first load. For the rest, see [bridge/README.md](bridge/README.md). It works only while the owner has it open on Windows. If it is off, say plainly that the change has not been tested in the game.
 
 ## Rules
 
