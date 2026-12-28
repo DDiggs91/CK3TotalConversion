@@ -60,6 +60,10 @@ python3 tools/ck3.py stop
 
 Add `--no-mod` for the unmodified game. `launch` returns as soon as the game starts, so use `status`, `logs` and `screenshot` to see when it has finished loading.
 
+`logs` also sorts the game's error log: errors from our mod, errors the unmodified game is known to report, and the rest. Look at the first and last group. To sort a log again, run `python3 tools/errors.py`. The known errors are listed in [tools/known-game-errors.txt](../tools/known-game-errors.txt).
+
+An error can be ours without naming our files, for example when we removed something the game expects.
+
 ## Writing a test
 
 A test is a text file in `tests/bridge/`, with one step on each line. The whole file is checked before any of it runs.
