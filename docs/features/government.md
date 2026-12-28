@@ -16,6 +16,7 @@ How a ruler governs. The example is close to feudalism, with more vassals, less 
 
 - `mechanic_type` picks one of the game's built-in rule sets.
 - `flags` turn features on. Vanilla's script looks for its own flags by name.
+- Royal courts and legitimacy are off, because the content behind them was cleared.
 - Our flag `tct_government_has_builder` unlocks the [council position](council-positions.md).
 
 ## Make your own

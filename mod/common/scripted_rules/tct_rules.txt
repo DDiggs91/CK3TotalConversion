@@ -57,6 +57,7 @@ passes_faction_hard_block = {
 	is_adult = yes
 	is_imprisoned = no
 	is_incapable = no
+	NOT = { has_character_flag = tct_recently_rebelled }
 	trigger_if = {
 		limit = { exists = scope:target }
 		this != scope:target
@@ -73,8 +74,15 @@ is_dangerous_faction = {
 	faction_power >= faction_power_threshold
 }
 
+# Allies stay allied while they are close family or married. scope:second is the
+# other ally.
 is_alliance_valid = {
-	always = yes
+	OR = {
+		is_close_family_of = scope:second
+		is_spouse_of = scope:second
+		betrothed ?= scope:second
+		any_spouse = { is_close_family_of = scope:second }
+	}
 }
 
 can_designate_heir = {
@@ -129,8 +137,16 @@ is_hard_blocked_from_schemes = {
 	always = no
 }
 
+# A woman who rules, or is next in line, keeps her children in her own dynasty.
+# Without this, a dynasty would end with its first queen.
 ai_wants_matrilineal_marriage = {
-	always = no
+	scope:secondary_actor = {
+		is_female = yes
+		OR = {
+			is_ruler = yes
+			this = root.primary_heir
+		}
+	}
 }
 
 ai_wants_grand_wedding_promise = {
@@ -161,8 +177,9 @@ can_replace_pillar = {
 	always = yes
 }
 
+# It needs an event that we don't have
 can_name_after_birth = {
-	always = yes
+	always = no
 }
 
 can_adopt_court_language = {

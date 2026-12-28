@@ -8,7 +8,12 @@ tct_wanderer = {
 	rite = root.rite
 	dynasty = none
 	random_traits = yes
-	after_creation = { tct_finish_education_effect = yes }
+	random_traits_list = {
+		tct_education_craft_1 = { weight = { base = 40 } }
+		tct_education_craft_2 = { weight = { base = 10 } }
+		tct_education_war_1 = { weight = { base = 40 } }
+		tct_education_war_2 = { weight = { base = 10 } }
+	}
 }
 
 tct_warrior = {
@@ -20,5 +25,8 @@ tct_warrior = {
 	dynasty = none
 	random_traits = yes
 	prowess = { 10 18 }
-	trait = tct_education_war_1
+	random_traits_list = {
+		tct_education_war_1 = { weight = { base = 70 } }
+		tct_education_war_2 = { weight = { base = 30 } }
+	}
 }

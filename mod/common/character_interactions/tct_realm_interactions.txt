@@ -9,36 +9,88 @@ arrange_marriage_interaction = {
 	interface_priority = 60
 	desc = tct_arrange_marriage_desc
 
+	# The player clicks one person, but it is that person's liege or parent who
+	# decides. The game calls them the "matchmaker".
+	redirect = {
+		scope:recipient = {
+			save_scope_as = secondary_recipient
+			matchmaker ?= { save_scope_as = recipient }
+		}
+	}
+
+	# Who each side can offer
+	populate_actor_list = {
+		scope:actor = {
+			if = {
+				limit = {
+					OR = {
+						tct_can_marry = yes
+						betrothed ?= scope:secondary_recipient
+					}
+				}
+				add_to_list = characters
+			}
+			every_courtier = {
+				limit = {
+					OR = {
+						tct_can_marry = yes
+						betrothed ?= scope:secondary_recipient
+					}
+				}
+				add_to_list = characters
+			}
+		}
+	}
+	populate_recipient_list = {
+		scope:recipient = {
+			if = {
+				limit = {
+					OR = {
+						tct_can_marry = yes
+						this = scope:secondary_recipient
+					}
+				}
+				add_to_list = characters
+			}
+			every_courtier = {
+				limit = {
+					OR = {
+						tct_can_marry = yes
+						this = scope:secondary_recipient
+					}
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
 	is_shown = {
+		scope:actor = { is_ruler = yes }
 		scope:actor != scope:recipient
 	}
 
-	can_be_picked = { tct_can_marry = yes }
-
-	is_valid_showing_failures_only = {
-		scope:secondary_actor ?= { tct_can_marry = yes }
-		scope:secondary_recipient ?= { tct_can_marry = yes }
+	can_be_picked = {
+		OR = {
+			tct_can_marry = yes
+			is_betrothed = yes
+		}
 	}
 
-	on_accept = {
-		if = {
-			limit = {
-				scope:secondary_actor = { is_adult = yes }
-				scope:secondary_recipient = { is_adult = yes }
-			}
-			if = {
-				limit = {
-					exists = scope:matrilineal
-					scope:matrilineal = yes
-				}
-				scope:secondary_actor = { marry_matrilineal = scope:secondary_recipient }
-			}
-			else = {
-				scope:secondary_actor = { marry = scope:secondary_recipient }
-			}
+	# Checked once both people are chosen
+	has_valid_target_showing_failures_only = {
+		scope:secondary_actor = {
+			tct_can_marry_character = { CHARACTER = scope:secondary_recipient }
 		}
-		else = {
-			scope:secondary_actor = { create_betrothal = scope:secondary_recipient }
+	}
+
+	# The game's code marries them, or betroths them if one is a child. It also makes
+	# the alliance and gives prestige. This only adds a small extra.
+	on_accept = {
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = tct_joined_our_families_opinion
+			}
 		}
 	}
 

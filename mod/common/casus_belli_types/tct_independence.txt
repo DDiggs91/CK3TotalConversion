@@ -13,6 +13,7 @@ tct_independence_war = {
 	on_declaration = {}
 
 	on_victory = {
+		tct_truce_effect = { RESULT = victory }
 		create_title_and_vassal_change = {
 			type = independency
 			save_scope_as = change
@@ -38,10 +39,14 @@ tct_independence_war = {
 		scope:defender = { add_prestige = -200 }
 	}
 	on_white_peace = {
+		tct_truce_effect = { RESULT = white_peace }
+		tct_break_up_faction_effect = yes
 		scope:attacker = { add_prestige = -50 }
 	}
 	# The liege wins and locks up whoever led the war
 	on_defeat = {
+		tct_truce_effect = { RESULT = defeat }
+		tct_break_up_faction_effect = yes
 		scope:defender = {
 			add_prestige = 200
 			imprison = {
