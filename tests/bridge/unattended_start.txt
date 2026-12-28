@@ -1,0 +1,8 @@
+# Hands the player's ruler to the AI and runs at full speed.
+# The game keeps running afterwards. Check on it with status, logs and screenshot.
+console observe
+wait 3
+key 5
+key space
+wait 20
+screenshot running

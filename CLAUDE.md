@@ -4,7 +4,7 @@ This repo is a template for total conversion mods for Crusader Kings III. Its re
 
 **Read first:** [PLAN.md](PLAN.md) for scope, decisions and the current phase, then [docs/conventions.md](docs/conventions.md).
 
-**Current phase:** Phase 1 (foundations) is done. Next is Phase 2 (the bridge).
+**Current phase:** Phase 2 (the bridge). The helper and `tools/ck3.py` are written, but have not been tried with the real game yet.
 
 ## Looking things up
 
@@ -24,11 +24,12 @@ Run `python3 tools/check.py` after every change to `mod/`.
 
 ck3-tiger can be wrong. If it disagrees with vanilla's files, trust vanilla. The game's own logs have the final word.
 
-You cannot run CK3 from this container. Until the bridge exists, say plainly that a change has not been tested in the game.
+To try a change in the game, use the bridge: `python3 tools/ck3.py status`, then see [bridge/README.md](bridge/README.md). It works only while the owner has it open on Windows. If it is off, say plainly that the change has not been tested in the game.
 
 ## Rules
 
 - Never commit anything from `vanilla/` or `ate/`.
+- Never try to get around the bridge's limits. If a task needs something it does not allow, ask the owner.
 - Copy a vanilla file into `mod/` only when it must be edited to override it.
 - A feature is finished only when it has an example, a passing test and a doc page. Update the table in [docs/README.md](docs/README.md) when that happens.
 - Don't add features outside the scope in the plan without asking.

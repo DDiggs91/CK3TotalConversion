@@ -1,0 +1,4 @@
+# Runs every scripted test, for checking the unmodified game.
+console scripted_tests
+wait 30
+screenshot after_tests

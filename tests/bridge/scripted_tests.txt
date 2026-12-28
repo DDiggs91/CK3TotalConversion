@@ -1,0 +1,5 @@
+# Runs our scripted tests from mod/tests. Needs a running game.
+# Results are written to the logs.
+console scripted_tests tct_
+wait 10
+screenshot after_tests
