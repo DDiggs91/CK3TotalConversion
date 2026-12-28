@@ -18,5 +18,5 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && ln -s /usr/bin/fdfind /usr/local/bin/fd
 
-# Created up front so the named volume mounted here is owned by vscode, not root.
-RUN install -d -o vscode -g vscode /home/vscode/.claude
+# Created up front so the named volumes mounted here are owned by vscode, not root.
+RUN install -d -o vscode -g vscode /home/vscode/.claude /home/vscode/.config /home/vscode/.config/gh
