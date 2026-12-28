@@ -34,7 +34,7 @@ It has no way to run other programs or Windows commands. In detail:
 
 3. To let agents run CK3, start Steam, then open `Start CK3 bridge.cmd` in `%LOCALAPPDATA%\CK3Bridge`. Press Ctrl+C in its window to stop.
 
-The installer copies the helper out of the repo, so later edits in the repo change nothing until you run it again. It also adds `tct_template.mod` to CK3's mod folder, which points the game at `mod/`. Your limits are in `config.json` next to the installed helper. Installing again resets that file.
+The installer copies the helper out of the repo, so later edits in the repo change nothing until you run it again. It also adds `tct_template.mod` to CK3's mod folder, which points the game at `mod/`. The helper writes that file again before each launch, because the game reads its `replace_path` lines there and not in `mod/descriptor.mod`. Your limits are in `config.json` next to the installed helper. Installing again resets that file.
 
 **To uninstall,** delete `%LOCALAPPDATA%\CK3Bridge`, and `mod\tct_template.mod` in `Documents\Paradox Interactive\Crusader Kings III`.
 
