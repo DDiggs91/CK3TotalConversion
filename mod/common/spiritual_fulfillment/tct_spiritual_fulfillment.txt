@@ -1,0 +1,28 @@
+﻿# How well a character lives up to their faith, from -100 to 100. Virtues and sins move it.
+#
+# At least one type with no "religions" list must exist. Without it the game crashes as soon
+# as it scores a character who has a trait their faith calls a virtue or a sin.
+# See _spiritual_fulfillment_type.info in the same vanilla folder for every field.
+tct_default_fulfillment = {
+	level = {
+		threshold = -50
+		modifier = {
+			stress_gain_mult = 0.1
+		}
+		icon = "gfx/interface/icons/spiritual_fulfillment_levels/spiritual_fulfillment_02.dds"
+	}
+
+	# The level with threshold 0 is the neutral one.
+	level = {
+		threshold = 0
+		icon = "gfx/interface/icons/spiritual_fulfillment_levels/spiritual_fulfillment_04.dds"
+	}
+
+	level = {
+		threshold = 50
+		modifier = {
+			stress_loss_mult = 0.1
+		}
+		icon = "gfx/interface/icons/spiritual_fulfillment_levels/spiritual_fulfillment_06.dds"
+	}
+}
