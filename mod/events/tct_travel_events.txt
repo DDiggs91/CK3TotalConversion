@@ -1,0 +1,53 @@
+﻿namespace = tct_travel
+
+# Trouble on the road. Fired by tct_road_danger in common/on_action/tct_travel_on_actions.txt.
+tct_travel.1 = {
+	type = character_event
+	title = tct_travel.1.t
+	desc = tct_travel.1.desc
+	theme = travel_danger
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = { exists = current_travel_plan }
+
+	cooldown = { months = 1 }
+
+	# Pay them
+	option = {
+		name = tct_travel.1.a
+		trigger = { gold >= 20 }
+		remove_short_term_gold = 20
+		ai_chance = { base = 50 }
+	}
+
+	# Go around
+	option = {
+		name = tct_travel.1.b
+		current_travel_plan = {
+			delay_travel_plan = { days = 10 }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# Arriving. Fired by the journey that tct_visit_capital_decision starts.
+tct_travel.2 = {
+	type = character_event
+	title = tct_travel.2.t
+	desc = tct_travel.2.desc
+	theme = travel
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	option = {
+		name = tct_travel.2.a
+		add_prestige = 100
+	}
+}

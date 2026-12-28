@@ -1,0 +1,10 @@
+﻿# What a travel leader costs for one journey. The game looks this up by name.
+travel_leader = {
+	round = no
+	gold = {
+		value = scope:speed_aptitude
+		add = scope:safety_aptitude
+		divide = 5
+		min = 1
+	}
+}

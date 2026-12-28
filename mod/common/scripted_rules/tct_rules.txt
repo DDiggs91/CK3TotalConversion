@@ -190,8 +190,19 @@ ai_should_repair_artifact = {
 	always = no
 }
 
+# root is the guest, scope:host is the host. Someone on another journey cannot come, but a
+# guest already on the way to this activity stays a guest.
 can_be_activity_guest = {
-	always = yes
+	trigger_if = {
+		limit = {
+			NAND = {
+				exists = scope:host.involved_activity
+				exists = current_travel_plan.travel_plan_activity
+				scope:host.involved_activity = current_travel_plan.travel_plan_activity
+			}
+		}
+		is_travelling = no
+	}
 }
 
 is_diarch_visibly_loyal = {

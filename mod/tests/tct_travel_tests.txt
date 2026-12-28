@@ -1,0 +1,48 @@
+﻿# Run these in the game with: scripted_tests tct_travel
+# The order matters: the last test sends the eastern king on a journey.
+
+tct_travel_unsafe_road_is_marked = {
+	title_target = c_tct_ridge
+	assert = { has_county_modifier = tct_unsafe_road_modifier }
+}
+
+tct_travel_leader_can_be_appointed = {
+	character_target = tct0001
+	effect = {
+		create_character = {
+			template = tct_wanderer
+			employer = root
+			save_scope_as = leader
+		}
+		appoint_court_position = {
+			recipient = scope:leader
+			court_position = travel_leader_court_position
+		}
+	}
+	expect = {
+		employs_court_position = travel_leader_court_position
+		scope:leader = { has_court_position = travel_leader_court_position }
+	}
+}
+
+tct_travel_king_can_visit_a_capital = {
+	character_target = tct0011
+	expect = { can_execute_decision = tct_visit_capital_decision }
+}
+
+# The decision opens the travel window for a player, so this starts the journey directly.
+tct_travel_journey_starts_with_an_option = {
+	character_target = tct0011
+	effect = {
+		start_travel_plan = {
+			destination = character:tct0001.capital_province
+			return_trip = yes
+			players_use_planner = no
+		}
+		current_travel_plan ?= { add_travel_option = tct_guards_option }
+	}
+	expect = {
+		is_travelling = yes
+		current_travel_plan ?= { has_travel_option = tct_guards_option }
+	}
+}

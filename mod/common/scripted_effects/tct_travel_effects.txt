@@ -1,0 +1,15 @@
+﻿# Learning from the road. The first time gives the trait, later times make it grow.
+tct_travel_experience_effect = {
+	if = {
+		limit = {
+			NOT = { has_trait = tct_traveler }
+		}
+		add_trait = tct_traveler
+	}
+	else = {
+		add_trait_xp = {
+			trait = tct_traveler
+			value = $AMOUNT$
+		}
+	}
+}
