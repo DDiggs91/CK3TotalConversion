@@ -47,6 +47,9 @@ class ErrorsTest(unittest.TestCase):
         self.assertEqual(sum(groups["ours"].values()), 3)
         self.assertFalse(groups["known"])
 
+    def test_a_log_in_an_unknown_format_is_not_empty(self):
+        self.assertEqual(errors.read_entries("\nsomething went wrong\nand more\n"), ["something went wrong\nand more"])
+
 
 if __name__ == "__main__":
     unittest.main()

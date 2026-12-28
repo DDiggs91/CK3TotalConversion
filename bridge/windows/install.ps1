@@ -28,7 +28,8 @@ if (-not $GameExe) {
         }
     }
     $GameExe = $libraries |
-        ForEach-Object { Join-Path $_ 'steamapps\common\Crusader Kings III\binaries\ck3.exe' } |
+        # Join-Path fails if a library is on a drive that is not connected.
+        ForEach-Object { [IO.Path]::Combine($_, 'steamapps\common\Crusader Kings III\binaries\ck3.exe') } |
         Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 }
 if (-not $GameExe -or -not (Test-Path -LiteralPath $GameExe)) {

@@ -57,8 +57,22 @@ function Assert-NoLinks([string]$Path) {
     }
 }
 
+function Write-BridgeFile([string]$Path, [string]$Text) {
+    # The temporary name is checked too, because it is the one written to.
+    foreach ($name in "$Path.tmp", $Path) { Assert-NoLinks $name }
+    Write-TextFile $Path $Text
+}
+
 function Get-BridgePath([string]$Name) {
     Join-Path (Join-Path $script:Config.RepoPath '.bridge') $Name
+}
+
+function Initialize-BridgeFolders {
+    # Checked and made again all the time, because cleaning the repo removes them.
+    foreach ($name in 'requests', 'results') {
+        Assert-NoLinks (Get-BridgePath $name)
+        New-Item -ItemType Directory -Path (Get-BridgePath $name) -Force | Out-Null
+    }
 }
 
 # --- The owner's game files --------------------------------------------------
@@ -68,8 +82,7 @@ function Get-BridgePath([string]$Name) {
 function Get-ProtectedFiles {
     $user = $script:Config.UserDir
     'dlc_load.json', 'continue_game.json' |
-        ForEach-Object { Join-Path $user $_ } |
-        Where-Object { Test-Path -LiteralPath $_ }
+        ForEach-Object { Join-Path $user $_ }
     $saves = Join-Path $user 'save games'
     if (Test-Path -LiteralPath $saves) {
         Get-ChildItem -LiteralPath $saves -Filter 'autosave*.ck3' -File | ForEach-Object { $_.FullName }
@@ -78,29 +91,58 @@ function Get-ProtectedFiles {
 
 function Backup-UserFiles {
     $backup = Join-Path $script:Config.InstallDir 'backup'
-    if (Test-Path -LiteralPath $backup) { Restore-UserFiles }
+    Restore-UserFiles -KeepCurrent
     $temp = "$backup.tmp"
     if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }
     New-Item -ItemType Directory -Path $temp | Out-Null
     $index = 0
     $entries = @(foreach ($file in @(Get-ProtectedFiles)) {
-            Copy-Item -LiteralPath $file -Destination (Join-Path $temp "$index")
-            @{ stored = "$index"; path = $file }
+            if (Test-Path -LiteralPath $file) {
+                Copy-Item -LiteralPath $file -Destination (Join-Path $temp "$index")
+                @{ stored = "$index"; path = $file }
+            }
+            # The game will make this file, so restoring means deleting it.
+            else { @{ stored = $null; path = $file } }
             $index++
         })
     Write-TextFile (Join-Path $temp 'index.json') (ConvertTo-Json @{ files = $entries } -Depth 4)
     Move-Item -LiteralPath $temp -Destination $backup
 }
 
-function Restore-UserFiles {
+function Restore-UserFiles([switch]$KeepCurrent) {
     $backup = Join-Path $script:Config.InstallDir 'backup'
     if (-not (Test-Path -LiteralPath $backup)) { return }
     $index = [IO.File]::ReadAllText((Join-Path $backup 'index.json')) | ConvertFrom-Json
-    foreach ($entry in @($index.files)) {
-        Copy-Item -LiteralPath (Join-Path $backup $entry.stored) -Destination $entry.path -Force
+    if ($KeepCurrent) {
+        # The owner may have played since this backup was made, so nothing is lost.
+        $kept = Join-Path $script:Config.InstallDir "replaced-$((Get-Item -LiteralPath (Join-Path $backup 'index.json')).LastWriteTime.ToString('yyyyMMdd-HHmmss'))"
+        New-Item -ItemType Directory -Path $kept -Force | Out-Null
+        foreach ($entry in @($index.files)) {
+            $copy = Join-Path $kept (Split-Path $entry.path -Leaf)
+            if ((Test-Path -LiteralPath $entry.path) -and -not (Test-Path -LiteralPath $copy)) {
+                Copy-Item -LiteralPath $entry.path -Destination $copy
+            }
+        }
+        Write-Host "Restoring files from an earlier run. The ones they replace are kept in $kept"
     }
-    Remove-Item -LiteralPath $backup -Recurse -Force
+    foreach ($entry in @($index.files)) {
+        if ($null -ne $entry.stored) {
+            Copy-Item -LiteralPath (Join-Path $backup $entry.stored) -Destination $entry.path -Force
+        }
+        elseif (Test-Path -LiteralPath $entry.path) { Remove-Item -LiteralPath $entry.path -Force }
+    }
+    # Renamed first, so that a half-deleted backup is never taken for a real one.
+    if (Test-Path -LiteralPath "$backup.tmp") { Remove-Item -LiteralPath "$backup.tmp" -Recurse -Force }
+    Move-Item -LiteralPath $backup -Destination "$backup.tmp"
+    Remove-Item -LiteralPath "$backup.tmp" -Recurse -Force
     Write-Host 'Restored your mod list and autosaves.'
+}
+
+function Restore-Leftovers {
+    # Finishes a restore that failed, or that an earlier helper never got to.
+    if ($script:Game -and -not $script:Game.Closed) { return }
+    if (Get-GameProcess) { return }
+    Restore-UserFiles -KeepCurrent
 }
 
 # --- The game's pointer to our mod -------------------------------------------
@@ -218,7 +260,8 @@ function Read-TestSteps([string]$Name) {
                 'console' { $null = Assert-ConsoleCommand $rest }
                 'key' { $null = Assert-Match 'key' $rest 'space|escape|[1-5]' }
                 'wait' { if ([int](Assert-Match 'wait' $rest '[0-9]{1,3}') -gt 600) { throw 'The longest wait is 600 seconds.' } }
-                'screenshot' { $null = Assert-Match 'screenshot' $rest '[a-z0-9_]{1,40}' }
+                # Windows treats names such as con and lpt1 as devices, even with an extension.
+                'screenshot' { $null = Assert-Match 'screenshot' $rest '(?!(?:con|prn|aux|nul|com[0-9]|lpt[0-9])\z)[a-z0-9_]{1,40}' }
                 default { throw 'Unknown step. Use console, key, wait or screenshot.' }
             }
         }
@@ -230,7 +273,8 @@ function Read-TestSteps([string]$Name) {
 # --- Window, keyboard and screenshots ----------------------------------------
 
 function Initialize-Native {
-    Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+    # Windows PowerShell can treat a compiler warning as an error.
+    Add-Type -IgnoreWarnings -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -424,6 +468,7 @@ function Send-ConsoleCommand([string]$Text) {
 
 function Save-Screenshot([string]$Path) {
     $window = Get-GameWindow
+    Assert-NoLinks $Path
     if (Test-GameResponding) {
         try { if ([BridgeNative]::Capture($window, $Path, $false)) { return 'window' } }
         catch { Write-Host "  $($_.Exception.Message)" }
@@ -435,6 +480,7 @@ function Save-Screenshot([string]$Path) {
     if (-not [BridgeNative]::IsProcessInFront($process)) { [BridgeNative]::Focus($window) }
     Start-Sleep -Milliseconds 500
     if (-not [BridgeNative]::IsProcessInFront($process)) { throw 'The game is not in front, so no screenshot was taken.' }
+    Assert-NoLinks $Path
     if ([BridgeNative]::Capture($window, $Path, $true)) { return 'screen' }
     'blank'
 }
@@ -495,20 +541,30 @@ function Update-Game {
     }
     $game.Closed = $true
     Write-Host "Game closed (exit code $($game.ExitCode))."
-    Restore-UserFiles
+    try { Restore-UserFiles }
+    catch { Write-Host "Could not restore your files yet, and will try again: $($_.Exception.Message)" }
 }
 
 function Stop-Game([string]$Reason) {
     $game = $script:Game
     if (-not $game -or $game.Closed) { return }
+    if ($game.Process.HasExited) {
+        Update-Game  # Steam may have started it again since the last look.
+        if ($game.Closed) { return }
+    }
     $game.StopReason = $Reason
     if (-not $game.Process.HasExited) {
         Write-Host "Closing the game: $Reason."
-        $null = $game.Process.CloseMainWindow()
-        if (-not $game.Process.WaitForExit(10000)) {
-            $game.Process.Kill()
-            $null = $game.Process.WaitForExit(10000)
+        try {
+            $game.Process.Refresh()
+            $null = $game.Process.CloseMainWindow()
+            if (-not $game.Process.WaitForExit(10000)) {
+                $game.Process.Kill()
+                $null = $game.Process.WaitForExit(10000)
+            }
         }
+        # These fail if the game closes by itself in the meantime.
+        catch { Write-Host "  $($_.Exception.Message)" }
     }
     Update-Game
 }
@@ -584,6 +640,7 @@ function Copy-Logs([string]$Destination) {
             if ($file.LastWriteTime -lt $since) { continue }
             $name = $source.To + $file.FullName.Substring($source.From.Length).Replace('\', '/')
             $target = Join-Path $Destination $name
+            Assert-NoLinks $target
             New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
             if (Copy-SharedFile $file.FullName $target) { $cut += $name }
             $copied += $name
@@ -613,8 +670,10 @@ function Get-GameStatus {
 function Write-Status {
     # The container decides the helper is alive by watching 'beat' change.
     $script:Beat++
-    $status = @{ version = $HelperVersion; beat = $script:Beat; busy = $script:Busy; game = Get-GameStatus }
-    try { Write-TextFile (Get-BridgePath 'status.json') (ConvertTo-Json $status -Depth 4) }
+    try {
+        $status = @{ version = $HelperVersion; beat = $script:Beat; busy = $script:Busy; game = Get-GameStatus }
+        Write-BridgeFile (Get-BridgePath 'status.json') (ConvertTo-Json $status -Depth 4)
+    }
     catch { Write-Host "Could not write status: $($_.Exception.Message)" }
 }
 
@@ -658,6 +717,7 @@ function Invoke-BridgeCommand($Request, [string]$Folder) {
         'stop' {
             $null = ConvertTo-ArgTable $Request @()
             Stop-Game 'requested'
+            if (Test-GameRunning) { throw 'The game did not close.' }
             return Get-GameStatus
         }
         'logs' {
@@ -707,7 +767,8 @@ function Invoke-RequestFile([IO.FileInfo]$File) {
         if ($File.Length -gt $MaxRequestBytes) { throw 'The request is too large.' }
         try { $request = [IO.File]::ReadAllText($File.FullName) | ConvertFrom-Json }
         catch { throw 'The request is not valid JSON.' }
-        if (-not $request.PSObject.Properties['command']) { throw 'The request has no command.' }
+        # A list of commands would otherwise run without being named in the window.
+        if (-not $request.PSObject.Properties['command'] -or $request.command -isnot [string]) { throw 'The request has no command.' }
         # Removed before running, so a request can never run twice.
         Remove-Item -LiteralPath $File.FullName -Force
         if (Test-Path -LiteralPath $folder) { throw 'This request ID was already used.' }
@@ -723,7 +784,8 @@ function Invoke-RequestFile([IO.FileInfo]$File) {
     }
     catch {
         $result.error = $_.Exception.Message
-        Write-Host "  Refused or failed: $($result.error)"
+        # The message can quote the request, so nothing that could control the window is shown.
+        Write-Host "  Refused or failed: $($result.error -replace '[^\x20-\x7E]', '?')"
     }
     finally {
         $script:Busy = ''
@@ -731,7 +793,7 @@ function Invoke-RequestFile([IO.FileInfo]$File) {
     }
     Assert-NoLinks $folder
     if (-not (Test-Path -LiteralPath $folder)) { New-Item -ItemType Directory -Path $folder | Out-Null }
-    Write-TextFile (Join-Path $folder 'result.json') (ConvertTo-Json $result -Depth 6)
+    Write-BridgeFile (Join-Path $folder 'result.json') (ConvertTo-Json $result -Depth 6)
 }
 
 function Start-Bridge {
@@ -742,22 +804,21 @@ function Start-Bridge {
     $lock = New-Object Threading.Mutex $false, 'CK3Bridge'
     if (-not $lock.WaitOne(0)) { throw 'The CK3 bridge is already running.' }
     try {
-        foreach ($name in 'requests', 'results') {
-            Assert-NoLinks (Get-BridgePath $name)
-            New-Item -ItemType Directory -Path (Get-BridgePath $name) -Force | Out-Null
-        }
+        Initialize-BridgeFolders
         # Anything sent while the helper was off had no permission to run.
         Get-ChildItem -LiteralPath (Get-BridgePath 'requests') -File | Remove-Item -Force
-        # Left behind if the helper was closed while the game was open.
-        if (-not (Get-GameProcess)) { Restore-UserFiles }
 
         Write-Host 'CK3 bridge is running. Agents can now start CK3.'
         Write-Host 'Press Ctrl+C to stop it. That also closes the game if the bridge started it.'
+        Write-Host 'Closing this window instead leaves your own mod list and autosaves to be restored next time.'
         while ($true) {
             try {
                 Update-Game
+                Initialize-BridgeFolders
                 Write-Status
-                foreach ($name in 'requests', 'results') { Assert-NoLinks (Get-BridgePath $name) }
+                if ($script:Beat % 30 -eq 1) {
+                    try { Restore-Leftovers } catch { Write-Host "Could not restore your files: $($_.Exception.Message)" }
+                }
                 Get-ChildItem -LiteralPath (Get-BridgePath 'requests') -Filter '*.json' -File |
                     Sort-Object Name | ForEach-Object { Invoke-RequestFile $_ }
             }
@@ -766,7 +827,8 @@ function Start-Bridge {
         }
     }
     finally {
-        Stop-Game 'the bridge was closed'
+        try { Stop-Game 'the bridge was closed'; Restore-Leftovers }
+        catch { Write-Host "Could not restore your files. Start the bridge again to retry: $($_.Exception.Message)" }
         Remove-Item -LiteralPath (Get-BridgePath 'status.json') -Force -ErrorAction SilentlyContinue
         $lock.ReleaseMutex()
     }
