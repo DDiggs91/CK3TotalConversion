@@ -1,0 +1,20 @@
+# Runs on every push. ck3-tiger is not run here: it needs the game's files, which
+# we may not publish. Run tools/check.py yourself for the full check.
+name: Check
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Naming and encoding rules
+        run: python3 tools/check.py --conventions-only
+      - name: Tests of our tools
+        if: always()
+        run: python3 -m unittest discover tests/tools
