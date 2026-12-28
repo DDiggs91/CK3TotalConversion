@@ -51,6 +51,21 @@ With all of `common` except its settings removed, the interface files have about
 | Relations | 14 | `friend`, `rival`, `lover`, `guardian` |
 | Activity guest groups | 11 | Large DLC systems |
 
+## What our own examples still need
+
+We ran ck3-tiger on the template with the 286 folders of vanilla content removed, keeping only the support folders above. Our files then had 68 problems, which come down to these missing items:
+
+| Missing | Used by | Suggested fix |
+|---|---|---|
+| 28 doctrines and `pagan_hostility_doctrine` | Religions | Keep `common/religion/doctrine_types` and the doctrine groups, because doctrines switch vanilla's religion rules on and off |
+| `feudal_vassal` contract | Government | Keep it, or write our own contract |
+| `tier_kingdom` script value | Decision to form the empire | Keep the file that defines the title tiers |
+| `is_available_adult` trigger | Event and decisions | Keep it, or write our own |
+| `light_cavalry` and `heavy_cavalry` base types | Spearmen, as what they counter | Add a small cavalry regiment of our own |
+| `merchant_sponsor_construction_interaction` | The game's code | Add a stub |
+
+Everything else in our examples works without vanilla's content, as far as the checker can tell. The game's code and interface will need more than this.
+
 ## Easiest to remove
 
 Removing any one of these broke at most one reference: `accolade_icons`, `accolade_names`, `ai_goaltypes`, `bookmarks`, `combat_phase_events`, `confederation_aspirations`, `connection_arrows`, `console_groups`, `courtier_guest_management`, `dynasty_house_mottos`, `effect_localization`, `flavorization`, `graphical_unit_types`, `guest_system`, `holding_sprawl_graphics`, `holy_orders`, `menu_scenes`, `modifier_icons`, `morpheme_strip_rules`, `province_terrain`, `ruler_objective_advice_types`, `scripted_costs`, `suggestions`, `tutorial_lessons`, and `history/cultures`, `history/provinces` and `history/titles`.
