@@ -65,7 +65,7 @@ With all of `common` except its settings removed, the interface files have about
 - Some buttons and texts in vanilla's windows look up decisions, relations, scripted GUIs and custom texts by name. The template has stubs for the ordinary windows. Windows of large DLC systems, such as nomads or trade, still refer to things that are gone.
 - Vanilla's doctrines are gone too. We wrote [our own](features/religions.md), and nine of them keep a vanilla ID because the religion window looks them up by name.
 
-**If the game does not start,** keep some folders for one run to find the cause: `python3 tools/clear_vanilla.py --keep common/traits common/laws`. Run it again without `--keep` afterwards.
+**If the game does not start,** `python3 tools/find_folder.py` finds the folder it needs by trying again through the [bridge](../bridge/README.md). To keep folders by hand for one run, use `python3 tools/clear_vanilla.py --keep common/traits common/laws`, and run it again without `--keep` afterwards.
 
 With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. Only the game can show which of them matter.
 

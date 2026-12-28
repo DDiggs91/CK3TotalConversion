@@ -8,6 +8,8 @@ Used by check.py.
 import re
 
 TOKEN = re.compile(r'#[^\n]*|"[^"\n]*"|[{}]|\s+|[^\s{}"#]+')
+# Settings of a test that the game reads. Any other name is a mistake.
+SETTINGS = {"name", "character_target", "title_target"}
 SCOPES = {"character_target": "character", "title_target": "title"}
 # The parts of a test, and the script that has the same meaning in an effect.
 PARTS = {
@@ -55,6 +57,8 @@ def as_scripted_effects(text: str) -> str:
                 elif key in SCOPES:
                     out.append(f"{SCOPES[key]}:{value} = {{")
                     closing[0] = "} }"
+                elif depth == 1 and key not in SETTINGS:
+                    out.append(f"{key} = {value}")  # ck3-tiger then reports it
         if token == "}" and len(closing) < 2:
             part = ""
     return "".join(out)
