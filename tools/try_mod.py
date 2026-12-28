@@ -28,6 +28,7 @@ import errors
 
 STEPS = ("history", "play", "tests")
 FROZEN_SECONDS = 180
+LOG_SECONDS = 8
 
 
 class StepFailed(Exception):
@@ -96,6 +97,19 @@ def collect(picture: bool) -> int:
     return crashes + errors.report(log)
 
 
+def judge_tests() -> int:
+    """Read the result of the scripted tests from the newest log. Returns how many failed."""
+    log = errors.newest_log()
+    finished, failed = errors.failed_tests(log) if log else (False, [])
+    for name in failed:
+        print(f"Test failed: {name}")
+    if not finished:
+        print("The scripted tests did not run to the end. That is not a pass.")
+    elif not failed:
+        print("Every scripted test passed.")
+    return len(failed) + (not finished)
+
+
 def is_running() -> bool:
     status = ck3.live_status()
     return bool(status) and status["game"]["state"] != "closed" and status["game"]["state"] != "not started"
@@ -128,8 +142,9 @@ def run_step(step: str, options: argparse.Namespace) -> int:
         else:
             watch(options.minutes, until_closed=False)
             if step == "tests":
-                ask("test", {"name": "scripted_tests"}, timeout=900)
-                watch(0, until_closed=False)
+                ask("test", {"name": "scripted_tests"}, timeout=300)
+                # The game always freezes after its last test, so don't wait for it to answer.
+                time.sleep(LOG_SECONDS)
     except StepFailed as problem:
         print(f"FAILED: {problem}")
         try:
@@ -142,7 +157,10 @@ def run_step(step: str, options: argparse.Namespace) -> int:
             # Said here, so that the first problem is still the one reported.
             print(f"Could not close the game: {another}")
         raise
-    found = collect(picture=step != "history")
+    # The bridge has already taken the picture of the tests.
+    found = collect(picture=step == "play")
+    if step == "tests":
+        found += judge_tests()
     close_game()
     return found
 
@@ -152,7 +170,7 @@ def main() -> int:
     parser.add_argument("--only", choices=STEPS, help="run just this step")
     parser.add_argument("--no-mod", action="store_true", help="try the unmodified game")
     parser.add_argument("--title", default="k_tct_north", help="whose ruler to play (default k_tct_north)")
-    parser.add_argument("--minutes", type=float, default=8, help="how long to let the game load (default 8)")
+    parser.add_argument("--minutes", type=float, default=3, help="how long to let the game load and run in each step (default 3)")
     options = parser.parse_args()
     steps = [options.only] if options.only else [s for s in STEPS if not (options.no_mod and s == "tests")]
     if options.no_mod and options.title.startswith("k_tct"):
@@ -174,8 +192,6 @@ def main() -> int:
             return 1
         print(f"'{step}' ran to the end.")
     print(f"\nEvery step ran. Log entries to look at: {to_look_at}")
-    if "tests" in steps:
-        print("The log also has the result of the scripted tests. This script does not judge them.")
     return 1 if to_look_at else 0
 
 

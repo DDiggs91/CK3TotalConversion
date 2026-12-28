@@ -333,10 +333,14 @@ tct_education_child_can_learn = {
 	expect = { has_focus = tct_education_war }
 }
 
-# His stewardship is at least as high as his martial skill, so the default is crafts.
+# Raises his stewardship first, so that the default is crafts. With equal skills the game can
+# pick either.
 tct_education_child_gets_a_default = {
 	character_target = tct0008
-	effect = { set_default_education = yes }
+	effect = {
+		add_stewardship_skill = 10
+		set_default_education = yes
+	}
 	expect = { has_focus = tct_education_craft }
 }
 

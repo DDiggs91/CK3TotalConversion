@@ -1,0 +1,7 @@
+﻿# This test fails on purpose. The game logs only failures, so without it a run where no test
+# started would look like a perfect one. It must stay last: files run in order of name.
+# tools/try_mod.py looks for it, and does not count it as a failure.
+tct_last_test_must_fail = {
+	character_target = tct0001
+	expect = { is_alive = no }
+}

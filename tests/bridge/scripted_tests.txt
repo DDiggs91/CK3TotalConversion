@@ -1,5 +1,5 @@
 # Runs our scripted tests from mod/tests. Needs a running game.
-# Results are written to the logs.
+# The game writes the failed tests to error.log, and then freezes for good (seen in 1.21.2).
+# So nothing can come after the picture. Fetch the logs, then stop the game.
 console scripted_tests tct_
-wait 10
 screenshot after_tests

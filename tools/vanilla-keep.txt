@@ -11,6 +11,8 @@ common/combat_effects
 common/console_groups
 common/defines
 common/ethnicities
+# How the tooltips describe effects and triggers.
+common/effect_localization
 common/event_2d_effects
 common/event_backgrounds
 common/event_themes
@@ -32,6 +34,7 @@ common/playable_difficulty_infos
 common/portrait_types
 common/scripted_animations
 common/trade_goods_graphics
+common/trigger_localization
 
 # Rules the game's code relies on.
 common/ai_goaltypes

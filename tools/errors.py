@@ -19,6 +19,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 MOD = REPO / "mod"
 RESULTS = REPO / ".bridge" / "results"
+# This scripted test fails on purpose. See mod/tests/tct_zz_last_test.txt.
+PLANTED_TEST = "tct_last_test_must_fail"
 KNOWN = Path(__file__).resolve().with_name("known-game-errors.txt")
 
 # [09:59:31][E][source.cpp:495]: message
@@ -65,8 +67,10 @@ def sort_entries(entries: list[str], files: set[str], known: set[str]) -> dict[s
     """Count each different entry. Known errors are matched by their first line."""
     groups = {"ours": Counter(), "new": Counter(), "known": Counter()}
     for entry in entries:
+        if f"({PLANTED_TEST})" in entry:
+            groups["known"][entry] += 1
         # Checked first, so that a listed error can never hide one of ours.
-        if is_ours(entry, files):
+        elif is_ours(entry, files):
             groups["ours"][entry] += 1
         elif entry.split("\n")[0] in known:
             groups["known"][entry] += 1
@@ -89,6 +93,13 @@ def report(log: Path, limit: int = 20) -> int:
         if len(groups[name]) > limit:
             print(f"  ... and {len(groups[name]) - limit} more kinds. Use tools/errors.py --limit to see them.")
     return sum(groups["ours"].values()) + sum(groups["new"].values())
+
+
+def failed_tests(log: Path) -> tuple[bool, list[str]]:
+    """Say whether the scripted tests ran to the end, and name those that failed."""
+    entries = read_entries(log.read_text(encoding="utf-8-sig", errors="replace"))
+    names = [m[1] for e in entries if e.startswith("scripted_tests.cpp") for m in [re.search(r"\((\w+)\)$", e.split("\n")[0])] if m]
+    return PLANTED_TEST in names, sorted(set(names) - {PLANTED_TEST})
 
 
 def newest_log() -> Path | None:

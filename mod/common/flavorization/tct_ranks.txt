@@ -1,0 +1,105 @@
+﻿# What rulers and their titles are called: "King Aldric" of the "Kingdom of the North".
+# The text is under the same names in tct_realm_l_english.yml. Without an entry, the game
+# reports an error and shows nothing.
+# To give a culture, faith or government its own words, copy an entry, add for example
+# heritages = { tct_heritage }, and give it a higher priority.
+# See _flavourization.info in the same vanilla folder for every field.
+tct_barony_holder_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 10
+}
+tct_barony_holder_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 10
+}
+tct_barony_title = {
+	type = title
+	tier = barony
+	priority = 10
+}
+
+tct_county_holder_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 10
+}
+tct_county_holder_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 10
+}
+tct_county_title = {
+	type = title
+	tier = county
+	priority = 10
+}
+
+tct_duchy_holder_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 10
+}
+tct_duchy_holder_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 10
+}
+tct_duchy_title = {
+	type = title
+	tier = duchy
+	priority = 10
+}
+
+tct_kingdom_holder_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 10
+}
+tct_kingdom_holder_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 10
+}
+tct_kingdom_title = {
+	type = title
+	tier = kingdom
+	priority = 10
+}
+
+tct_empire_holder_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 10
+}
+tct_empire_holder_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 10
+}
+tct_empire_title = {
+	type = title
+	tier = empire
+	priority = 10
+}

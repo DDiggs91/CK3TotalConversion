@@ -11,7 +11,10 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import ck3
+import errors
 import try_mod
+
+FAILED = "[18:07:44][E][scripted_tests.cpp:332]: expect failed atfile: tests/a.txt line: 3 (%s)\n"
 
 
 class FakeBridge:
@@ -31,10 +34,10 @@ class FakeBridge:
         elif command == "stop":
             self.game = {"state": "closed", "exit_code": 0, "stop_reason": "requested"}
         elif command == "logs":
-            (self.folder / "logs").mkdir(exist_ok=True)
+            (self.folder / "run/logs").mkdir(parents=True, exist_ok=True)
             if self.log is not None:
-                (self.folder / "logs/error.log").write_text(self.log, encoding="utf-8")
-            return {"ok": True, "error": None, "data": self.logs_data}, self.folder
+                (self.folder / "run/logs/error.log").write_text(self.log, encoding="utf-8")
+            return {"ok": True, "error": None, "data": self.logs_data}, self.folder / "run"
         return {"ok": True, "error": None, "data": {}}, self.folder
 
     def live_status(self, timeout=20):
@@ -56,6 +59,7 @@ class TryModTest(unittest.TestCase):
                 mock.patch.object(ck3, "send", fake.send),
                 mock.patch.object(ck3, "live_status", fake.live_status),
                 mock.patch.object(ck3, "REPO", Path(folder)),
+                mock.patch.object(errors, "RESULTS", Path(folder)),
                 mock.patch.object(try_mod.time, "sleep"),
                 mock.patch.object(try_mod.time, "monotonic", lambda: next(clock)),
                 mock.patch.object(sys, "argv", ["try_mod.py", *arguments]),
@@ -65,8 +69,9 @@ class TryModTest(unittest.TestCase):
         return code, output.getvalue(), fake.sent
 
     def test_all_steps_pass(self):
-        code, output, sent = self.run_main()
+        code, output, sent = self.run_main(log=FAILED % errors.PLANTED_TEST)
         self.assertEqual(code, 0, output)
+        self.assertIn("Every scripted test passed", output)
         self.assertEqual(sent.count("launch"), 3)
         self.assertEqual(sent.count("test"), 1)
 
@@ -74,6 +79,18 @@ class TryModTest(unittest.TestCase):
         code, output, _ = self.run_main("--only", "play", log="[09:59:34][E][data.cpp:10]: Missing trait tct_brave\n")
         self.assertEqual(code, 1)
         self.assertIn("tct_brave", output)
+
+    def test_a_failed_scripted_test_is_named(self):
+        log = FAILED % "tct_traits_work" + FAILED % errors.PLANTED_TEST
+        code, output, _ = self.run_main("--only", "tests", log=log)
+        self.assertEqual(code, 1)
+        self.assertIn("Test failed: tct_traits_work", output)
+        self.assertNotIn(f"Test failed: {errors.PLANTED_TEST}", output)
+
+    def test_scripted_tests_that_never_ran_do_not_count_as_a_pass(self):
+        code, output, _ = self.run_main("--only", "tests", log="")
+        self.assertEqual(code, 1)
+        self.assertIn("did not run to the end", output)
 
     def test_a_missing_log_does_not_count_as_a_pass(self):
         code, output, _ = self.run_main("--only", "play", log=None)
