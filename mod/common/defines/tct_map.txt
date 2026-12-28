@@ -3,3 +3,8 @@ NJominiMap = {
 	WORLD_EXTENTS_X = 2047
 	WORLD_EXTENTS_Z = 1023
 }
+
+# The ruler that the game's speed test looks at. Vanilla's is gone.
+NGame = {
+	BENCHMARK_OBSERVE_CHARACTER = k_tct_north
+}

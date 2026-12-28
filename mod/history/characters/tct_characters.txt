@@ -170,7 +170,7 @@ tct0011 = {
 	trait = tct_education_craft_2
 	trait = tct_brave
 	968.3.1 = { birth = yes }
-	985.1.1 = { add_spouse = tct0012 }
+	987.7.1 = { add_spouse = tct0012 }
 }
 
 tct0012 = {

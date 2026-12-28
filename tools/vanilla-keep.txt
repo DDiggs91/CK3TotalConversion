@@ -4,6 +4,8 @@
 
 # Art, interface and settings. These are rules for showing things, not content.
 common/accolade_icons
+# The main menu shows three of these. Without them it has nobody to draw.
+common/bookmark_portraits
 common/coat_of_arms
 common/combat_effects
 common/console_groups
