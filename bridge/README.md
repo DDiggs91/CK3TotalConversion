@@ -21,7 +21,7 @@ It has no way to run other programs or Windows commands. In detail:
 - **It only types into CK3.** It checks that the game is in front before every key, and stops if it isn't.
 - **It copes with a frozen game.** A test fails if the game stops responding for 3 minutes, and `stop` can interrupt a test.
 - **It closes the game after a time limit**, 30 minutes unless the agent asks for longer. The most it can ask for is 4 hours.
-- **It protects your mod list and autosaves.** They are backed up before each launch and put back when the game closes. Other files, such as game settings and named saves, are not backed up.
+- **It protects your mod list and autosaves.** They are backed up before each launch and put back when the game closes. If that has to wait until a later start, the files it replaces are kept in a `replaced-...` folder next to the helper. Other files, such as game settings and named saves, are not backed up.
 
 ## Install (Windows)
 
@@ -32,7 +32,7 @@ It has no way to run other programs or Windows commands. In detail:
    powershell -ExecutionPolicy Bypass -File bridge\windows\install.ps1
    ```
 
-3. To let agents run CK3, start Steam, then open `Start CK3 bridge.cmd` in `%LOCALAPPDATA%\CK3Bridge`. Press Ctrl+C in its window to stop.
+3. To let agents run CK3, start Steam, then open `Start CK3 bridge.cmd` in `%LOCALAPPDATA%\CK3Bridge`. Press Ctrl+C in its window to stop. If you close the window instead, your files are put back the next time you open it.
 
 The installer copies the helper out of the repo, so later edits in the repo change nothing until you run it again. It also adds `tct_template.mod` to CK3's mod folder, which points the game at `mod/`. The helper writes that file again before each launch, because the game reads its `replace_path` lines there and not in `mod/descriptor.mod`. Your limits are in `config.json` next to the installed helper. Installing again resets that file.
 

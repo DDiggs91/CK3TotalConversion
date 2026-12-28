@@ -80,7 +80,7 @@ try {
     Test-Case 'bad test names and steps are refused' {
         Assert-Refused { Read-TestSteps '../good' } "Invalid value for 'name'"
         Assert-Refused { Read-TestSteps 'missing' } 'No test named'
-        foreach ($bad in 'powershell calc', 'key f4', 'wait 601', 'wait -1', 'screenshot ../x', 'Console observe', 'wait') {
+        foreach ($bad in 'powershell calc', 'key f4', 'wait 601', 'wait -1', 'screenshot ../x', 'screenshot con', 'screenshot lpt1', 'Console observe', 'wait') {
             [IO.File]::WriteAllText("$testFolder/bad.txt", "console observe`n$bad`n")
             Assert-Refused { Read-TestSteps 'bad' } 'line 2'
         }
@@ -91,11 +91,16 @@ try {
         try { New-Item -ItemType SymbolicLink -Path "$repo/link" -Target $user | Out-Null }
         catch { Write-Host '      (skipped links: creating one needs Developer Mode)'; return }
         Assert-Refused { Assert-NoLinks "$repo/link/dlc_load.json" } 'Links are not allowed'
+        New-Item -ItemType SymbolicLink -Path "$repo/.bridge/status.json.tmp" -Target "$user/victim.txt" | Out-Null
+        Write-Status
+        Remove-Item -LiteralPath "$repo/.bridge/status.json.tmp"
+        Assert-Equal (Test-Path "$user/victim.txt") $false
     }
     Test-Case 'bad requests get an error result and are removed' {
         foreach ($case in @(
                 @('not json', 'not valid JSON'), @('{"x":1}', 'no command'),
                 @('{"command":"shell","args":{}}', 'Unknown command'), @('{"command":"Stop"}', 'Unknown command'),
+                @('{"command":["stop"]}', 'no command'), @('{"command":[]}', 'no command'), @('null', ''),
                 @('{"command":"stop","args":{"x":1}}', "Unknown argument 'x'"),
                 @('{"command":"test","args":{"name":"good"}}', 'not running'),
                 @('{"command":"logs"}', 'not started the game'), @(('{"command":"' + 'a' * 9000 + '"}'), 'too large'))) {
@@ -138,7 +143,40 @@ try {
         Restore-UserFiles
         Assert-Equal ([IO.File]::ReadAllText("$user/dlc_load.json")) 'mine'
         Assert-Equal ([IO.File]::ReadAllText("$user/save games/autosave.ck3")) 'my save'
-        Assert-Equal (Test-Path "$install/backup") $false
+        Assert-Equal (Test-Path "$install/backup*") $false
+    }
+    Test-Case 'a file that was not there before is removed again' {
+        Remove-Item "$user/dlc_load.json"
+        Backup-UserFiles
+        [IO.File]::WriteAllText("$user/dlc_load.json", 'made by the game')
+        Restore-UserFiles
+        Assert-Equal (Test-Path "$user/dlc_load.json") $false
+    }
+    Test-Case 'restoring an old backup keeps the files it replaces' {
+        function Get-GameProcess {}
+        [IO.File]::WriteAllText("$user/save games/autosave.ck3", 'old')
+        Backup-UserFiles
+        [IO.File]::WriteAllText("$user/save games/autosave.ck3", 'played since')
+        Restore-Leftovers
+        Assert-Equal ([IO.File]::ReadAllText("$user/save games/autosave.ck3")) 'old'
+        Assert-Equal ([IO.File]::ReadAllText((Get-Item "$install/replaced-*/autosave.ck3").FullName)) 'played since'
+        Restore-Leftovers
+        Assert-Equal (Test-Path "$install/backup*") $false
+    }
+    Test-Case 'a failed restore is tried again' {
+        function Get-GameProcess {}
+        [IO.File]::WriteAllText("$user/save games/autosave.ck3", 'mine')
+        Backup-UserFiles
+        $script:Game = @{ Process = @{ HasExited = $true; ExitCode = 0 }; Started = (Get-Date).AddHours(-1); Closed = $false
+            ExitSeen = $null; ExitCode = $null; StopReason = 'requested'; Deadline = Get-Date }
+        [IO.File]::WriteAllText("$user/save games/autosave.ck3", 'changed')
+        Rename-Item "$install/backup/index.json" 'hidden.json'
+        Update-Game
+        Assert-Equal $script:Game.Closed $true
+        Rename-Item "$install/backup/hidden.json" 'index.json'
+        Restore-Leftovers
+        Assert-Equal ([IO.File]::ReadAllText("$user/save games/autosave.ck3")) 'mine'
+        $script:Game = $null
     }
     Test-Case 'logs include open files and skip old ones' {
         [IO.File]::WriteAllText("$user/logs/old.log", 'old')

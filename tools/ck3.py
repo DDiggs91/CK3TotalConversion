@@ -29,7 +29,7 @@ def read_json(path: Path) -> dict | None:
         return None
 
 
-def live_status(timeout: float = 20) -> dict | None:
+def live_status(timeout: float = 30) -> dict | None:
     """Return the helper's status, or None if its beat does not change."""
     first = read_json(BRIDGE / "status.json")
     end = time.monotonic() + timeout
@@ -55,7 +55,11 @@ def send(command: str, args: dict, timeout: float) -> tuple[dict, Path]:
         print(NOT_RUNNING, file=sys.stderr)
         sys.exit(3)
     if status["version"] < HELPER_VERSION:
-        print("Warning: the installed helper is out of date. Ask the owner to run install.ps1 again.", file=sys.stderr)
+        problem = "The installed helper is out of date. Ask the owner to run install.ps1 again."
+        if command == "launch":
+            # An old helper may start the game with an old copy of the mod's settings.
+            return {"ok": False, "error": problem, "data": None}, BRIDGE / "results"
+        print(f"Warning: {problem}", file=sys.stderr)
     prune_results()
     request_id = f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
     request = BRIDGE / "requests" / f"{request_id}.json"
