@@ -34,7 +34,7 @@ Keep each example until yours works, then delete it. The checker lists anything 
 
 ## 4. Check often
 
-- Run `python3 tools/check.py` after every change.
+- Run `python3 tools/check.py` after every change. When you add something, it lists every text and picture that is still missing, by name. Copy the wording of the example's entry for each.
 - Start the game after every step above. The checker cannot tell whether the game accepts a file.
 - Read the error log with `python3 tools/errors.py`. It puts errors from your files first.
 

@@ -30,6 +30,7 @@ The example has three cultures. Two share a heritage and language, and one is un
 2. Reuse our pillars, or add your own.
 3. Add a file for it in `history/cultures/`.
 4. Set it on some provinces and characters.
+5. Add its three texts: the ID, `_collective_noun` and `_prefix`.
 
 ## Vanilla parts we kept
 

@@ -1,6 +1,6 @@
 # Local reference copies: never commit
-/ate/
-/vanilla/
+/ate
+/vanilla
 *.zip
 *.7z
 

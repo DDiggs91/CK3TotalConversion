@@ -30,6 +30,7 @@ Vassals who dislike their liege join forces. Once they are strong enough, they s
 1. Copy the faction and set who can join, and why they would.
 2. Write its demand event, with one option for each answer.
 3. Give it a war whose group has `can_only_start_via_script = yes`, so that nobody can declare it from the war window.
+4. Add the texts: `<id>`, `<id>_desc` and `<id>_short_effect_desc`.
 
 ## Test
 

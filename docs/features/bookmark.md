@@ -22,7 +22,7 @@ The entry in the New Game screen. The example is one bookmark that starts on 100
 
 ## Make your own
 
-1. Add a bookmark with a date and a group, and its three pictures.
+1. Add a bookmark with a date, a group and three pictures. It can use our group or one of its own.
 2. To feature a ruler, add a `character` block as described in `vanilla/game/common/bookmarks/bookmarks/_bookmarks.info`.
 3. Start a game on that date and use the console command `dump_bookmark_portraits`. Copy the files it writes to `mod/common/bookmark_portraits/`.
 

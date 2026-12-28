@@ -25,6 +25,7 @@ A plan one character carries out over time. The example is a friendly visit that
 1. Copy the scheme, the interaction and both events.
 2. Change the skill, the length and the chance of success.
 3. Change what happens in the success event.
+4. Add the texts for the scheme, the interaction and the events.
 
 ## Test
 

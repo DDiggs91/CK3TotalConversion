@@ -22,7 +22,7 @@ How a ruler governs. The example is close to feudalism, with more vassals, less 
 ## Make your own
 
 1. Copy the government and choose its rules and flags. `vanilla/game/common/governments/_governments.info` lists them.
-2. Add its text entries.
+2. Add its five texts: the ID, `_adjective`, `_realm`, `_desc` and `_vassals_label`.
 3. Set `government` in title history for the rulers who should have it.
 
 ## Vanilla parts we kept

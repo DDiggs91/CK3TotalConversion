@@ -25,8 +25,10 @@ A long-term path for a character. The example has one lifestyle with one focus a
 ## Make your own
 
 1. Add a lifestyle and at least one focus.
-2. Add perks, starting with one that has no `parent`.
-3. Add the text, including `<tree>_name`.
+2. Add its two experience bonuses to `common/modifier_definition_formats/tct_formats.txt`, with a text for each.
+3. Add perks with a new `tree` name, starting with one that has no `parent`.
+4. Add a background picture named after the tree.
+5. Add the text, including `<tree>_name`.
 
 ## Test
 

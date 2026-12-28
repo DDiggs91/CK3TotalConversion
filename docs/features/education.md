@@ -26,8 +26,9 @@ What a character learned as a child. The example has two kinds, crafts and war, 
 ## Make your own
 
 1. Add a focus, and one trait for each level. Traits of one kind share a `group`.
-2. Add the new kind to `tct_finish_education_effect`.
-3. Add the texts.
+2. Add the new kind to `tct_finish_education_effect`. Otherwise children who learned it get the crafts trait.
+3. Add the traits to `random_traits_list` in `common/scripted_character_templates/tct_templates.txt`, so that new characters can have them too.
+4. Add the texts: four for the focus, and two for each trait.
 
 ## Vanilla parts we kept
 

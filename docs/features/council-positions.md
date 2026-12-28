@@ -27,7 +27,7 @@ The six council seats every ruler has, plus one extra seat of our own. Each seat
 
 1. Add the seat, and say who can have it and who can fill it.
 2. Add at least a default task that names the seat in `position`.
-3. Add the text entries.
+3. Add the texts: `<seat>`, `<seat>_possessive` and `<seat>_desc`, then `<task>`, `<task>_desc` and `<task>_modifier`. The checker does not notice if `<task>` and `<task>_desc` are missing.
 
 ## Test
 

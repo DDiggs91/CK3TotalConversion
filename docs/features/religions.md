@@ -31,10 +31,11 @@ The example has two religions, with one faith in each, and our own set of doctri
 
 ## Make your own
 
-1. For a new faith, copy one and its main rite. Pick three tenets.
+1. For a new faith, copy one and its main rite. Make each point to the other, and pick three tenets.
 2. For a new religion, copy one with its whole `localization` block, and choose one doctrine from each group.
 3. For a new doctrine, copy one in the same group, give it the next `index`, and add its `_name` and `_desc` texts.
 4. Set the faith on some provinces and characters.
+5. Add five texts for each new religion, faith and rite: the ID, `_adj`, `_adherent`, `_adherent_plural` and `_desc`.
 
 ## Vanilla parts we kept
 

@@ -35,6 +35,7 @@ Other parts:
 1. Start from `tct_imprison_interaction`.
 2. Set `is_shown` for when it appears, and `is_valid_showing_failures_only` for when it can be used.
 3. Put what happens in `on_accept`. If the other character may refuse, replace `auto_accept` with `ai_accept`, and put the result of a refusal in `on_decline`.
+4. Add two texts: the ID and `_desc`.
 
 ## Vanilla parts we kept
 

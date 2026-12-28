@@ -28,7 +28,7 @@ A casus belli is a reason for war. It says who can be attacked, for what, and wh
 ## Make your own
 
 1. Copy `tct_conquest` and change its targets, cost and results.
-2. Add its texts, including `war_name` and `cb_name`.
+2. Add its texts: the name, the four `_desc` fields, `war_name`, `war_name_base` and `cb_name`.
 
 ## Test
 

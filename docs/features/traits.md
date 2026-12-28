@@ -25,6 +25,7 @@ Qualities of a character. Education traits have [their own page](education.md). 
 1. Copy the trait closest to what you want.
 2. Add its two text entries.
 3. Give it out: in `history/characters/`, or with `add_trait` in an event or decision.
+4. For a personality trait, also add it to `tct_find_personality` in `common/on_action/tct_on_actions.txt`. Otherwise no child born in the game will have it.
 
 ## Test
 
