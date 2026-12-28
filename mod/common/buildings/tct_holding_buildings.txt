@@ -1,0 +1,76 @@
+﻿# The main building of each kind of holding: its soldiers, garrison and tax.
+# The meshes, sounds and pictures are vanilla's.
+tct_castle_1 = {
+	construction_time = 1825
+	cost = { gold = 200 }
+
+	asset = {
+		type = pdxmesh
+		name = "building_western_castle_01_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/castle_western.dds"
+		soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle"
+		graphical_regions = { graphical_western graphical_mediterranean }
+	}
+
+	levy = 125
+	max_garrison = 150
+	garrison_reinforcement_factor = 0.03
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		fort_level = 1
+		monthly_civic_tax = 1
+		# See county_control_level_0 in common/modifiers/tct_basic_modifiers.txt
+		control_baseline_add = 25
+	}
+}
+
+tct_city_1 = {
+	construction_time = 1825
+	cost = { gold = 200 }
+
+	asset = {
+		type = pdxmesh
+		name = "western_city_01_a_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/city_western.dds"
+		soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city"
+		graphical_regions = { graphical_western graphical_mediterranean }
+	}
+
+	levy = 75
+	max_garrison = 75
+	garrison_reinforcement_factor = 0.03
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		monthly_urban_tax = 1
+	}
+}
+
+tct_temple_1 = {
+	construction_time = 1825
+	cost = { gold = 200 }
+
+	asset = {
+		type = pdxmesh
+		name = "building_western_temple_generic_01_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/temple_generic_grass.dds"
+		soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/generic_temple"
+		graphical_regions = { graphical_western graphical_mediterranean }
+	}
+
+	levy = 50
+	max_garrison = 75
+	garrison_reinforcement_factor = 0.03
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		monthly_religious_tax = 0.6
+	}
+}
+
+# For holdings that no province has. Each district needs its own.
+tct_tribal_1 = { construction_time = 365 }
+tct_nomad_1 = { construction_time = 365 }
+tct_herder_1 = { construction_time = 365 }
+tct_temple_citadel_1 = { construction_time = 365 }

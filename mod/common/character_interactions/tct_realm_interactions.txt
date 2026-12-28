@@ -64,9 +64,12 @@ arrange_marriage_interaction = {
 		}
 	}
 
+	# The actor may also be the recipient, to marry someone from their own court
 	is_shown = {
 		scope:actor = { is_ruler = yes }
-		scope:actor != scope:recipient
+	}
+	auto_accept = {
+		scope:actor = scope:recipient
 	}
 
 	can_be_picked = {

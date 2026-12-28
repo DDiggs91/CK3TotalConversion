@@ -1,0 +1,34 @@
+﻿# How cities and temples pass on. Nobody inherits them: the game picks a new holder,
+# or creates one, with a selector from common/pool_character_selectors.
+tct_city_law = {
+	law_group_type = succession_order_laws
+	index = 2
+
+	can_have = { government_has_flag = government_is_republic }
+	can_keep = { government_has_flag = government_is_republic }
+	potential = { government_has_flag = government_is_republic }
+	should_start_with = { government_has_flag = government_is_republic }
+
+	succession = {
+		order_of_succession = generate
+		pool_character_config = pool_city_succession
+	}
+	ai_will_do = 0
+}
+
+tct_temple_law = {
+	law_group_type = succession_order_laws
+	index = 3
+
+	can_have = { government_has_flag = government_is_theocracy }
+	can_keep = { government_has_flag = government_is_theocracy }
+	potential = { government_has_flag = government_is_theocracy }
+	should_start_with = { government_has_flag = government_is_theocracy }
+
+	succession = {
+		order_of_succession = theocratic
+		faith = same_faith
+		pool_character_config = pool_theocratic_succession
+	}
+	ai_will_do = 0
+}

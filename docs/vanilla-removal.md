@@ -103,6 +103,7 @@ Vanilla's comments say the code refers to these 118 items by name. The template 
 | `common/holding_sprawl_graphics/00_holding_sprawl_graphics.txt` | `default` |
 | `common/laws/04_republic_laws.txt` | `republic_assembly_voting_thresholds_simple_majority` |
 | `common/message_group_types/00_message_group_types.txt` | `default` |
+| `common/modifiers/00_basic_modifiers.txt` | *(not marked, but the file holds the base numbers for every character, county and province; see [Keeping a world going](long-run.md))* |
 | `common/modifiers/00_province_modifiers.txt` | `recently_looted_modifier`, `recently_bartered_modifier` |
 | `common/modifiers/01_court_grandeur_modifiers.txt` | `court_grandeur_level_0` |
 | `common/modifiers/trade_good_price_modifiers.txt` | `trade_good_wood_buy_price_add_modifier` |

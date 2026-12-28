@@ -10,7 +10,9 @@ Buildings stand in districts, and districts stand in holdings. The example is a 
 |---|---|
 | `common/buildings/tct_buildings.txt` | The workshop, and the main building of the district |
 | `common/districts/tct_districts.txt` | The district |
-| `common/holdings/00_holdings.txt` | A copy of the vanilla file that also allows our district |
+| `common/holdings/00_holdings.txt` | Replaces the vanilla file, and lists our districts |
+| `common/districts/tct_holding_districts.txt` | The main district of each kind of holding |
+| `common/buildings/tct_holding_buildings.txt` | The main buildings, which give most of the gold and soldiers |
 | `history/provinces/tct_provinces.txt` | Builds one in Frost 1 at the start |
 | `localization/english/tct_realm_l_english.yml` | Names and descriptions |
 

@@ -1,0 +1,290 @@
+﻿# The base numbers of the world. The game's code looks these up by name and applies
+# them to every character, county and province. Without them nobody has a domain
+# limit, knights or monthly prestige. The empty ones must still exist.
+
+# --- Everyone, and each point of a skill or of dread
+base_modifier = {}
+dread_modifier = { control_baseline_add = 0.2 }
+diplomacy_modifier = {}
+diplomacy_modifier_with_offset = { monthly_prestige_gain_mult = 0.01 }
+martial_modifier = { knight_limit = 0.2 }
+martial_modifier_with_offset = { levy_reinforcement_rate = 0.025 }
+stewardship_modifier = {}
+stewardship_modifier_with_offset = { domain_tax_mult = 0.01 }
+intrigue_modifier = { owned_scheme_secrecy_add = 2 }
+intrigue_modifier_with_offset = {}
+learning_modifier = { monthly_piety = 0.1 }
+learning_modifier_with_offset = {}
+prowess_modifier = {}
+
+# --- A ruler's highest title
+unlanded_modifier = {}
+baron_modifier = { domain_limit = 1 }
+count_modifier = {
+	domain_limit = 2
+	knight_limit = 1
+}
+duke_modifier = {
+	domain_limit = 3
+	knight_limit = 2
+	vassal_limit = 20
+}
+king_modifier = {
+	domain_limit = 4
+	knight_limit = 3
+	vassal_limit = 40
+}
+emperor_modifier = {
+	domain_limit = 5
+	knight_limit = 4
+	vassal_limit = 60
+}
+hegemon_modifier = {
+	domain_limit = 6
+	knight_limit = 5
+	vassal_limit = 80
+}
+
+# --- Each title held. This is where most prestige comes from, and wars cost prestige.
+held_barony_modifier = { monthly_prestige = 0.05 }
+held_county_modifier = { monthly_prestige = 0.2 }
+held_duchy_modifier = { monthly_prestige = 0.4 }
+held_kingdom_modifier = { monthly_prestige = 0.8 }
+held_empire_modifier = { monthly_prestige = 1.6 }
+held_hegemony_modifier = { monthly_prestige = 2.4 }
+
+# --- Levels of piety, prestige and so on. Influence and merit are not used here.
+piety_level_0 = { hide_effects = yes }
+piety_level_1 = { hide_effects = yes }
+piety_level_2 = { hide_effects = yes }
+piety_level_3 = { hide_effects = yes }
+piety_level_4 = { hide_effects = yes }
+piety_level_5 = { hide_effects = yes }
+piety_level_6 = { hide_effects = yes }
+piety_level_7 = { hide_effects = yes }
+piety_level_8 = { hide_effects = yes }
+prestige_level_0 = {
+	icon = icon_prestige_00
+	hide_effects = yes
+	knight_limit = -1
+}
+prestige_level_1 = {
+	icon = icon_prestige_01
+	hide_effects = yes
+}
+prestige_level_2 = {
+	icon = icon_prestige_02
+	hide_effects = yes
+	knight_limit = 1
+}
+prestige_level_3 = {
+	icon = icon_prestige_03
+	hide_effects = yes
+	knight_limit = 2
+}
+prestige_level_4 = {
+	icon = icon_prestige_04
+	hide_effects = yes
+	knight_limit = 3
+}
+prestige_level_5 = {
+	icon = icon_prestige_05
+	hide_effects = yes
+	knight_limit = 4
+}
+influence_level_0 = { icon = icon_influence_00 }
+influence_level_1 = { icon = icon_influence_01 }
+influence_level_2 = { icon = icon_influence_02 }
+influence_level_3 = { icon = icon_influence_03 }
+influence_level_4 = { icon = icon_influence_04 }
+influence_level_5 = { icon = icon_influence_05 }
+merit_level_0 = { icon = icon_merit_00 }
+merit_level_1 = { icon = icon_merit_01 }
+merit_level_2 = { icon = icon_merit_02 }
+merit_level_3 = { icon = icon_merit_03 }
+merit_level_4 = { icon = icon_merit_04 }
+merit_level_5 = { icon = icon_merit_05 }
+merit_level_6 = { icon = icon_merit_06 }
+merit_level_7 = { icon = icon_merit_07 }
+merit_level_8 = { icon = icon_merit_08 }
+merit_level_9 = { icon = icon_merit_09 }
+
+# --- Stress
+stress_level_0 = {}
+stress_level_1 = { fertility = -0.1 }
+stress_level_2 = {
+	fertility = -0.3
+	health = -1
+}
+stress_level_3 = {
+	fertility = -0.5
+	health = -2
+}
+
+# --- Difficulty settings
+easy_difficulty = { health = 0.5 }
+very_easy_difficulty = { health = 1 }
+hard_difficulty = { levy_reinforcement_rate = 1 }
+hard_difficulty_player = {}
+very_hard_difficulty = { levy_reinforcement_rate = 3 }
+very_hard_difficulty_player = {}
+
+# --- Debt, which gets worse the longer it lasts
+debt_level_0 = {
+	levy_size = -0.1
+	vassal_opinion = -5
+}
+debt_level_1 = {
+	levy_size = -0.2
+	vassal_opinion = -10
+}
+debt_level_2 = {
+	levy_size = -0.3
+	vassal_opinion = -15
+}
+debt_level_3 = {
+	levy_size = -0.4
+	vassal_opinion = -20
+}
+debt_level_4 = {
+	levy_size = -0.5
+	vassal_opinion = -25
+}
+debt_level_5 = {
+	levy_size = -0.6
+	vassal_opinion = -30
+}
+debt_level_6 = {
+	levy_size = -0.7
+	vassal_opinion = -35
+}
+debt_level_7 = {
+	levy_size = -0.8
+	vassal_opinion = -40
+}
+debt_level_8 = {
+	levy_size = -0.9
+	vassal_opinion = -45
+}
+debt_level_9 = {
+	levy_size = -0.95
+	vassal_opinion = -50
+}
+treasury_debt_level_0 = {}
+treasury_debt_level_1 = {}
+treasury_debt_level_2 = {}
+treasury_debt_level_3 = {}
+treasury_debt_level_4 = {}
+treasury_debt_level_5 = {}
+treasury_debt_level_6 = {}
+treasury_debt_level_7 = {}
+treasury_debt_level_8 = {}
+treasury_debt_level_9 = {}
+debt_level_no_income = { levy_size = -0.95 }
+
+# --- Size of a province. Bigger places have room for more districts. Vanilla's also need
+# food. Ours don't, because nothing here produces any.
+province_size_level_0 = {}
+province_size_level_1 = { district_slot_add = 1 }
+province_size_level_2 = { district_slot_add = 1 }
+province_size_level_3 = { district_slot_add = 2 }
+province_size_level_4 = { district_slot_add = 2 }
+province_size_level_5 = { district_slot_add = 3 }
+province_size_level_6 = { district_slot_add = 3 }
+province_size_level_7 = { district_slot_add = 4 }
+province_size_level_8 = { district_slot_add = 4 }
+province_size_level_9 = { district_slot_add = 5 }
+province_size_level_10 = { district_slot_add = 5 }
+
+# --- What a county thinks of its ruler, from hated to beloved
+popular_opinion_level_0 = {
+	levy_size = -0.2
+	control_baseline_add = -8
+}
+popular_opinion_level_1 = {
+	levy_size = -0.15
+	control_baseline_add = -6
+}
+popular_opinion_level_2 = {
+	levy_size = -0.1
+	control_baseline_add = -4
+}
+popular_opinion_level_3 = {
+	levy_size = -0.05
+	control_baseline_add = -2
+}
+popular_opinion_level_4 = {}
+popular_opinion_level_5 = {
+	levy_size = 0.05
+	control_baseline_add = 2
+}
+popular_opinion_level_6 = {
+	levy_size = 0.1
+	control_baseline_add = 4
+}
+popular_opinion_level_7 = {
+	levy_size = 0.15
+	control_baseline_add = 6
+}
+popular_opinion_level_8 = {
+	levy_size = 0.2
+	control_baseline_add = 8
+}
+
+# --- Control of a county, in steps of 5. From 50 upwards there is no penalty.
+# Control drifts by itself towards a target of 35, plus control_baseline_add. Our
+# castle adds 25, so a conquered county recovers.
+county_control_level_0 = {
+	all_tax_mult = -0.9
+	levy_size = -0.9
+}
+county_control_level_1 = {
+	all_tax_mult = -0.81
+	levy_size = -0.81
+}
+county_control_level_2 = {
+	all_tax_mult = -0.72
+	levy_size = -0.72
+}
+county_control_level_3 = {
+	all_tax_mult = -0.63
+	levy_size = -0.63
+}
+county_control_level_4 = {
+	all_tax_mult = -0.54
+	levy_size = -0.54
+}
+county_control_level_5 = {
+	all_tax_mult = -0.45
+	levy_size = -0.45
+}
+county_control_level_6 = {
+	all_tax_mult = -0.36
+	levy_size = -0.36
+}
+county_control_level_7 = {
+	all_tax_mult = -0.27
+	levy_size = -0.27
+}
+county_control_level_8 = {
+	all_tax_mult = -0.18
+	levy_size = -0.18
+}
+county_control_level_9 = {
+	all_tax_mult = -0.09
+	levy_size = -0.09
+}
+county_control_level_10 = {}
+county_control_level_11 = { levy_size = 0.02 }
+county_control_level_12 = { levy_size = 0.04 }
+county_control_level_13 = { levy_size = 0.06 }
+county_control_level_14 = { levy_size = 0.08 }
+county_control_level_15 = { levy_size = 0.1 }
+county_control_level_16 = { levy_size = 0.12 }
+county_control_level_17 = { levy_size = 0.14 }
+county_control_level_18 = { levy_size = 0.16 }
+county_control_level_19 = { levy_size = 0.18 }
+county_control_level_20 = { levy_size = 0.2 }
+
+# --- When a ruler leads their own troops
+leading_own_troops_modifier = { advantage = 5 }

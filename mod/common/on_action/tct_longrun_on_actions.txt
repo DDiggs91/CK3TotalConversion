@@ -1,0 +1,57 @@
+﻿# Yearly care that keeps the world full of people. See docs/long-run.md.
+# This adds to the list in tct_on_actions.txt.
+yearly_playable_pulse = {
+	on_actions = {
+		tct_find_a_spouse
+		tct_fill_the_court
+		tct_free_old_prisoners
+	}
+}
+
+# The game arranges marriages between courts by itself. With so few families it can
+# run out of matches, so a ruler still single at 20 marries someone from nearby.
+tct_find_a_spouse = {
+	trigger = {
+		is_ai = yes
+		is_married = no
+		age >= 20
+		age <= 50
+		tct_can_marry = yes
+		exists = capital_province
+	}
+	effect = { tct_marry_local_effect = yes }
+}
+
+# A council needs five people, and nothing else is sure to replace courtiers who
+# leave or die.
+tct_fill_the_court = {
+	trigger = {
+		is_ai = yes
+		NOT = {
+			any_courtier = {
+				count >= 6
+				tct_can_sit_on_council = yes
+			}
+		}
+	}
+	effect = {
+		create_character = {
+			template = tct_wanderer
+			employer = root
+		}
+	}
+}
+
+# A safety net. Most prisoners are ransomed or released long before this.
+tct_free_old_prisoners = {
+	trigger = {
+		is_ai = yes
+		any_prisoner = { time_in_prison = { years >= 5 } }
+	}
+	effect = {
+		every_prisoner = {
+			limit = { time_in_prison = { years >= 5 } }
+			release_from_prison = yes
+		}
+	}
+}

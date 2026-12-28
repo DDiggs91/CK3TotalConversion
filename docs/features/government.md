@@ -31,7 +31,8 @@ How a ruler governs. The example is close to feudalism, with more vassals, less 
 
 ## Stubs
 
-- `common/governments/tct_code_needs.txt` holds eight empty governments that the game's code looks up by name. Nobody can have them.
+- `common/governments/tct_code_needs.txt` holds eight small governments that the game's code looks up by name. Holders of temples get `theocracy_government`. Nobody can have the others.
+- `common/governments/tct_city_government.txt` holds `republic_government`, for holders of cities.
 
 ## Test
 

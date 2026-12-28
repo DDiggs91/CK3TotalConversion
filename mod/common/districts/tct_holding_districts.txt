@@ -1,0 +1,46 @@
+﻿# The main district of each kind of holding. Most of a realm's gold and soldiers
+# come from here. The IDs are vanilla's, because its texts look them up.
+castle_holding_district = {
+	type = holding
+	primary_building = tct_castle_1
+
+	background = {
+		reference = "gfx/interface/illustrations/holding_types/castle_western.dds"
+	}
+}
+
+city_holding_district = {
+	type = holding
+	primary_building = tct_city_1
+
+	background = {
+		reference = "gfx/interface/illustrations/holding_types/city_western.dds"
+	}
+}
+
+temple_holding_district = {
+	type = holding
+	primary_building = tct_temple_1
+
+	background = {
+		reference = "gfx/interface/illustrations/holding_types/temple_generic_grass.dds"
+	}
+}
+
+# For holdings that no province has
+tribal_holding_district = {
+	type = holding
+	primary_building = tct_tribal_1
+}
+nomad_holding_district = {
+	type = holding
+	primary_building = tct_nomad_1
+}
+herder_holding_district = {
+	type = holding
+	primary_building = tct_herder_1
+}
+temple_citadel_holding_district = {
+	type = holding
+	primary_building = tct_temple_citadel_1
+}

@@ -60,6 +60,12 @@ theocracy_government = {
 	mechanic_type = theocracy
 	is_mechanic_type_default = yes
 	primary_holding = church_holding
-	can_get_government = { always = no }
+	vassal_contract_group = tct_vassal
+	# For whoever holds a temple barony
+	can_get_government = { highest_held_title_tier <= tier_barony }
+	flags = {
+		government_is_theocracy
+		government_is_settled
+	}
 	color = { 120 120 120 }
 }
