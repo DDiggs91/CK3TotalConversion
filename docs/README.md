@@ -1,5 +1,6 @@
 # Guide
 
+- [Start your own mod](start-your-mod.md): from this template to your first change, and what to do after a game update.
 - [Conventions](conventions.md): names, IDs, files and encoding. Read this before adding anything.
 - [Map file formats](map-format.md): what the map files are, what depends on the map's size, and how heights are packed.
 - [Removing vanilla content](vanilla-removal.md): what can go, what must stay, and why.
