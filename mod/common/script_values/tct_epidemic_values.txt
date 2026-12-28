@@ -1,0 +1,8 @@
+﻿# Zero in a barony that had the fever in the last 10 years
+tct_fever_cooldown_mult = {
+	value = 1
+	if = {
+		limit = { has_variable = tct_had_fever }
+		value = 0
+	}
+}

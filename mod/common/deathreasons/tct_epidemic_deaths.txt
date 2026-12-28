@@ -1,0 +1,7 @@
+﻿# The epidemic line links the two: anyone who dies while they have its trait gets
+# this reason, and is counted in the epidemic's death toll.
+tct_death_fever = {
+	epidemic = tct_fever
+	priority = 110
+	icon = "death_disease.dds"
+}

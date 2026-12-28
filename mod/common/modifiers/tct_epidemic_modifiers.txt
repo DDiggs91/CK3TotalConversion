@@ -1,0 +1,12 @@
+﻿# Both are put on a county by tct_epidemic.1
+tct_closed_gates_modifier = {
+	icon = health_positive
+	epidemic_resistance = 20
+	all_tax_mult = -0.1
+}
+
+tct_care_for_the_sick_modifier = {
+	icon = social_positive
+	epidemic_resistance = 10
+	popular_opinion_add = 10
+}

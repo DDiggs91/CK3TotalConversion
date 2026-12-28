@@ -1,0 +1,57 @@
+﻿# The ID is vanilla's, because gui/window_epidemics.gui looks it up by name to offer the
+# job. Vanilla's name, description and icon for it are used too.
+# The physician's treatment is in common/scripted_effects/tct_epidemic_effects.txt.
+court_physician_court_position = {
+	max_available_positions = 1
+	minimum_rank = county
+	skill = learning
+
+	court_position_asset = {
+		animation = physician
+		background = "gfx/interface/illustrations/event_scenes/study_physician.dds"
+	}
+
+	opinion = { value = 10 }
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+	aptitude = {
+		value = learning
+		multiply = 5
+	}
+
+	is_shown = { is_landed = yes }
+	valid_position = { is_landed = yes }
+	is_shown_character = {
+		scope:employee = { is_adult = yes }
+	}
+	valid_character = {
+		scope:employee = {
+			is_adult = yes
+			is_ruler = no
+			is_imprisoned = no
+			is_incapable = no
+		}
+	}
+
+	revoke_cost = { prestige = 50 }
+	salary = {
+		gold = 0.1
+		round = no
+	}
+
+	scaling_employer_modifiers = {
+		terrible = { epidemic_resistance = 1 }
+		poor = { epidemic_resistance = 3 }
+		average = { epidemic_resistance = 5 }
+		good = { epidemic_resistance = 7 }
+		excellent = { epidemic_resistance = 10 }
+	}
+	custom_employer_modifier_description = tct_physician_treatment_desc
+
+	# Fixed scores, so that the AI does not keep hiring and firing
+	ai_position_score = { value = 100 }
+	ai_candidate_score = {
+		value = 50
+		add = scope:employee.learning
+	}
+}

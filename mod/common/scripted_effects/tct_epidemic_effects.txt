@@ -1,0 +1,38 @@
+﻿# Used on the person who falls ill. Nothing ends a disease by itself, so this also plans
+# the recovery. Dying before then needs no script: the trait lowers health.
+tct_catch_fever_effect = {
+	send_interface_message = {
+		type = msg_health_change
+		title = tct_fever_caught_title
+		left_icon = root
+		add_trait = tct_fever
+	}
+	if = {
+		limit = {
+			court_owner ?= { employs_court_position = court_physician_court_position }
+		}
+		trigger_event = {
+			id = tct_epidemic.2
+			days = { 60 90 }
+		}
+	}
+	else = {
+		trigger_event = {
+			id = tct_epidemic.2
+			days = { 120 180 }
+		}
+	}
+}
+
+tct_recover_from_fever_effect = {
+	send_interface_message = {
+		type = msg_health_change
+		title = tct_fever_recovered_title
+		left_icon = root
+		remove_trait = tct_fever
+	}
+	add_character_flag = {
+		flag = tct_fever_immunity
+		years = 10
+	}
+}

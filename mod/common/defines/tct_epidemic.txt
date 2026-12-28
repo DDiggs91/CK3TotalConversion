@@ -1,0 +1,8 @@
+﻿# By default, a barony that falls ill fires one of vanilla's events, which are gone.
+# The first message in each list is for a minor outbreak, the last for an apocalyptic one.
+NEpidemic = {
+	DEFAULT_HOLDER_INFECTION_NOTIFICATION = { "msg_epidemic_infection" "msg_epidemic_infection" "msg_epidemic_infection" }
+	DEFAULT_LIEGE_INFECTION_NOTIFICATION = { "msg_epidemic_infection" "msg_epidemic_infection" "msg_epidemic_infection" }
+	DEFAULT_HOLDER_INFECTION_EVENT = { "" "" "" }
+	DEFAULT_LIEGE_INFECTION_EVENT = { "" "" "" }
+}

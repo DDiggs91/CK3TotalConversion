@@ -30,8 +30,8 @@ tct_craft_hall_1 = {
 	cost = { gold = 150 }
 
 	province_modifier = {
-		# Room for tct_workshop_1
-		building_slots_for_host_district = 1
+		# Room for tct_workshop_1 and tct_infirmary_1
+		building_slots_for_host_district = 2
 	}
 
 	ai_value = { base = 10 }

@@ -1,0 +1,12 @@
+﻿# Can be built in tct_craft_district, which lists it in common/districts/tct_districts.txt.
+tct_infirmary_1 = {
+	type_icon = "regular_buildings/hospice.dds"
+	construction_time = 365
+	cost = { gold = 100 }
+
+	county_modifier = {
+		epidemic_resistance = 10
+	}
+
+	ai_value = { base = 10 }
+}

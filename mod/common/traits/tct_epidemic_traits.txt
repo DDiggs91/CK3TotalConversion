@@ -1,0 +1,13 @@
+﻿# The game rolls for death each month when health is below 3. Most healthy adults have
+# 4 to 5, so the fever mostly kills people who are old or already weak.
+tct_fever = {
+	category = health
+	icon = measles.dds
+
+	health = -1.5
+	elderly_health = -0.5
+	prowess_mult = -0.4
+
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
+}
