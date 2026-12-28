@@ -27,13 +27,6 @@ create_holy_order_monastic_decision = {
 	ai_check_interval = 0
 	is_shown = { always = no }
 }
-hold_court_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
-	}
-	ai_check_interval = 0
-	is_shown = { always = no }
-}
 invite_claimants_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"

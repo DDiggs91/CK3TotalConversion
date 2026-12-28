@@ -30,8 +30,6 @@ ghw_war_start_handout_percentage = 0.2
 
 # These belong to systems we don't use
 court_language_ai_score = 0
-court_grandeur_minimum_expected_value = 0
-court_grandeur_level_difference_modifier_multiplier = 0
 great_holy_war_target_kingdom_weight = 0
 holy_war_defensive_join_value = 0
 ep3_hire_laamp_mercs_cost_value = 0

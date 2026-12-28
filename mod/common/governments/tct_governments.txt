@@ -11,7 +11,8 @@ tct_council_government = {
 	}
 
 	mechanic_type = feudal
-	royal_court = none
+	# Kings and emperors have a royal court. Set this to "none" to turn courts off.
+	royal_court = any
 
 	primary_holding = castle_holding
 	required_county_holdings = { castle_holding city_holding church_holding }

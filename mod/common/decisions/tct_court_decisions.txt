@@ -1,0 +1,30 @@
+﻿# Vanilla's throne room has a button for this decision and looks it up by name.
+hold_court_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	desc = tct_hold_court_desc
+	selection_tooltip = tct_hold_court_tooltip
+	confirm_text = tct_hold_court_confirm
+
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+
+	is_shown = { has_royal_court = yes }
+
+	is_valid_showing_failures_only = {
+		tct_is_available_adult = yes
+		custom_tooltip = {
+			text = tct_hold_court_nobody_tt
+			any_courtier = { tct_can_petition = yes }
+		}
+	}
+
+	effect = {
+		custom_tooltip = tct_hold_court_effect_tt
+		trigger_event = tct_court.1
+	}
+
+	ai_potential = { has_royal_court = yes }
+	ai_will_do = { base = 50 }
+}

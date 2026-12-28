@@ -1,0 +1,56 @@
+﻿# What a court spends money on. The first level of each is free and is the default.
+# The IDs are vanilla's: gui/window_court_amenities.gui looks up all four categories by
+# name, and the icon of each level is the picture with the same name as the level.
+court_fashion = {
+	default = court_fashion_default
+
+	court_fashion_default = {
+		ai_will_do = { value = 100 }
+	}
+
+	court_fashion_acceptable = {
+		cost = {
+			round = no
+			gold = { value = tct_court_fashion_cost }
+		}
+		owner_modifier = { court_grandeur_baseline_add = 15 }
+		courtier_guest_modifier = { monthly_prestige = 0.1 }
+		# The AI moves one level at a time, so each level scores a little less than the last
+		ai_will_do = { value = 90 }
+	}
+
+	court_fashion_decent = {
+		cost = {
+			round = no
+			gold = {
+				value = tct_court_fashion_cost
+				multiply = 2
+			}
+		}
+		owner_modifier = { court_grandeur_baseline_add = 30 }
+		courtier_guest_modifier = { monthly_prestige = 0.2 }
+		ai_will_do = { value = 80 }
+	}
+}
+
+# The window shows these three as well, so each has one free level that does nothing.
+court_food_quality = {
+	default = court_food_quality_default
+	court_food_quality_default = {
+		ai_will_do = { value = 100 }
+	}
+}
+
+court_lodging_standards = {
+	default = court_lodging_standards_default
+	court_lodging_standards_default = {
+		ai_will_do = { value = 100 }
+	}
+}
+
+court_servants = {
+	default = court_servants_default
+	court_servants_default = {
+		ai_will_do = { value = 100 }
+	}
+}

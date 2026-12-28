@@ -1,0 +1,100 @@
+﻿# Overrides vanilla: its roles ask for traits, positions and triggers that are gone.
+# Who stands where in the throne room. The rooms in gfx/court_scene/scene_settings give
+# each place a list of roles. Roles for events are in vanilla's 00_event_roles.txt.
+# A ruler who is a child, or away with an army, leaves the throne empty.
+# The game's code seats these two on the thrones. It ignores their animation.
+ruler = {
+	effect = {
+		scope:ruler = {
+			if = {
+				limit = {
+					tct_is_available_adult = yes
+				}
+				add_to_list = characters
+			}
+		}
+	}
+	scripted_animation = {
+		animation = throne_room_ruler
+	}
+}
+
+spouse = {
+	effect = {
+		scope:ruler = {
+			primary_spouse ?= {
+				if = {
+					limit = { tct_is_available_adult = yes }
+					add_to_list = characters
+				}
+			}
+		}
+	}
+	scripted_animation = {
+		animation = throne_room_ruler
+	}
+}
+
+knights = {
+	effect = {
+		scope:ruler = {
+			every_knight = {
+				limit = {
+					tct_is_available_adult = yes
+					is_ruler = no
+				}
+				add_to_list = characters
+			}
+		}
+	}
+	scripted_animation = {
+		animation = personality_honorable
+	}
+}
+
+# Everyone else. Players with a slow computer can turn these off.
+low_prio_courtiers = {
+	effect = {
+		scope:ruler = {
+			every_courtier_or_guest = {
+				limit = { tct_is_available_adult = yes }
+				add_to_list = characters
+			}
+		}
+	}
+	scripted_animation = {
+		animation = throne_room_conversation_1
+	}
+	is_low_priority = yes
+}
+
+# The rooms name these too, so they must exist. Nobody fills them.
+standing_ruler = {}
+standing_spouse = {}
+adviser = {}
+inspired_person = {}
+antiquarian = {}
+heir = {}
+intrigue_character = {}
+cupbearer = {}
+special_guard = {}
+poet = {}
+horse_master = {}
+jester = {}
+schemers = {}
+arguing_councillors = {}
+flirty_flirts = {}
+secondary_spouses = {}
+court_children = {}
+family = {}
+low_prio_warriors = {}
+low_prio_clergy = {}
+low_prio_diplomats = {}
+low_prio_stewards = {}
+low_prio_intriguers = {}
+low_prio_prisoners = {}
+low_prio_lone_courtier = {}
+celestial_ministers = {}
+celestial_court_position_holders = {}
+celestial_courtiers = {}
+japanese_courtiers = {}

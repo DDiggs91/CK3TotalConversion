@@ -1,0 +1,29 @@
+﻿# The first three are looked up by the game's code, so their names must stay.
+
+# The grandeur people expect, from 0 to 100. root is the ruler. A new court starts at 25.
+court_grandeur_minimum_expected_value = {
+	value = 20
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		add = 20
+	}
+}
+
+# How strongly being above or below that counts
+court_grandeur_level_difference_modifier_multiplier = 1
+
+# Lowers the AI's wish to hire, as scope:base_value, when salaries eat up its income.
+# At 10% of income it is -60.
+court_position_liege_score_base_value = {
+	value = scope:percent_of_monthly_gold_income_all_positions
+	multiply = -600
+}
+
+# Gold each month for the first paid level. root is the ruler.
+tct_court_fashion_cost = {
+	value = 0.5
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		multiply = 2
+	}
+}

@@ -1,0 +1,72 @@
+﻿# Run them in the game with: scripted_tests tct_court
+# They change the game they run in, so use a new game each time.
+
+tct_court_king_has_royal_court = {
+	character_target = tct0001
+	expect = {
+		has_royal_court = yes
+		has_court_type = tct_welcoming_court
+	}
+}
+
+# Only kings and emperors get one.
+tct_court_count_has_no_royal_court = {
+	character_target = tct0004
+	expect = { has_royal_court = no }
+}
+
+tct_court_amenity_can_be_raised = {
+	character_target = tct0001
+	effect = {
+		set_amenity_level = {
+			type = court_fashion
+			value = 2
+		}
+	}
+	expect = {
+		amenity_level = {
+			target = court_fashion
+			value = 2
+		}
+	}
+}
+
+# 50 points is the start of level 6. See COURT_GRANDEUR_LEVELS in the defines.
+tct_court_grandeur_sets_the_level = {
+	character_target = tct0001
+	effect = { set_current_court_grandeur = 50 }
+	expect = { court_grandeur_current_level = 6 }
+}
+
+tct_court_king_can_hold_court = {
+	character_target = tct0001
+	expect = { can_execute_decision = hold_court_decision }
+}
+
+tct_court_positions_king_can_hire_storyteller = {
+	character_target = tct0001
+	effect = {
+		create_character = {
+			template = tct_wanderer
+			employer = root
+			save_scope_as = storyteller
+		}
+		appoint_court_position = {
+			recipient = scope:storyteller
+			court_position = tct_storyteller_court_position
+		}
+	}
+	expect = {
+		employs_court_position = tct_storyteller_court_position
+		scope:storyteller = { has_court_position = tct_storyteller_court_position }
+	}
+}
+
+# A count has no royal court but can still hire a gardener.
+tct_court_positions_count_can_hire_gardener = {
+	character_target = tct0004
+	expect = {
+		can_employ_court_position_type = tct_gardener_court_position
+		NOT = { can_employ_court_position_type = tct_storyteller_court_position }
+	}
+}
