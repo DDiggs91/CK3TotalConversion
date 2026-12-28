@@ -1,0 +1,87 @@
+﻿# Marriage and handing out land. "special_interaction" links each one to the
+# game's own rules, and "interface" picks its window.
+arrange_marriage_interaction = {
+	icon = icon_marriage
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	special_interaction = arrange_marriage_interaction
+	interface = marriage
+	interface_priority = 60
+	desc = tct_arrange_marriage_desc
+
+	is_shown = {
+		scope:actor != scope:recipient
+	}
+
+	can_be_picked = { tct_can_marry = yes }
+
+	is_valid_showing_failures_only = {
+		scope:secondary_actor ?= { tct_can_marry = yes }
+		scope:secondary_recipient ?= { tct_can_marry = yes }
+	}
+
+	on_accept = {
+		if = {
+			limit = {
+				scope:secondary_actor = { is_adult = yes }
+				scope:secondary_recipient = { is_adult = yes }
+			}
+			if = {
+				limit = {
+					exists = scope:matrilineal
+					scope:matrilineal = yes
+				}
+				scope:secondary_actor = { marry_matrilineal = scope:secondary_recipient }
+			}
+			else = {
+				scope:secondary_actor = { marry = scope:secondary_recipient }
+			}
+		}
+		else = {
+			scope:secondary_actor = { create_betrothal = scope:secondary_recipient }
+		}
+	}
+
+	ai_accept = {
+		base = 10
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+	}
+}
+
+grant_titles_interaction = {
+	category = interaction_category_vassal
+	common_interaction = yes
+	desc = grant_titles_interaction_desc
+	special_interaction = grant_titles_interaction
+	interface = grant_titles
+	target_type = title
+	target_filter = domain_titles
+	interface_priority = 60
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { target_is_liege_or_above = scope:actor }
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+	# Keep at least the capital
+	can_be_picked_title = {
+		scope:target != scope:actor.capital_county
+		scope:target != scope:actor.primary_title
+	}
+	auto_accept = yes
+
+	# The game moves the titles by itself. This only adds a reward.
+	on_accept = {
+		scope:actor = { add_prestige = 20 }
+	}
+}

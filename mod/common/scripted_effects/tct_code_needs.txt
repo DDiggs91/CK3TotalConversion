@@ -1,0 +1,4 @@
+﻿# The game's code looks these up by name, so they must exist. They do nothing here.
+tgp_create_meritocratic_ruling_regent_title_effect = {}
+head_of_faith_set_up_change_core_tenet_effect = {}
+trade_route_edited_summary_effect = {}

@@ -13,7 +13,7 @@ tct_harvest.1 = {
 	}
 
 	trigger = {
-		is_available_adult = yes
+		tct_is_available_adult = yes
 		is_landed = yes
 	}
 

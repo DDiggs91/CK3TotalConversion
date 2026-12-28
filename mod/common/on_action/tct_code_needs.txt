@@ -1,0 +1,4 @@
+﻿# The game's code looks these up by name, so they must exist. They do nothing here.
+on_rite_yearly = {}
+on_clerical_region_faith_mismatch = {}
+on_challenger_removed = {}

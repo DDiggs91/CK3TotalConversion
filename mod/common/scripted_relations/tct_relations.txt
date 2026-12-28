@@ -1,0 +1,18 @@
+﻿# "guardian" and "ward" are looked up by the game's code. The rest are ordinary
+# examples, which the interface also uses.
+guardian = {
+	corresponding = ward
+	opinion = 15
+}
+ward = {
+	corresponding = guardian
+	opinion = 15
+}
+friend = {
+	corresponding = friend
+	opinion = 40
+}
+rival = {
+	corresponding = rival
+	opinion = -40
+}

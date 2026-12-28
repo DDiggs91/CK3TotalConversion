@@ -248,3 +248,37 @@ tct_lifestyles_focus_and_perk = {
 		has_perk = tct_careful_planner_perk
 	}
 }
+
+tct_laws_rulers_start_with_ours = {
+	character_target = tct0001
+	expect = {
+		has_realm_law = tct_eldest_child_law
+		has_realm_law = tct_equal_law
+		has_realm_law = tct_small_army_law
+	}
+}
+
+tct_laws_army_law_can_change = {
+	character_target = tct0001
+	effect = { add_realm_law = tct_large_army_law }
+	expect = {
+		has_realm_law = tct_large_army_law
+		NOT = { has_realm_law = tct_small_army_law }
+	}
+}
+
+tct_wars_conquest_can_start = {
+	character_target = tct0001
+	target = {
+		flag = enemy
+		character_target = tct0006
+	}
+	effect = {
+		start_war = {
+			cb = tct_conquest
+			target = scope:enemy
+			target_title = title:c_tct_field
+		}
+	}
+	expect = { is_at_war_with = scope:enemy }
+}

@@ -1,0 +1,5 @@
+﻿# The game's code looks these up by name, so they must exist. They do nothing here.
+debug = { sort_order = 0 }
+minor = { sort_order = 1 }
+struggles = { sort_order = 2 }
+major = { sort_order = 3 }

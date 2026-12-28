@@ -1,0 +1,54 @@
+# Folders of vanilla content that the mod keeps. Everything else inside
+# common/, events/ and history/ is dropped by tools/clear_vanilla.py.
+# A folder listed here is kept with all its subfolders.
+
+# Art, interface and settings. These are rules for showing things, not content.
+common/accolade_icons
+common/coat_of_arms
+common/combat_effects
+common/console_groups
+common/defines
+common/ethnicities
+common/event_2d_effects
+common/event_backgrounds
+common/event_themes
+common/event_transitions
+common/game_concepts
+common/genes
+common/graphical_unit_types
+common/holding_sprawl_graphics
+common/holding_sprawl_patterns
+common/menu_scenes
+common/message_filter_types
+common/message_group_types
+common/messages
+common/modifier_definition_formats
+common/modifier_icons
+common/morpheme_strip_rules
+common/named_colors
+common/playable_difficulty_infos
+common/portrait_types
+common/scripted_animations
+common/trade_goods_graphics
+
+# Rules the game's code relies on.
+common/ai_goaltypes
+common/ai_war_stances
+common/character_backgrounds
+common/character_interaction_categories
+common/deathreasons
+common/decision_group_types
+common/guest_system
+common/holdings
+common/hook_types
+common/pool_character_selectors
+common/raids
+common/scripted_lists
+common/terrain_types
+common/title_types
+common/vassal_stances
+
+# Doctrines switch vanilla's religion rules on and off, so our religions use them.
+common/religion/doctrine_category_types
+common/religion/doctrine_types
+common/religion/doctrine_group_types

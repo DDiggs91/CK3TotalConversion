@@ -1,0 +1,83 @@
+﻿# The game's code looks these up by name, so they must exist. They do nothing here.
+join_vassal_war_interaction = {
+	category = interaction_category_diplomacy
+	special_interaction = interfere_in_war_interaction
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+offer_ward_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+grant_title_to_new_random_character_interaction = {
+	category = interaction_category_diplomacy
+	special_interaction = grant_titles_interaction
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+designate_heir_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+marry_off_interaction = {
+	category = interaction_category_diplomacy
+	special_interaction = arrange_marriage_interaction
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+hof_redirect_great_holy_war_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+cease_paying_tribute_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+support_candidacy_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+demand_admin_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+request_ally_title_troops_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+request_great_project_contribution_interaction = {
+	category = interaction_category_diplomacy
+	special_interaction = request_great_project_contribution
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+create_ceremonial_claimant_faction_against_interaction = {
+	category = interaction_category_diplomacy
+	special_interaction = create_ceremonial_claimant_faction_against_interaction
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+merchant_sponsor_construction_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}

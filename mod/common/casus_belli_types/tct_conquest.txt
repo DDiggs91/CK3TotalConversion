@@ -1,0 +1,85 @@
+﻿# The one reason for war: take a neighbouring county from another realm.
+tct_conquest = {
+	icon = county_conquest_cb
+	group = tct_wars
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	allowed_for_character = { highest_held_title_tier >= tier_county }
+	allowed_against_character = {
+		scope:attacker.top_liege != scope:defender.top_liege
+	}
+
+	target_titles = neighbor_land_or_water
+	target_title_tier = county
+	ignore_effect = change_title_holder
+
+	cost = {
+		prestige = {
+			value = 100
+			desc = CB_BASE_COST
+		}
+	}
+
+	# Stop if the defender has already lost the county
+	should_invalidate = {
+		NOT = {
+			any_in_list = {
+				list = target_titles
+				holder = {
+					OR = {
+						this = scope:defender
+						target_is_liege_or_above = scope:defender
+					}
+				}
+			}
+		}
+	}
+
+	on_declaration = {}
+
+	on_victory = {
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		every_in_list = {
+			list = target_titles
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+	on_white_peace = {
+		scope:attacker = { add_prestige = -50 }
+	}
+	on_defeat = {
+		scope:attacker = { add_prestige = -100 }
+		scope:defender = { add_prestige = 100 }
+	}
+	on_invalidated = {}
+
+	# The game reports an error if any of these four is missing
+	on_victory_desc = { desc = tct_conquest_victory_desc }
+	on_white_peace_desc = { desc = tct_conquest_white_peace_desc }
+	on_defeat_desc = { desc = tct_conquest_defeat_desc }
+	on_invalidated_desc = { desc = tct_conquest_invalidated_desc }
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "tct_conquest_war_name"
+	war_name_base = "tct_conquest_war_name_base"
+	cb_name = "tct_conquest_cb_name"
+	truce_days = 1825
+
+	use_de_jure_wargoal_only = yes
+}

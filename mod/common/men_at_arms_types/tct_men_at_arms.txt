@@ -15,7 +15,6 @@
 
 	counters = {
 		light_cavalry = 1
-		heavy_cavalry = 1
 	}
 
 	can_recruit = {
@@ -25,6 +24,28 @@
 	buy_cost = { gold = 60 }
 	low_maintenance_cost = { gold = 0.3 }
 	high_maintenance_cost = { gold = 1 }
+
+	stack = 100
+	ai_quality = { value = 10 }
+}
+
+# Fast but fragile. The spearmen above counter them.
+tct_riders = {
+	type = light_cavalry
+	icon = light_cavalry
+
+	damage = 25
+	toughness = 12
+	pursuit = 30
+	screen = 30
+
+	terrain_bonus = {
+		plains = { damage = 10 }
+	}
+
+	buy_cost = { gold = 90 }
+	low_maintenance_cost = { gold = 0.4 }
+	high_maintenance_cost = { gold = 1.4 }
 
 	stack = 100
 	ai_quality = { value = 10 }

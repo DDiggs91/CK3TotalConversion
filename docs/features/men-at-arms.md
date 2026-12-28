@@ -1,6 +1,6 @@
 # Men-at-arms
 
-Professional soldiers. The example is a spear regiment that is strong on high ground.
+Professional soldiers. The examples are spearmen who are strong on high ground, and riders whom the spearmen counter.
 
 **Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
 
@@ -8,7 +8,7 @@ Professional soldiers. The example is a spear regiment that is strong on high gr
 
 | File in `mod/` | What it does |
 |---|---|
-| `common/men_at_arms_types/tct_men_at_arms.txt` | The regiment |
+| `common/men_at_arms_types/tct_men_at_arms.txt` | The regiments |
 | `localization/english/tct_realm_l_english.yml` | Name and description |
 
 ## How it fits together
@@ -24,7 +24,7 @@ Professional soldiers. The example is a spear regiment that is strong on high gr
 
 ## Vanilla parts we kept
 
-- The base type `pikemen`, and its picture.
+- The names of the base types `pikemen` and `light_cavalry`, and their pictures.
 
 ## Test
 

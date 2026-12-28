@@ -1,0 +1,6 @@
+﻿# The game's code looks these up by name, so they must exist.
+is_diarch_valid_trigger = { is_adult = yes }
+is_diarch_able_trigger = {
+	is_imprisoned = no
+	is_incapable = no
+}

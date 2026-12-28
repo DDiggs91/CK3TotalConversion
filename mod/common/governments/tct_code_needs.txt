@@ -1,0 +1,65 @@
+﻿# The game's code looks these up by name, so they must exist. Nobody can have one
+# unless script gives it to them.
+feudal_government = {
+	mechanic_type = feudal
+	is_mechanic_type_default = yes
+	primary_holding = castle_holding
+	can_get_government = { always = no }
+	color = { 120 120 120 }
+}
+
+mercenary_government = {
+	mechanic_type = mercenary
+	is_mechanic_type_default = yes
+	primary_holding = castle_holding
+	can_get_government = { always = no }
+	color = { 120 120 120 }
+}
+
+holy_order_government = {
+	mechanic_type = holy_order
+	is_mechanic_type_default = yes
+	primary_holding = castle_holding
+	can_get_government = { always = no }
+	color = { 120 120 120 }
+}
+
+landless_adventurer_government = {
+	mechanic_type = landless_adventurer
+	is_mechanic_type_default = yes
+	primary_holding = castle_holding
+	can_get_government = { always = no }
+	color = { 120 120 120 }
+}
+
+nomad_government = {
+	mechanic_type = nomad
+	is_mechanic_type_default = yes
+	primary_holding = castle_holding
+	can_get_government = { always = no }
+	color = { 120 120 120 }
+}
+
+herder_government = {
+	mechanic_type = herder
+	is_mechanic_type_default = yes
+	primary_holding = castle_holding
+	can_get_government = { always = no }
+	color = { 120 120 120 }
+}
+
+merchant_government = {
+	mechanic_type = merchant
+	is_mechanic_type_default = yes
+	primary_holding = castle_holding
+	can_get_government = { always = no }
+	color = { 120 120 120 }
+}
+
+theocracy_government = {
+	mechanic_type = theocracy
+	is_mechanic_type_default = yes
+	primary_holding = church_holding
+	can_get_government = { always = no }
+	color = { 120 120 120 }
+}

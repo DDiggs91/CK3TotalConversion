@@ -26,8 +26,11 @@ How a ruler governs. The example is close to feudalism, with more vassals, less 
 
 ## Vanilla parts we kept
 
-- The `feudal_vassal` contract between lieges and vassals.
 - The castle, city and church holdings.
+
+## Stubs
+
+- `common/governments/tct_code_needs.txt` holds eight empty governments that the game's code looks up by name. Nobody can have them.
 
 ## Test
 

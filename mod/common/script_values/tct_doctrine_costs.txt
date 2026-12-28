@@ -1,0 +1,13 @@
+﻿# What it costs to change a religion. Vanilla's doctrines, which we keep, use these names.
+faith_doctrine_cost_low = 100
+faith_doctrine_cost_mid = 250
+faith_doctrine_cost_high = 500
+faith_doctrine_cost_massive = 1000
+faith_tenet_cost_low = 100
+faith_tenet_cost_mid = 250
+faith_tenet_cost_high = 500
+faith_tenet_cost_massive = 1000
+faith_unchanged_doctrine_cost_mult = 0
+faith_changed_doctrine_cost_mult_two_step = 1.5
+faith_changed_doctrine_cost_mult_three_step = 2
+faith_changed_doctrine_cost_mult_four_step = 2.5

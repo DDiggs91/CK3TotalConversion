@@ -1,0 +1,7 @@
+﻿# Names for the title tiers, so that script can say "tier >= tier_kingdom".
+tier_barony = 1
+tier_county = 2
+tier_duchy = 3
+tier_kingdom = 4
+tier_empire = 5
+tier_hegemony = 6

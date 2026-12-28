@@ -1,0 +1,7 @@
+﻿# The game's code looks these up by name, so they must exist. They do nothing here.
+debug = { sort_order = 0 }
+unavailable = { sort_order = 1 }
+activities = { sort_order = 2 }
+invitations = { sort_order = 3 }
+joinable = { sort_order = 4 }
+grand = { sort_order = 5 }

@@ -15,7 +15,7 @@ tct_council_government = {
 	primary_holding = castle_holding
 	required_county_holdings = { castle_holding city_holding church_holding }
 
-	vassal_contract_group = feudal_vassal
+	vassal_contract_group = tct_vassal
 
 	flags = {
 		government_is_feudal

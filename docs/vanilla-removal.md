@@ -51,20 +51,21 @@ With all of `common` except its settings removed, the interface files have about
 | Relations | 14 | `friend`, `rival`, `lover`, `guardian` |
 | Activity guest groups | 11 | Large DLC systems |
 
-## What our own examples still need
+## How the template does it
 
-We ran ck3-tiger on the template with the 286 folders of vanilla content removed, keeping only the support folders above. Our files then had 68 problems, which come down to these missing items:
+**Status: set up and passes the file checks. Not loaded in the game yet.**
 
-| Missing | Used by | Suggested fix |
-|---|---|---|
-| 28 doctrines and `pagan_hostility_doctrine` | Religions | Keep `common/religion/doctrine_types` and the doctrine groups, because doctrines switch vanilla's religion rules on and off |
-| `feudal_vassal` contract | Government | Keep it, or write our own contract |
-| `tier_kingdom` script value | Decision to form the empire | Keep the file that defines the title tiers |
-| `is_available_adult` trigger | Event and decisions | Keep it, or write our own |
-| `light_cavalry` and `heavy_cavalry` base types | Spearmen, as what they counter | Add a small cavalry regiment of our own |
-| `merchant_sponsor_construction_interaction` | The game's code | Add a stub |
+- [tools/vanilla-keep.txt](../tools/vanilla-keep.txt) lists the folders we keep. It is the current list, and differs a little from the research above.
+- `python3 tools/clear_vanilla.py` writes a `replace_path` line to `mod/descriptor.mod` for every other folder in `common`, `events` and `history`. Run it after changing the list, and after every game update.
+- Files named `tct_code_needs.txt` hold empty versions of things the game's code looks up by name.
+- Some named items have no stub yet: `migration_cb`, `task_accept_culture`, `find_follower_of_faith`, `mandala_capital_01`, the voting threshold law, the wood price modifier, and the contracts named in the table below. Add them if the game asks for them.
+- `common/scripted_rules/tct_rules.txt` answers the 70 yes-or-no questions in vanilla's `00_rules.txt`, such as who can be a knight. Clearing the folder removes the answers.
+- Clearing also removes ordinary actions, such as declaring war, marrying and granting titles. The template has small versions of these three. Others, such as ransoming prisoners, joining factions and revoking titles, are gone until someone adds them.
+- We keep vanilla's doctrines, because they switch its religion rules on and off.
 
-Everything else in our examples works without vanilla's content, as far as the checker can tell. The game's code and interface will need more than this.
+**If the game does not start,** keep some folders for one run to find the cause: `python3 tools/clear_vanilla.py --keep common/traits common/laws`. Run it again without `--keep` afterwards.
+
+With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. Only the game can show which of them matter.
 
 ## Easiest to remove
 
@@ -74,7 +75,7 @@ That does not mean they are safe. The code may still need them, as with `guest_s
 
 ## Marked as needed by the game's code
 
-Vanilla's comments say the code refers to these 118 items by name. Expect each to need at least a stub with the same name, unless a test in the game shows otherwise. Vanilla's `_scripted_character_templates.info`, `_character_backgrounds.info` and `_guest_system.info` add that `herder_character`, the `commander` background and both guest system keys are required.
+Vanilla's comments say the code refers to these 118 items by name. The template covers most of them already. Expect each to need at least a stub with the same name, unless a test in the game shows otherwise. Vanilla's `_scripted_character_templates.info`, `_character_backgrounds.info` and `_guest_system.info` add that `herder_character`, the `commander` background and both guest system keys are required.
 
 | File | Items |
 |---|---|

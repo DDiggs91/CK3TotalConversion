@@ -1,0 +1,72 @@
+﻿# Two ways to inherit. The realm goes to one heir, or is split between children.
+tct_eldest_child_law = {
+	law_group_type = succession_order_laws
+	index = 0
+
+	can_title_have = { always = yes }
+	should_start_with = { always = yes }
+
+	succession = {
+		order_of_succession = inheritance
+		title_division = single_heir
+		traversal_order = children
+		rank = oldest
+	}
+	flag = tct_eldest_child_succession
+
+	pass_cost = { prestige = 500 }
+	ai_will_do = 0
+}
+
+tct_shared_law = {
+	law_group_type = succession_order_laws
+	index = 1
+
+	can_title_have = { always = no }
+
+	succession = {
+		order_of_succession = inheritance
+		title_division = partition
+		traversal_order = children
+		rank = oldest
+	}
+	flag = tct_shared_succession
+
+	pass_cost = { prestige = 100 }
+	ai_will_do = 0
+}
+
+# Sons and daughters inherit alike.
+tct_equal_law = {
+	law_group_type = succession_gender_laws
+	index = 0
+
+	can_title_have = { always = yes }
+	should_start_with = { always = yes }
+
+	succession = { gender_law = equal }
+
+	ai_will_do = 0
+}
+
+# A realm law with a plain trade-off: more soldiers for less tax.
+tct_small_army_law = {
+	law_group_type = tct_army_laws
+	index = 0
+
+	should_start_with = { always = yes }
+	pass_cost = { prestige = 100 }
+	ai_will_do = 0
+}
+
+tct_large_army_law = {
+	law_group_type = tct_army_laws
+	index = 1
+
+	modifier = {
+		levy_size = 0.25
+		domain_tax_mult = -0.15
+	}
+	pass_cost = { prestige = 200 }
+	ai_will_do = 0
+}

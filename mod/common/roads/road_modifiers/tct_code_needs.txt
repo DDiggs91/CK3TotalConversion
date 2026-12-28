@@ -1,0 +1,2 @@
+﻿# The game's code looks these up by name, so they must exist. They do nothing here.
+road_modifiers_default = {}

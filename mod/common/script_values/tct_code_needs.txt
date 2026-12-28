@@ -1,0 +1,47 @@
+﻿# Numbers the game's code looks up by name, so they must exist.
+ai_men_at_arms_expense_gold_min = 0.15
+ai_men_at_arms_expense_gold_ideal = 0.4
+ai_men_at_arms_expense_gold_max = 0.6
+ai_men_at_arms_expense_prestige_min = 0.15
+ai_men_at_arms_expense_prestige_ideal = 0.4
+ai_men_at_arms_expense_prestige_max = 0.6
+ai_men_at_arms_expense_herd_min = 0.15
+ai_men_at_arms_expense_herd_ideal = 0.4
+ai_men_at_arms_expense_herd_max = 0.6
+ai_men_at_arms_expense_treasury_min = 0.15
+ai_men_at_arms_expense_treasury_ideal = 0.4
+ai_men_at_arms_expense_treasury_max = 0.6
+ai_men_at_arms_expense_barter_goods_min = 0.15
+ai_men_at_arms_expense_barter_goods_ideal = 0.4
+ai_men_at_arms_expense_barter_goods_max = 0.6
+legacy_score = prestige_level
+court_amenity_cooldown_months = 12
+create_title_counties_percentage = 0.5
+usurp_title_counties_percentage = 0.5
+battle_winner_gold_gain = 0
+battle_winner_prestige_gain = 75
+battle_winner_piety_gain = 0
+random_ruler_chance_for_female = 50
+random_theocratic_ruler_chance_for_female = 50
+num_perk_points = 0
+ghw_score_mult = 1
+ghw_max_score_percentage = 20
+ghw_war_start_handout_percentage = 0.2
+
+# These belong to systems we don't use
+court_language_ai_score = 0
+court_grandeur_minimum_expected_value = 0
+court_grandeur_level_difference_modifier_multiplier = 0
+great_holy_war_target_kingdom_weight = 0
+holy_war_defensive_join_value = 0
+ep3_hire_laamp_mercs_cost_value = 0
+administrative_house_power_score = 0
+initial_nomad_herd = 0
+obedience_threshold = 0
+obedience_value = 0
+gain_personal_tenet_sf_change = 0
+lose_personal_tenet_sf_change = 0
+activity_tenet_pick_score = 0
+activity_doctrine_pick_score = 0
+mandala_radiance_value = 0
+movement_power_character_individual_merit_value = 0

@@ -1,0 +1,2 @@
+﻿# The game's code looks this up by name, so it must exist. It does nothing here.
+scheming_against_me = { opinion = -50 }

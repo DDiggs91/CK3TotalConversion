@@ -1,0 +1,285 @@
+﻿# Yes-or-no questions the game's code asks about its own rules. Each must exist.
+# Most are simply on or off. Rules for systems we don't use are off.
+can_command_troops = {
+	is_adult = yes
+	is_imprisoned = no
+}
+
+can_command_troops_now = {
+	is_adult = yes
+	is_imprisoned = no
+}
+
+ghw_give_barony_to_beneficiary = {
+	always = no
+}
+
+can_edit_rite = {
+	always = no
+}
+
+can_create_rite = {
+	always = no
+}
+
+faith_conversion = {
+	always = no
+}
+
+rite_conversion = {
+	always = no
+}
+
+can_change_faith = {
+	always = yes
+}
+
+should_mother_give_house_to_bastard = {
+	always = no
+}
+
+can_be_knight = {
+	is_adult = yes
+	is_imprisoned = no
+	is_ruler = no
+}
+
+is_character_allowed_to_be_player = {
+	is_alive = yes
+}
+
+is_secret_available_for_blackmail = {
+	always = no
+}
+
+passes_faction_hard_block = {
+	always = no
+}
+
+passes_faction_soft_block = {
+	always = no
+}
+
+is_dangerous_faction = {
+	always = no
+}
+
+is_alliance_valid = {
+	always = yes
+}
+
+can_designate_heir = {
+	always = yes
+}
+
+cares_about_powerful_vassal_council_position = {
+	is_adult = yes
+}
+
+approves_of_law_change = {
+	always = yes
+}
+
+has_natural_death_second_chance = {
+	always = no
+}
+
+can_refund_perks = {
+	always = yes
+}
+
+can_defensively_join_holy_war = {
+	always = no
+}
+
+can_fire_councillor = {
+	always = yes
+}
+
+can_raid = {
+	always = no
+}
+
+can_start_raid = {
+	always = no
+}
+
+can_start_bartering = {
+	always = no
+}
+
+can_raid_across_water = {
+	always = no
+}
+
+can_traverse_river = {
+	always = yes
+}
+
+is_hard_blocked_from_schemes = {
+	always = no
+}
+
+ai_wants_matrilineal_marriage = {
+	always = no
+}
+
+ai_wants_grand_wedding_promise = {
+	always = no
+}
+
+buildings_enabled = {
+	always = yes
+}
+
+can_potentially_call_ally = {
+	always = yes
+}
+
+can_hybridize_culture = {
+	always = yes
+}
+
+can_diverge_culture = {
+	always = yes
+}
+
+can_add_tradition = {
+	always = yes
+}
+
+can_replace_pillar = {
+	always = yes
+}
+
+can_name_after_birth = {
+	always = yes
+}
+
+can_adopt_court_language = {
+	always = yes
+}
+
+ai_should_repair_artifact = {
+	always = no
+}
+
+can_be_activity_guest = {
+	always = yes
+}
+
+is_diarch_visibly_loyal = {
+	always = yes
+}
+
+is_diarch_visibly_disloyal = {
+	always = no
+}
+
+is_diarch_able = {
+	is_diarch_able_trigger = yes
+}
+
+is_diarch_valid = {
+	is_diarch_valid_trigger = yes
+}
+
+should_have_diarchy = {
+	is_adult = no
+}
+
+can_be_acclaimed_knight = {
+	always = no
+}
+
+is_hostage_valid = {
+	always = yes
+}
+
+can_create_legend = {
+	always = no
+}
+
+can_promote_legend = {
+	always = no
+}
+
+ai_wants_to_create_own_legend = {
+	always = no
+}
+
+is_dominant_family = {
+	always = yes
+}
+
+is_hireable_ruler_trigger = {
+	always = no
+}
+
+can_hire_hireable_ruler_trigger = {
+	always = no
+}
+
+can_move_domicile = {
+	always = no
+}
+
+is_kurultai_succession_chaotic = {
+	always = no
+}
+
+ai_wants_to_migrate = {
+	always = no
+}
+
+can_raze = {
+	always = no
+}
+
+can_raze_own_holding = {
+	always = no
+}
+
+can_create_title = {
+	always = yes
+}
+
+can_destroy_title = {
+	always = yes
+}
+
+ai_should_create_title = {
+	always = yes
+}
+
+ai_should_hire_title_maa = {
+	always = no
+}
+
+can_build_in_tributaries = {
+	always = no
+}
+
+can_build_in_liege_tributaries = {
+	always = no
+}
+
+can_build_in_same_realm = {
+	always = no
+}
+
+can_build_external_trade_post = {
+	always = no
+}
+
+can_be_trader = {
+	always = no
+}
+
+can_hire_mercenaries = {
+	always = no
+}
+
+can_hire_holy_orders = {
+	always = no
+}

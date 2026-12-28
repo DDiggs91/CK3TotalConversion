@@ -1,0 +1,17 @@
+﻿# Each ruler has one law from every group they can use.
+succession_order_laws = {
+	default = tct_eldest_child_law
+	flag = succession_law
+	flag = succession_order_laws
+}
+
+succession_gender_laws = {
+	default = tct_equal_law
+	flag = succession_law
+	flag = succession_gender_laws
+}
+
+tct_army_laws = {
+	default = tct_small_army_law
+	flag = realm_law
+}

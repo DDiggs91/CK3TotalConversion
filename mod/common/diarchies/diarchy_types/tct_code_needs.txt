@@ -1,0 +1,12 @@
+﻿# Who rules while a child is on the throne. The game's code needs both of these.
+temporary_regency = {
+	start = { always = yes }
+	end = { always = no }
+	power_level = { swing = 0 }
+}
+
+regency = {
+	start = { always = yes }
+	end = { always = no }
+	power_level = { swing = 0 }
+}

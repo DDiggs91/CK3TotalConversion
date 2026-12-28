@@ -1,0 +1,32 @@
+# Wars
+
+A casus belli is a reason for war. It says who can be attacked, for what, and what happens at the end. The example lets a ruler conquer a neighbouring county.
+
+**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+
+## Files
+
+| File in `mod/` | What it does |
+|---|---|
+| `common/casus_belli_types/tct_conquest.txt` | The reason for war |
+| `common/casus_belli_groups/tct_casus_belli_groups.txt` | Its group, which holds limits shared by several |
+| `common/character_interactions/tct_war_interactions.txt` | Declaring war and making peace |
+| `localization/english/tct_basics_l_english.yml` | Names and descriptions |
+
+## How it fits together
+
+- `target_titles` and `target_title_tier` decide what can be fought over.
+- `on_victory` hands over the land. The other results only change prestige.
+- The game reports an error if any of the four `_desc` fields is missing.
+- The interactions use vanilla's IDs. `special_interaction` links each one to the game's own war rules, and `interface` picks its window.
+
+## Make your own
+
+1. Copy `tct_conquest` and change its targets, cost and results.
+2. Add its texts, including `war_name` and `cb_name`.
+
+## Test
+
+This is in `mod/tests/tct_tests.txt`.
+
+- `tct_wars_conquest_can_start`: a king can go to war over a neighbour's county. It does not play the war to its end.

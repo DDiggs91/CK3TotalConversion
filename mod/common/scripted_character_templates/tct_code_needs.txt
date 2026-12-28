@@ -1,0 +1,9 @@
+﻿# The game's code looks this up by name, so it must exist.
+herder_character = {
+	age = { 18 50 }
+	culture = this.culture
+	faith = this.faith
+	gender_female_chance = 50
+	dynasty = none
+	random_traits = no
+}

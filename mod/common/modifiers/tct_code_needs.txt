@@ -1,0 +1,14 @@
+﻿# The game's code looks these up by name, so they must exist. They do nothing here.
+recently_looted_modifier = { icon = martial_negative }
+recently_bartered_modifier = { icon = barter_positive }
+court_grandeur_level_0 = {}
+court_grandeur_level_1 = {}
+court_grandeur_level_2 = {}
+court_grandeur_level_3 = {}
+court_grandeur_level_4 = {}
+court_grandeur_level_5 = {}
+court_grandeur_level_6 = {}
+court_grandeur_level_7 = {}
+court_grandeur_level_8 = {}
+court_grandeur_level_9 = {}
+court_grandeur_level_10 = {}

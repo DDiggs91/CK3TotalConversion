@@ -15,7 +15,7 @@ tct_pilgrim_road_decision = {
 	}
 
 	is_valid_showing_failures_only = {
-		is_available_adult = yes
+		tct_is_available_adult = yes
 	}
 
 	cost = { gold = 50 }
@@ -81,7 +81,7 @@ tct_form_empire_decision = {
 	}
 
 	is_valid_showing_failures_only = {
-		is_available_adult = yes
+		tct_is_available_adult = yes
 		is_at_war = no
 	}
 

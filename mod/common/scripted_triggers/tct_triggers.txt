@@ -1,0 +1,17 @@
+﻿# Small triggers shared by the rest of the mod.
+tct_is_available_adult = {
+	is_available_quick = {
+		adult = yes
+		alive = yes
+		travel = no
+		in_army = no
+		imprisoned = no
+		incapable = no
+	}
+}
+
+tct_can_marry = {
+	is_married = no
+	is_betrothed = no
+	is_imprisoned = no
+}

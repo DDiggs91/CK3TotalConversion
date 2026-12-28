@@ -24,8 +24,11 @@ A feature is finished when it has a working example, a passing test and a page h
 | Realm | [Buildings](features/buildings.md) | Drafted, not tested in the game |
 | Realm | [Men-at-arms](features/men-at-arms.md) | Drafted, not tested in the game |
 | Realm | [Council positions](features/council-positions.md) | Drafted, not tested in the game |
+| Realm | [Laws and vassal contracts](features/laws.md) | Drafted, not tested in the game |
+| Realm | [Wars](features/wars.md) | Drafted, not tested in the game |
 | Gameplay | [Events](features/events.md) | Drafted, not tested in the game |
 | Gameplay | [Decisions](features/decisions.md) | Drafted, not tested in the game |
 | Gameplay | [Formable titles](features/formable-titles.md) | Drafted, not tested in the game |
+| Gameplay | [Character interactions](features/interactions.md) | Drafted, not tested in the game |
 | Gameplay | [Schemes](features/schemes.md) | Drafted, not tested in the game |
 | Gameplay | [Lifestyles](features/lifestyles.md) | Drafted, not tested in the game |

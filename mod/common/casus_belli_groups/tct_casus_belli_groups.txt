@@ -1,0 +1,3 @@
+﻿tct_wars = {
+	allowed_for_character = { is_adult = yes }
+}
