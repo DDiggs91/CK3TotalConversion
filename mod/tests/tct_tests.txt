@@ -282,3 +282,40 @@ tct_wars_conquest_can_start = {
 	}
 	expect = { is_at_war_with = scope:enemy }
 }
+
+tct_religions_rite_has_our_doctrines = {
+	character_target = tct0001
+	expect = {
+		rite = {
+			rite_has_doctrine = tct_doctrine_one_spouse
+			rite_has_parameter = tct_cheap_fairs
+		}
+	}
+}
+
+# Removes the king's education first, because a character has only one.
+tct_education_ends_with_a_trait = {
+	character_target = tct0001
+	effect = {
+		remove_trait = tct_education_craft_2
+		tct_finish_education_effect = yes
+	}
+	expect = {
+		OR = {
+			has_trait = tct_education_craft_1
+			has_trait = tct_education_craft_2
+		}
+	}
+}
+
+tct_education_child_can_learn = {
+	character_target = tct0003
+	effect = { set_focus = tct_education_war }
+	expect = { has_focus = tct_education_war }
+}
+
+tct_activities_king_can_host_a_fair = {
+	character_target = tct0001
+	effect = { add_gold = 500 }
+	expect = { can_host_activity = tct_activity_fair }
+}

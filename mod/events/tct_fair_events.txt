@@ -1,0 +1,34 @@
+﻿namespace = tct_fair
+
+# The host opens the fair. Fired by tct_activity_fair.
+tct_fair.1 = {
+	type = activity_event
+	title = tct_fair.1.t
+	desc = tct_fair.1.desc
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	# Walk among the stalls
+	option = {
+		name = tct_fair.1.a
+		every_vassal = {
+			limit = { involved_activity ?= root.involved_activity }
+			add_opinion = {
+				target = root
+				modifier = tct_enjoyed_fair_opinion
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	# Charge for the best places
+	option = {
+		name = tct_fair.1.b
+		add_gold = 50
+		ai_chance = { base = 50 }
+	}
+}

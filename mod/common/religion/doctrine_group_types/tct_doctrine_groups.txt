@@ -1,0 +1,37 @@
+﻿# A faith has one doctrine from each group. "sequence" means the doctrines are steps
+# on a scale, so faiths further apart on it differ more.
+tct_hostility = {
+	category = tct_hidden
+}
+
+tct_head_of_faith = {
+	category = tct_beliefs
+	main_rite = yes
+}
+
+tct_clergy = {
+	category = tct_beliefs
+}
+
+tct_gender = {
+	category = tct_beliefs
+	divergence = sequence
+}
+
+tct_marriage = {
+	category = tct_customs
+	divergence = sequence
+}
+
+tct_work = {
+	category = tct_customs
+}
+
+tct_hospitality = {
+	category = tct_customs
+}
+
+tct_unreformed = {
+	category = tct_hidden
+	is_available_on_create = { always = no }
+}

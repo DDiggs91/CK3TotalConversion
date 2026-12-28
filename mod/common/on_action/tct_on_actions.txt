@@ -10,3 +10,16 @@ tct_yearly = {
 		100 = tct_harvest.1
 	}
 }
+
+# Every character's birthday. Education ends at 16.
+on_birthday = {
+	on_actions = { tct_grow_up }
+}
+
+tct_grow_up = {
+	trigger = {
+		age = 16
+		NOT = { any_character_trait = { has_trait_category = education } }
+	}
+	effect = { tct_finish_education_effect = yes }
+}

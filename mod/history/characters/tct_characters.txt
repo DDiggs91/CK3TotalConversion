@@ -10,6 +10,7 @@ tct0001 = {
 	stewardship = 9
 	intrigue = 5
 	learning = 6
+	trait = tct_education_craft_2
 	trait = tct_brave
 	960.3.1 = { birth = yes }
 	985.1.1 = { add_spouse = tct0002 }
@@ -25,6 +26,7 @@ tct0002 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 8
+	trait = tct_education_craft_1
 	trait = tct_timid
 	963.6.1 = { birth = yes }
 }
@@ -56,6 +58,7 @@ tct0004 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 5
+	trait = tct_education_war_2
 	trait = tct_brave
 	968.2.1 = { birth = yes }
 }
@@ -70,6 +73,7 @@ tct0005 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 5
+	trait = tct_education_war_2
 	trait = tct_brave
 	968.2.1 = { birth = yes }
 }
@@ -86,6 +90,7 @@ tct0006 = {
 	stewardship = 9
 	intrigue = 5
 	learning = 6
+	trait = tct_education_craft_2
 	trait = tct_brave
 	964.3.1 = { birth = yes }
 	985.1.1 = { add_matrilineal_spouse = tct0007 }
@@ -100,6 +105,7 @@ tct0007 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 8
+	trait = tct_education_craft_1
 	trait = tct_timid
 	967.6.1 = { birth = yes }
 }
@@ -129,6 +135,7 @@ tct0009 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 5
+	trait = tct_education_war_2
 	trait = tct_brave
 	972.2.1 = { birth = yes }
 }
@@ -144,6 +151,7 @@ tct0010 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 5
+	trait = tct_education_war_2
 	trait = tct_brave
 	972.2.1 = { birth = yes }
 }
@@ -159,6 +167,7 @@ tct0011 = {
 	stewardship = 9
 	intrigue = 5
 	learning = 6
+	trait = tct_education_craft_2
 	trait = tct_brave
 	968.3.1 = { birth = yes }
 	985.1.1 = { add_spouse = tct0012 }
@@ -174,6 +183,7 @@ tct0012 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 8
+	trait = tct_education_craft_1
 	trait = tct_timid
 	971.6.1 = { birth = yes }
 }
@@ -205,6 +215,7 @@ tct0014 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 5
+	trait = tct_education_war_2
 	trait = tct_timid
 	976.2.1 = { birth = yes }
 }
@@ -219,6 +230,7 @@ tct0015 = {
 	stewardship = 6
 	intrigue = 6
 	learning = 5
+	trait = tct_education_war_2
 	trait = tct_brave
 	976.2.1 = { birth = yes }
 }

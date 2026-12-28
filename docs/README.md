@@ -18,6 +18,7 @@ A feature is finished when it has a working example, a passing test and a page h
 | World | [Bookmark and start date](features/bookmark.md) | Drafted, not tested in the game |
 | People | [Characters](features/characters.md) | Drafted, not tested in the game |
 | People | [Dynasties](features/dynasties.md) | Drafted, not tested in the game |
+| People | [Education](features/education.md) | Drafted, not tested in the game |
 | People | [Traits](features/traits.md) | Drafted, not tested in the game |
 | Society | [Cultures](features/cultures.md) | Drafted, not tested in the game |
 | Society | [Religions](features/religions.md) | Drafted, not tested in the game |
@@ -32,4 +33,5 @@ A feature is finished when it has a working example, a passing test and a page h
 | Gameplay | [Formable titles](features/formable-titles.md) | Drafted, not tested in the game |
 | Gameplay | [Character interactions](features/interactions.md) | Drafted, not tested in the game |
 | Gameplay | [Schemes](features/schemes.md) | Drafted, not tested in the game |
+| Gameplay | [Activities](features/activities.md) | Drafted, not tested in the game |
 | Gameplay | [Lifestyles](features/lifestyles.md) | Drafted, not tested in the game |

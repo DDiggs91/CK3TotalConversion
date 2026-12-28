@@ -5,7 +5,6 @@ tct_sun_rite = {
 	icon = custom_faith_1
 	color = { 230 190 60 }
 	tenets = { tct_tenet_charity tct_tenet_study tct_tenet_harvest }
-	doctrines = { doctrine_diet_unrestricted doctrine_alcohol_permitted }
 }
 
 tct_moon_rite = {
@@ -13,5 +12,4 @@ tct_moon_rite = {
 	icon = custom_faith_2
 	color = { 110 90 180 }
 	tenets = { tct_tenet_courage tct_tenet_study tct_tenet_harvest }
-	doctrines = { doctrine_diet_unrestricted doctrine_alcohol_permitted }
 }

@@ -1,0 +1,49 @@
+﻿# What a child is learning, from the age of 6. The game shows the skill it teaches.
+tct_education_craft = {
+	type = education
+	skill = stewardship
+	icon = education_stewardship
+
+	desc = tct_education_craft_desc
+
+	is_default = { stewardship >= martial }
+	is_good_for = { stewardship > martial }
+	is_bad_for = { stewardship < martial }
+
+	# A chance to improve every year
+	on_birthday = {
+		if = {
+			limit = { is_adult = no }
+			random = {
+				chance = 40
+				add_stewardship_skill = 1
+			}
+		}
+	}
+
+	auto_selection_weight = { value = stewardship }
+}
+
+tct_education_war = {
+	type = education
+	skill = martial
+	icon = education_martial
+
+	desc = tct_education_war_desc
+
+	is_default = { martial > stewardship }
+	is_good_for = { martial > stewardship }
+	is_bad_for = { martial < stewardship }
+
+	on_birthday = {
+		if = {
+			limit = { is_adult = no }
+			random = {
+				chance = 40
+				add_martial_skill = 1
+			}
+		}
+	}
+
+	auto_selection_weight = { value = martial }
+}

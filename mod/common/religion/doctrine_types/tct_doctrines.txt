@@ -1,0 +1,256 @@
+﻿# The doctrines our religions choose from. Each group shows a different thing a
+# doctrine can do. Keeping a doctrine is free when a faith is changed.
+
+# --- Set the game's own rules, with special_parameters
+
+# How our faiths see others. Named by the religion family.
+tct_hostility_doctrine = {
+	doctrine_group_type = tct_hostility
+	icon = "special_doctrine_default"
+	visible = no
+	special_parameters = {
+		hostility_levels = {
+			same_religion = righteous
+			same_family = astray
+			unrelated = hostile
+		}
+	}
+}
+
+tct_doctrine_one_spouse = {
+	doctrine_group_type = tct_marriage
+	icon = "special_doctrine_default"
+	index = 0
+	divergence = 0
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = tct_doctrine_one_spouse }
+			multiply = 0
+		}
+	}
+	special_parameters = { number_of_spouses = 1 }
+}
+
+tct_doctrine_two_spouses = {
+	doctrine_group_type = tct_marriage
+	icon = "special_doctrine_default"
+	index = 1
+	divergence = 10
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = tct_doctrine_two_spouses }
+			multiply = 0
+		}
+	}
+	special_parameters = { number_of_spouses = 2 }
+}
+
+# --- Change the characters who follow it, with a modifier
+
+tct_doctrine_hard_work = {
+	doctrine_group_type = tct_work
+	icon = "special_doctrine_default"
+	index = 0
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = tct_doctrine_hard_work }
+			multiply = 0
+		}
+	}
+	character_modifier = {
+		stewardship = 1
+		diplomacy = -1
+	}
+}
+
+tct_doctrine_rest = {
+	doctrine_group_type = tct_work
+	icon = "special_doctrine_default"
+	index = 1
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = tct_doctrine_rest }
+			multiply = 0
+		}
+	}
+	character_modifier = {
+		diplomacy = 1
+		stewardship = -1
+	}
+}
+
+# --- Turn on something in our own script, with a parameter
+
+# Followers may host the fair for half the price. See tct_activity_fair.
+tct_doctrine_open_doors = {
+	doctrine_group_type = tct_hospitality
+	icon = "special_doctrine_default"
+	index = 0
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = tct_doctrine_open_doors }
+			multiply = 0
+		}
+	}
+	parameters = {
+		tct_cheap_fairs
+	}
+}
+
+tct_doctrine_quiet_homes = {
+	doctrine_group_type = tct_hospitality
+	icon = "special_doctrine_default"
+	index = 1
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = tct_doctrine_quiet_homes }
+			multiply = 0
+		}
+	}
+	character_modifier = { monthly_piety = 0.2 }
+}
+
+# --- Names that vanilla's interface looks up
+# The religion window asks for these by name, so they keep vanilla's IDs.
+
+doctrine_no_head = {
+	doctrine_group_type = tct_head_of_faith
+	index = 0
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = doctrine_no_head }
+			multiply = 0
+		}
+	}
+	special_parameters = { minimum_fervor = 40 }
+}
+
+doctrine_spiritual_head = {
+	doctrine_group_type = tct_head_of_faith
+	index = 1
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = doctrine_spiritual_head }
+			multiply = 0
+		}
+	}
+	parameters = {
+		spiritual_head_of_faith
+	}
+}
+
+doctrine_temporal_head = {
+	doctrine_group_type = tct_head_of_faith
+	index = 2
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = doctrine_temporal_head }
+			multiply = 0
+		}
+	}
+	parameters = {
+		temporal_head_of_faith
+	}
+}
+
+doctrine_theocracy_temporal = {
+	doctrine_group_type = tct_clergy
+	index = 0
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = doctrine_theocracy_temporal }
+			multiply = 0
+		}
+	}
+	character_modifier = { church_holding_build_speed = -0.1 }
+}
+
+doctrine_theocracy_lay_clergy = {
+	doctrine_group_type = tct_clergy
+	index = 1
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = doctrine_theocracy_lay_clergy }
+			multiply = 0
+		}
+	}
+	parameters = {
+		lay_clergy
+	}
+	clergy_modifier = { learning = 1 }
+}
+
+doctrine_gender_male_dominated = {
+	doctrine_group_type = tct_gender
+	index = 0
+	divergence = 0
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = doctrine_gender_male_dominated }
+			multiply = 0
+		}
+	}
+	parameters = {
+		male_dominated_law
+	}
+}
+
+doctrine_gender_equal = {
+	doctrine_group_type = tct_gender
+	index = 1
+	divergence = 10
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = doctrine_gender_equal }
+			multiply = 0
+		}
+	}
+	parameters = {
+		gender_equal_law
+	}
+}
+
+doctrine_gender_female_dominated = {
+	doctrine_group_type = tct_gender
+	index = 2
+	divergence = 20
+	piety_cost = {
+		value = tct_doctrine_cost
+		if = {
+			limit = { rite_has_doctrine = doctrine_gender_female_dominated }
+			multiply = 0
+		}
+	}
+	parameters = {
+		female_dominated_law
+	}
+}
+
+# Not used by our religions
+unreformed_faith_doctrine = {
+	doctrine_group_type = tct_unreformed
+	icon = "special_doctrine_default"
+	visible = no
+}

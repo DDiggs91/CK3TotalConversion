@@ -1,0 +1,3 @@
+﻿# What the game gives characters it creates for these jobs. It needs "commander".
+commander = { trait = tct_education_war_1 }
+clergy = { trait = tct_education_craft_1 }

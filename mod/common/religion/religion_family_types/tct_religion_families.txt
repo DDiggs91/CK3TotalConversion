@@ -1,7 +1,7 @@
 ﻿tct_religion_family = {
 	graphical_faith = "pagan_gfx"
 	piety_icon_group = "pagan"
-	hostility_doctrine = pagan_hostility_doctrine
+	hostility_doctrine = tct_hostility_doctrine
 	tenet_background_icon = tenet_banner_known_core
 	tenet_heretical_background_icon = tenet_banner_unknown_heretical
 	tenet_neutral_background_icon = tenet_banner_known_neutral

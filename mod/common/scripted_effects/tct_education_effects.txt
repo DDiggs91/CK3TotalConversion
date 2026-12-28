@@ -1,0 +1,17 @@
+﻿# Gives a new adult the trait for what they learned. A skill of 10 or more earns the
+# better one. A child without a focus counts as having learned a craft.
+tct_finish_education_effect = {
+	if = {
+		limit = { has_focus = tct_education_war }
+		if = {
+			limit = { martial >= 10 }
+			add_trait = tct_education_war_2
+		}
+		else = { add_trait = tct_education_war_1 }
+	}
+	else_if = {
+		limit = { stewardship >= 10 }
+		add_trait = tct_education_craft_2
+	}
+	else = { add_trait = tct_education_craft_1 }
+}
