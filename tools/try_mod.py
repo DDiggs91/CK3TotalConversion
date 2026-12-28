@@ -33,6 +33,10 @@ class StepFailed(Exception):
     pass
 
 
+class GameFailed(StepFailed):
+    """The game itself crashed or froze, or did not finish in time."""
+
+
 def ask(command: str, args: dict | None = None, timeout: float = 90) -> tuple[dict, Path]:
     result, folder = ck3.send(command, args or {}, timeout)
     if not result["ok"]:
@@ -53,13 +57,13 @@ def watch(minutes: float, until_closed: bool, poll: float = 5) -> None:
         if game["state"] == "closed":
             if until_closed and not game.get("stop_reason") and not game.get("exit_code"):
                 return
-            raise StepFailed(f"the game closed (exit code {game.get('exit_code')}, reason: {game.get('stop_reason')})")
+            raise GameFailed(f"the game closed (exit code {game.get('exit_code')}, reason: {game.get('stop_reason')})")
         if game.get("responding", True):
             last_answer = time.monotonic()
         elif time.monotonic() - last_answer > FROZEN_SECONDS:
-            raise StepFailed(f"the game froze. Its windows: {', '.join(game.get('windows', []))}")
+            raise GameFailed(f"the game froze. Its windows: {', '.join(game.get('windows', []))}")
     if until_closed:
-        raise StepFailed(f"the game was still running after {minutes:g} minutes")
+        raise GameFailed(f"the game was still running after {minutes:g} minutes")
 
 
 def collect(picture: bool) -> int:
