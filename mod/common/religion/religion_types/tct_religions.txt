@@ -1,0 +1,369 @@
+﻿# The doctrines are vanilla's, because they are the switches for its religion rules.
+# The localization block is long, but vanilla's texts expect every key to be there.
+tct_sun_religion = {
+	religion_details = {
+		family = tct_religion_family
+		graphical_faith = pagan_gfx
+	}
+
+	doctrine = pagan_hostility_doctrine
+
+	# What it is
+	doctrine = doctrine_polytheist
+	doctrine = doctrine_no_head
+	doctrine = doctrine_gender_equal
+	doctrine = doctrine_pluralism_pluralistic
+	doctrine = doctrine_theocracy_temporal
+
+	# Marriage
+	doctrine = doctrine_monogamy
+	doctrine = doctrine_divorce_approval
+	doctrine = doctrine_bastardry_legitimization
+	doctrine = doctrine_consanguinity_cousins
+
+	# Crimes
+	doctrine = doctrine_homosexuality_accepted
+	doctrine = doctrine_adultery_men_shunned
+	doctrine = doctrine_adultery_women_shunned
+	doctrine = doctrine_kinslaying_close_kin_crime
+	doctrine = doctrine_deviancy_shunned
+	doctrine = doctrine_witchcraft_shunned
+
+	# Clergy
+	doctrine = doctrine_clerical_function_alms_and_pacification
+	doctrine = doctrine_clerical_gender_either
+	doctrine = doctrine_clerical_marriage_allowed
+	doctrine = doctrine_clerical_succession_spiritual_appointment
+
+	# Customs
+	doctrine = doctrine_usury_accepted
+	doctrine = doctrine_monasticism_absent
+	doctrine = doctrine_sacraments_absent
+	doctrine = doctrine_pilgrimage_encouraged
+	doctrine = doctrine_funeral_stoic
+	doctrine = doctrine_no_anointment
+	doctrine = doctrine_oral_storytelling
+
+	traits = {
+		virtues = { tct_brave }
+		sins = { tct_timid }
+	}
+
+	custom_faith_icons = { custom_faith_1 custom_faith_2 custom_faith_3 }
+
+	localization = {
+		HighGodName = tct_sun_god
+		HighGodNamePossessive = tct_sun_god_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_THEY
+		HighGodName2 = tct_sun_god
+		HighGodHerselfHimself = CHARACTER_THEMSELVES
+		HighGodHerHis = CHARACTER_HERHIS_THEIR
+		HighGodNameAlternate = tct_sun_god
+		HighGodNameAlternatePossessive = tct_sun_god_possessive
+		CreatorName = tct_sun_god
+		CreatorNamePossessive = tct_sun_god_possessive
+		CreatorSheHe = CHARACTER_SHEHE_THEY
+		CreatorHerHis = CHARACTER_HERHIS_THEIR
+		CreatorHerHim = CHARACTER_HERHIM_THEM
+		HealthGodName = tct_sun_god
+		HealthGodNamePossessive = tct_sun_god_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_THEY
+		HealthGodHerHis = CHARACTER_HERHIS_THEIR
+		HealthGodHerHim = CHARACTER_HERHIM_THEM
+		FertilityGodName = tct_sun_god
+		FertilityGodNamePossessive = tct_sun_god_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_THEY
+		FertilityGodHerHis = CHARACTER_HERHIS_THEIR
+		FertilityGodHerHim = CHARACTER_HERHIM_THEM
+		WealthGodName = tct_sun_god
+		WealthGodNamePossessive = tct_sun_god_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_THEY
+		WealthGodHerHis = CHARACTER_HERHIS_THEIR
+		WealthGodHerHim = CHARACTER_HERHIM_THEM
+		HouseholdGodName = tct_sun_god
+		HouseholdGodNamePossessive = tct_sun_god_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_THEY
+		HouseholdGodHerHis = CHARACTER_HERHIS_THEIR
+		HouseholdGodHerHim = CHARACTER_HERHIM_THEM
+		FateGodName = tct_sun_god
+		FateGodNamePossessive = tct_sun_god_possessive
+		FateGodSheHe = CHARACTER_SHEHE_THEY
+		FateGodHerHis = CHARACTER_HERHIS_THEIR
+		FateGodHerHim = CHARACTER_HERHIM_THEM
+		KnowledgeGodName = tct_sun_god
+		KnowledgeGodNamePossessive = tct_sun_god_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_THEY
+		KnowledgeGodHerHis = CHARACTER_HERHIS_THEIR
+		KnowledgeGodHerHim = CHARACTER_HERHIM_THEM
+		WarGodName = tct_sun_god
+		WarGodNamePossessive = tct_sun_god_possessive
+		WarGodSheHe = CHARACTER_SHEHE_THEY
+		WarGodHerHis = CHARACTER_HERHIS_THEIR
+		WarGodHerHim = CHARACTER_HERHIM_THEM
+		TricksterGodName = tct_sun_god
+		TricksterGodNamePossessive = tct_sun_god_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_THEY
+		TricksterGodHerHis = CHARACTER_HERHIS_THEIR
+		TricksterGodHerHim = CHARACTER_HERHIM_THEM
+		NightGodName = tct_sun_god
+		NightGodNamePossessive = tct_sun_god_possessive
+		NightGodSheHe = CHARACTER_SHEHE_THEY
+		NightGodHerHis = CHARACTER_HERHIS_THEIR
+		NightGodHerHim = CHARACTER_HERHIM_THEM
+		WaterGodName = tct_sun_god
+		WaterGodNamePossessive = tct_sun_god_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_THEY
+		WaterGodHerHis = CHARACTER_HERHIS_THEIR
+		WaterGodHerHim = CHARACTER_HERHIM_THEM
+		DeathDeityName = tct_sun_god
+		DeathDeityNamePossessive = tct_sun_god_possessive
+		WitchGodName = tct_sun_god
+		WitchGodNamePossessive = tct_sun_god_possessive
+		DevilName = tct_devil
+		DevilNamePossessive = tct_devil_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_THEY
+		DeathDeityHerHis = CHARACTER_HERHIS_THEIR
+		WitchGodSheHe = CHARACTER_SHEHE_THEY
+		WitchGodHerHis = CHARACTER_HERHIS_THEIR
+		DevilSheHe = CHARACTER_SHEHE_THEY
+		DevilHerHis = CHARACTER_HERHIS_THEIR
+		DeathDeityHerHim = CHARACTER_HERHIM_THEM
+		WitchGodHerHim = CHARACTER_HERHIM_THEM
+		DevilHerselfHimself = CHARACTER_THEMSELVES
+		WitchGodMistressMaster = master
+		WitchGodMotherFather = father
+		PantheonTerm = tct_sun_god
+		PantheonTerm2 = tct_sun_god
+		PantheonTerm3 = tct_sun_god
+		PantheonTermHasHave = pantheon_term_has
+		GoodGodNames = { tct_sun_god }
+		EvilGodNames = { tct_devil }
+		HouseOfWorship = tct_temple
+		ReligiousSymbol = tct_sun_symbol
+		ReligiousText = tct_holy_book
+		DivineRealm = tct_afterlife_good
+		PositiveAfterLife = tct_afterlife_good
+		NegativeAfterLife = tct_afterlife_bad
+		HouseOfWorship2 = tct_temple
+		ReligiousSymbol2 = tct_sun_symbol
+		ReligiousText2 = tct_holy_book
+		DivineRealm2 = tct_afterlife_good
+		PositiveAfterLife2 = tct_afterlife_good
+		NegativeAfterLife2 = tct_afterlife_bad
+		HouseOfWorship3 = tct_temple
+		ReligiousSymbol3 = tct_sun_symbol
+		ReligiousText3 = tct_holy_book
+		DivineRealm3 = tct_afterlife_good
+		PositiveAfterLife3 = tct_afterlife_good
+		NegativeAfterLife3 = tct_afterlife_bad
+		HouseOfWorshipPlural = tct_temple_plural
+		ReligiousHeadName = tct_religious_head
+		ReligiousHeadNameFemale = tct_religious_head
+		ReligiousHeadTitleName = tct_religious_head_title
+		DevoteeMale = tct_devotee
+		DevoteeMalePlural = tct_devotee_plural
+		DevoteeFemale = tct_devotee
+		DevoteeFemalePlural = tct_devotee_plural
+		DevoteeNeuter = tct_devotee
+		DevoteeNeuterPlural = tct_devotee_plural
+		PriestMale = tct_priest
+		PriestMalePlural = tct_priest_plural
+		PriestFemale = tct_priest
+		PriestFemalePlural = tct_priest_plural
+		PriestNeuter = tct_priest
+		PriestNeuterPlural = tct_priest_plural
+		BishopMale = tct_high_priest
+		BishopMalePlural = tct_high_priest_plural
+		BishopFemale = tct_high_priest
+		BishopFemalePlural = tct_high_priest_plural
+		BishopNeuter = tct_high_priest
+		BishopNeuterPlural = tct_high_priest_plural
+		AltPriestTermPlural = tct_priest_plural
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars
+	}
+}
+
+tct_moon_religion = {
+	religion_details = {
+		family = tct_religion_family
+		graphical_faith = pagan_gfx
+	}
+
+	doctrine = pagan_hostility_doctrine
+
+	# What it is
+	doctrine = doctrine_polytheist
+	doctrine = doctrine_no_head
+	doctrine = doctrine_gender_equal
+	doctrine = doctrine_pluralism_pluralistic
+	doctrine = doctrine_theocracy_temporal
+
+	# Marriage
+	doctrine = doctrine_monogamy
+	doctrine = doctrine_divorce_approval
+	doctrine = doctrine_bastardry_legitimization
+	doctrine = doctrine_consanguinity_cousins
+
+	# Crimes
+	doctrine = doctrine_homosexuality_accepted
+	doctrine = doctrine_adultery_men_shunned
+	doctrine = doctrine_adultery_women_shunned
+	doctrine = doctrine_kinslaying_close_kin_crime
+	doctrine = doctrine_deviancy_shunned
+	doctrine = doctrine_witchcraft_shunned
+
+	# Clergy
+	doctrine = doctrine_clerical_function_alms_and_pacification
+	doctrine = doctrine_clerical_gender_either
+	doctrine = doctrine_clerical_marriage_allowed
+	doctrine = doctrine_clerical_succession_spiritual_appointment
+
+	# Customs
+	doctrine = doctrine_usury_accepted
+	doctrine = doctrine_monasticism_absent
+	doctrine = doctrine_sacraments_absent
+	doctrine = doctrine_pilgrimage_encouraged
+	doctrine = doctrine_funeral_stoic
+	doctrine = doctrine_no_anointment
+	doctrine = doctrine_oral_storytelling
+
+	traits = {
+		virtues = { tct_traveler }
+		sins = { tct_brave }
+	}
+
+	custom_faith_icons = { custom_faith_1 custom_faith_2 custom_faith_3 }
+
+	localization = {
+		HighGodName = tct_moon_god
+		HighGodNamePossessive = tct_moon_god_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_THEY
+		HighGodName2 = tct_moon_god
+		HighGodHerselfHimself = CHARACTER_THEMSELVES
+		HighGodHerHis = CHARACTER_HERHIS_THEIR
+		HighGodNameAlternate = tct_moon_god
+		HighGodNameAlternatePossessive = tct_moon_god_possessive
+		CreatorName = tct_moon_god
+		CreatorNamePossessive = tct_moon_god_possessive
+		CreatorSheHe = CHARACTER_SHEHE_THEY
+		CreatorHerHis = CHARACTER_HERHIS_THEIR
+		CreatorHerHim = CHARACTER_HERHIM_THEM
+		HealthGodName = tct_moon_god
+		HealthGodNamePossessive = tct_moon_god_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_THEY
+		HealthGodHerHis = CHARACTER_HERHIS_THEIR
+		HealthGodHerHim = CHARACTER_HERHIM_THEM
+		FertilityGodName = tct_moon_god
+		FertilityGodNamePossessive = tct_moon_god_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_THEY
+		FertilityGodHerHis = CHARACTER_HERHIS_THEIR
+		FertilityGodHerHim = CHARACTER_HERHIM_THEM
+		WealthGodName = tct_moon_god
+		WealthGodNamePossessive = tct_moon_god_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_THEY
+		WealthGodHerHis = CHARACTER_HERHIS_THEIR
+		WealthGodHerHim = CHARACTER_HERHIM_THEM
+		HouseholdGodName = tct_moon_god
+		HouseholdGodNamePossessive = tct_moon_god_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_THEY
+		HouseholdGodHerHis = CHARACTER_HERHIS_THEIR
+		HouseholdGodHerHim = CHARACTER_HERHIM_THEM
+		FateGodName = tct_moon_god
+		FateGodNamePossessive = tct_moon_god_possessive
+		FateGodSheHe = CHARACTER_SHEHE_THEY
+		FateGodHerHis = CHARACTER_HERHIS_THEIR
+		FateGodHerHim = CHARACTER_HERHIM_THEM
+		KnowledgeGodName = tct_moon_god
+		KnowledgeGodNamePossessive = tct_moon_god_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_THEY
+		KnowledgeGodHerHis = CHARACTER_HERHIS_THEIR
+		KnowledgeGodHerHim = CHARACTER_HERHIM_THEM
+		WarGodName = tct_moon_god
+		WarGodNamePossessive = tct_moon_god_possessive
+		WarGodSheHe = CHARACTER_SHEHE_THEY
+		WarGodHerHis = CHARACTER_HERHIS_THEIR
+		WarGodHerHim = CHARACTER_HERHIM_THEM
+		TricksterGodName = tct_moon_god
+		TricksterGodNamePossessive = tct_moon_god_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_THEY
+		TricksterGodHerHis = CHARACTER_HERHIS_THEIR
+		TricksterGodHerHim = CHARACTER_HERHIM_THEM
+		NightGodName = tct_moon_god
+		NightGodNamePossessive = tct_moon_god_possessive
+		NightGodSheHe = CHARACTER_SHEHE_THEY
+		NightGodHerHis = CHARACTER_HERHIS_THEIR
+		NightGodHerHim = CHARACTER_HERHIM_THEM
+		WaterGodName = tct_moon_god
+		WaterGodNamePossessive = tct_moon_god_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_THEY
+		WaterGodHerHis = CHARACTER_HERHIS_THEIR
+		WaterGodHerHim = CHARACTER_HERHIM_THEM
+		DeathDeityName = tct_moon_god
+		DeathDeityNamePossessive = tct_moon_god_possessive
+		WitchGodName = tct_moon_god
+		WitchGodNamePossessive = tct_moon_god_possessive
+		DevilName = tct_devil
+		DevilNamePossessive = tct_devil_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_THEY
+		DeathDeityHerHis = CHARACTER_HERHIS_THEIR
+		WitchGodSheHe = CHARACTER_SHEHE_THEY
+		WitchGodHerHis = CHARACTER_HERHIS_THEIR
+		DevilSheHe = CHARACTER_SHEHE_THEY
+		DevilHerHis = CHARACTER_HERHIS_THEIR
+		DeathDeityHerHim = CHARACTER_HERHIM_THEM
+		WitchGodHerHim = CHARACTER_HERHIM_THEM
+		DevilHerselfHimself = CHARACTER_THEMSELVES
+		WitchGodMistressMaster = master
+		WitchGodMotherFather = father
+		PantheonTerm = tct_moon_god
+		PantheonTerm2 = tct_moon_god
+		PantheonTerm3 = tct_moon_god
+		PantheonTermHasHave = pantheon_term_has
+		GoodGodNames = { tct_moon_god }
+		EvilGodNames = { tct_devil }
+		HouseOfWorship = tct_temple
+		ReligiousSymbol = tct_moon_symbol
+		ReligiousText = tct_holy_book
+		DivineRealm = tct_afterlife_good
+		PositiveAfterLife = tct_afterlife_good
+		NegativeAfterLife = tct_afterlife_bad
+		HouseOfWorship2 = tct_temple
+		ReligiousSymbol2 = tct_moon_symbol
+		ReligiousText2 = tct_holy_book
+		DivineRealm2 = tct_afterlife_good
+		PositiveAfterLife2 = tct_afterlife_good
+		NegativeAfterLife2 = tct_afterlife_bad
+		HouseOfWorship3 = tct_temple
+		ReligiousSymbol3 = tct_moon_symbol
+		ReligiousText3 = tct_holy_book
+		DivineRealm3 = tct_afterlife_good
+		PositiveAfterLife3 = tct_afterlife_good
+		NegativeAfterLife3 = tct_afterlife_bad
+		HouseOfWorshipPlural = tct_temple_plural
+		ReligiousHeadName = tct_religious_head
+		ReligiousHeadNameFemale = tct_religious_head
+		ReligiousHeadTitleName = tct_religious_head_title
+		DevoteeMale = tct_devotee
+		DevoteeMalePlural = tct_devotee_plural
+		DevoteeFemale = tct_devotee
+		DevoteeFemalePlural = tct_devotee_plural
+		DevoteeNeuter = tct_devotee
+		DevoteeNeuterPlural = tct_devotee_plural
+		PriestMale = tct_priest
+		PriestMalePlural = tct_priest_plural
+		PriestFemale = tct_priest
+		PriestFemalePlural = tct_priest_plural
+		PriestNeuter = tct_priest
+		PriestNeuterPlural = tct_priest_plural
+		BishopMale = tct_high_priest
+		BishopMalePlural = tct_high_priest_plural
+		BishopFemale = tct_high_priest
+		BishopFemalePlural = tct_high_priest_plural
+		BishopNeuter = tct_high_priest
+		BishopNeuterPlural = tct_high_priest_plural
+		AltPriestTermPlural = tct_priest_plural
+		GHWName = ghw_great_holy_war
+		GHWNamePlural = ghw_great_holy_wars
+	}
+}

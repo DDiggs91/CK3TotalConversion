@@ -1,0 +1,79 @@
+﻿# Who holds what at the start of the game. The empire has no holder, so it does not
+# exist until someone forms it.
+k_tct_north = {
+	990.1.1 = { holder = tct0001 }
+}
+
+c_tct_frost = {
+	990.1.1 = { holder = tct0001 }
+}
+
+c_tct_pine = {
+	990.1.1 = { holder = tct0001 }
+}
+
+c_tct_harbour = {
+	990.1.1 = {
+		holder = tct0004
+		liege = k_tct_north
+	}
+}
+
+c_tct_ridge = {
+	990.1.1 = {
+		holder = tct0005
+		liege = k_tct_north
+	}
+}
+
+k_tct_south = {
+	990.1.1 = { holder = tct0006 }
+}
+
+c_tct_marsh = {
+	990.1.1 = { holder = tct0006 }
+}
+
+c_tct_field = {
+	990.1.1 = { holder = tct0006 }
+}
+
+c_tct_river = {
+	990.1.1 = {
+		holder = tct0009
+		liege = k_tct_south
+	}
+}
+
+c_tct_vale = {
+	990.1.1 = {
+		holder = tct0010
+		liege = k_tct_south
+	}
+}
+
+k_tct_east = {
+	990.1.1 = { holder = tct0011 }
+}
+
+c_tct_lake = {
+	990.1.1 = { holder = tct0011 }
+}
+
+c_tct_steppe = {
+	990.1.1 = { holder = tct0011 }
+}
+
+c_tct_dune = {
+	990.1.1 = {
+		holder = tct0014
+		liege = k_tct_east
+	}
+}
+
+c_tct_coast = {
+	990.1.1 = {
+		holder = tct0015
+		liege = k_tct_east
+	}
+}

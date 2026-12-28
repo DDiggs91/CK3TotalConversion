@@ -1,0 +1,41 @@
+﻿# Optional extras for a culture. A culture can have several.
+tct_tradition_sailors = {
+	category = regional
+
+	# Pictures for the icon, from gfx/interface/icons/culture_tradition
+	layers = {
+		0 = diplo
+		1 = western
+		4 = boat.dds
+	}
+
+	character_modifier = {
+		embarkation_cost_mult = -0.25
+	}
+
+	cost = {
+		prestige = 1000
+	}
+
+	ai_will_do = { value = 100 }
+}
+
+tct_tradition_hill_folk = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = western
+		4 = mountain.dds
+	}
+
+	character_modifier = {
+		hills_advantage = 3
+	}
+
+	cost = {
+		prestige = 1000
+	}
+
+	ai_will_do = { value = 100 }
+}

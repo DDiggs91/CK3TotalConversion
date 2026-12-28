@@ -1,0 +1,54 @@
+﻿# The building blocks of a culture. Every culture needs one of each type.
+tct_ethos_open = {
+	type = ethos
+	character_modifier = {
+		different_culture_opinion = 5
+	}
+	ai_will_do = { value = 1 }
+}
+
+tct_ethos_martial = {
+	type = ethos
+	character_modifier = {
+		levy_reinforcement_rate = 0.1
+	}
+	ai_will_do = { value = 1 }
+}
+
+# Cultures with the same heritage accept each other more easily.
+tct_heritage_coastal = {
+	type = heritage
+	audio_parameter = european
+}
+
+tct_heritage_inland = {
+	type = heritage
+	audio_parameter = european
+}
+
+tct_language_coastal = {
+	type = language
+	color = { 70 120 190 }
+	ai_will_do = { value = 1 }
+}
+
+tct_language_inland = {
+	type = language
+	color = { 190 130 60 }
+	ai_will_do = { value = 1 }
+}
+
+# Anyone may fight. The parameter is vanilla's, because its rules look for that name.
+tct_martial_custom_equal = {
+	type = martial_custom
+	parameters = {
+		martial_custom_equal_combatant = yes
+	}
+	ai_will_do = { value = 1 }
+}
+
+# The ruler with the most counties of a culture leads it.
+tct_head_determination_domain = {
+	type = head_determination
+	head_determination_type = domain
+}

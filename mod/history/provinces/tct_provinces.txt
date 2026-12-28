@@ -1,0 +1,156 @@
+﻿# Culture and faith are set on each county's capital barony, which is its first.
+# Frost
+1 = {
+	culture = tct_northern
+	faith = tct_sun_faith
+	holding = castle_holding
+}
+2 = {
+	holding = city_holding
+}
+3 = {
+	holding = church_holding
+}
+
+# Pine
+4 = {
+	culture = tct_northern
+	faith = tct_sun_faith
+	holding = castle_holding
+}
+5 = {
+	holding = city_holding
+}
+6 = {
+	holding = church_holding
+}
+
+# Harbour
+7 = {
+	culture = tct_northern
+	faith = tct_sun_faith
+	holding = castle_holding
+}
+8 = {
+	holding = city_holding
+}
+9 = {
+	holding = church_holding
+}
+
+# Ridge
+10 = {
+	culture = tct_northern
+	faith = tct_sun_faith
+	holding = castle_holding
+}
+11 = {
+	holding = city_holding
+}
+12 = {
+	holding = church_holding
+}
+
+# Marsh
+13 = {
+	culture = tct_southern
+	faith = tct_sun_faith
+	holding = castle_holding
+}
+14 = {
+	holding = city_holding
+}
+15 = {
+	holding = church_holding
+}
+
+# Field
+16 = {
+	culture = tct_southern
+	faith = tct_sun_faith
+	holding = castle_holding
+}
+17 = {
+	holding = city_holding
+}
+18 = {
+	holding = church_holding
+}
+
+# River
+19 = {
+	culture = tct_southern
+	faith = tct_sun_faith
+	holding = castle_holding
+}
+20 = {
+	holding = city_holding
+}
+21 = {
+	holding = church_holding
+}
+
+# Vale
+22 = {
+	culture = tct_southern
+	faith = tct_sun_faith
+	holding = castle_holding
+}
+23 = {
+	holding = city_holding
+}
+24 = {
+	holding = church_holding
+}
+
+# Lake
+25 = {
+	culture = tct_eastern
+	faith = tct_moon_faith
+	holding = castle_holding
+}
+26 = {
+	holding = city_holding
+}
+27 = {
+	holding = church_holding
+}
+
+# Steppe
+28 = {
+	culture = tct_eastern
+	faith = tct_moon_faith
+	holding = castle_holding
+}
+29 = {
+	holding = city_holding
+}
+30 = {
+	holding = church_holding
+}
+
+# Dune
+31 = {
+	culture = tct_eastern
+	faith = tct_moon_faith
+	holding = castle_holding
+}
+32 = {
+	holding = city_holding
+}
+33 = {
+	holding = church_holding
+}
+
+# Coast
+34 = {
+	culture = tct_eastern
+	faith = tct_moon_faith
+	holding = castle_holding
+}
+35 = {
+	holding = city_holding
+}
+36 = {
+	holding = church_holding
+}

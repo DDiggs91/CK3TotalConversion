@@ -1,0 +1,11 @@
+﻿l_english:
+ trait_tct_brave: "Example Brave"
+ trait_tct_brave_desc: "This character does not back down from danger."
+ trait_tct_timid: "Example Timid"
+ trait_tct_timid_desc: "This character prefers to stay out of danger."
+ trait_tct_strong: "Example Strong"
+ trait_tct_strong_desc: "This character was born strong, and may pass it on to their children."
+ trait_tct_traveler: "Example Traveler"
+ trait_tct_traveler_desc: "This character learns from being on the road."
+ trait_track_tct_traveler: "Travel Experience"
+ trait_track_tct_traveler_desc: "Grows as this character travels."

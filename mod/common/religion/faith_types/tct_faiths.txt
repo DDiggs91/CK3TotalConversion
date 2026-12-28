@@ -1,0 +1,25 @@
+﻿tct_sun_faith = {
+	main_rite = tct_sun_rite
+
+	faith_details = {
+		religion = tct_sun_religion
+		color = { 230 190 60 }
+		icon = custom_faith_1
+	}
+
+	eminent_holy_sites = { tct_holy_site_harbour }
+	holy_sites = { tct_holy_site_field tct_holy_site_lake }
+}
+
+tct_moon_faith = {
+	main_rite = tct_moon_rite
+
+	faith_details = {
+		religion = tct_moon_religion
+		color = { 110 90 180 }
+		icon = custom_faith_2
+	}
+
+	eminent_holy_sites = { tct_holy_site_lake }
+	holy_sites = { tct_holy_site_dune tct_holy_site_field }
+}

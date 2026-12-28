@@ -1,0 +1,32 @@
+﻿tct_innovation_ploughs = {
+	culture_era = tct_era_early
+	group = culture_group_civic
+	icon = "gfx/interface/icons/culture_innovations/innovation_farm.dds"
+	skill = stewardship
+
+	character_modifier = {
+		domain_tax_mult = 0.05
+	}
+}
+
+tct_innovation_drill = {
+	culture_era = tct_era_early
+	group = culture_group_military
+	icon = "gfx/interface/icons/culture_innovations/innovation_levy_building.dds"
+	skill = martial
+
+	character_modifier = {
+		levy_size = 0.05
+	}
+}
+
+tct_innovation_banking = {
+	culture_era = tct_era_late
+	group = culture_group_civic
+	icon = "gfx/interface/icons/culture_innovations/innovation_currency.dds"
+	skill = stewardship
+
+	character_modifier = {
+		domain_tax_mult = 0.1
+	}
+}

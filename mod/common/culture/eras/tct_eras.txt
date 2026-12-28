@@ -1,0 +1,12 @@
+﻿# Innovations belong to an era. A culture moves on when it has enough of them.
+tct_era_early = {
+	year = 0
+}
+
+tct_era_late = {
+	year = 1100
+
+	character_modifier = {
+		men_at_arms_maintenance = 0.1
+	}
+}

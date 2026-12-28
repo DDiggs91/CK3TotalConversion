@@ -1,0 +1,49 @@
+﻿# What a faith believes in. Each faith has three.
+tct_tenet_charity = {
+	icon = { reference = "tenet_communal_identity" }
+	piety_cost = { value = 500 }
+	character_modifier = {
+		character_capital_popular_opinion_add = 5
+	}
+	personal_tenet_modifier = {
+		character_capital_popular_opinion_add = 2
+	}
+}
+
+tct_tenet_courage = {
+	icon = { reference = "tenet_warmonger" }
+	piety_cost = { value = 500 }
+	character_modifier = {
+		knight_effectiveness_mult = 0.1
+	}
+	personal_tenet_modifier = {
+		prowess = 1
+	}
+	# The tenet can also add virtues and sins to those of the religion.
+	traits = {
+		virtues = { tct_brave }
+		sins = { tct_timid }
+	}
+}
+
+tct_tenet_study = {
+	icon = { reference = "tenet_pursuit_of_knowledge" }
+	piety_cost = { value = 500 }
+	character_modifier = {
+		learning_per_piety_level = 1
+	}
+	personal_tenet_modifier = {
+		learning = 1
+	}
+}
+
+tct_tenet_harvest = {
+	icon = { reference = "tenet_ritual_celebrations" }
+	piety_cost = { value = 500 }
+	county_modifier = {
+		agricultural_tax_mult = 0.05
+	}
+	personal_tenet_modifier = {
+		stewardship = 1
+	}
+}

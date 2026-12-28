@@ -1,0 +1,3 @@
+﻿tct_bookmark_group = {
+	default_start_date = 1000.1.1
+}

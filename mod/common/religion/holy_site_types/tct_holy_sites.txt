@@ -1,0 +1,27 @@
+﻿tct_holy_site_harbour = {
+	county = c_tct_harbour
+	faith_character_modifier = {
+		naval_movement_speed_mult = 0.1
+	}
+}
+
+tct_holy_site_field = {
+	county = c_tct_field
+	faith_character_modifier = {
+		domain_tax_mult = 0.02
+	}
+}
+
+tct_holy_site_lake = {
+	county = c_tct_lake
+	faith_character_modifier = {
+		monthly_piety_gain_mult = 0.05
+	}
+}
+
+tct_holy_site_dune = {
+	county = c_tct_dune
+	faith_character_modifier = {
+		levy_size = 0.05
+	}
+}

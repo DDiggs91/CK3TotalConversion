@@ -1,0 +1,70 @@
+﻿# A pair of opposite personality traits. The game gives personality traits to
+# generated characters by itself.
+tct_brave = {
+	category = personality
+	icon = brave.dds
+	opposites = { tct_timid }
+
+	martial = 2
+	prowess = 3
+	same_opinion = 10
+	opposite_opinion = -10
+
+	# How the AI behaves when it has this trait
+	ai_boldness = 50
+	ai_rationality = -10
+
+	ruler_designer_cost = 40
+}
+
+tct_timid = {
+	category = personality
+	icon = craven.dds
+	opposites = { tct_brave }
+
+	martial = -2
+	stewardship = 2
+	same_opinion = 5
+	opposite_opinion = -10
+
+	ai_boldness = -50
+	ai_rationality = 20
+
+	ruler_designer_cost = 0
+}
+
+# A trait that parents pass on to their children.
+tct_strong = {
+	icon = strong.dds
+	genetic = yes
+	physical = yes
+	good = yes
+
+	birth = 1
+	random_creation = 1
+
+	prowess = 4
+	health = 0.5
+
+	ruler_designer_cost = 60
+}
+
+# A trait that grows with experience. Script adds experience with add_trait_xp.
+tct_traveler = {
+	category = lifestyle
+	icon = traveler.dds
+
+	diplomacy = 1
+
+	track = {
+		50 = {
+			diplomacy = 1
+		}
+		100 = {
+			diplomacy = 2
+			movement_speed = 0.1
+		}
+	}
+
+	ruler_designer_cost = 20
+}

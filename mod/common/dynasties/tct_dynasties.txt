@@ -1,0 +1,45 @@
+﻿# The names are in tct_names_l_english.yml.
+tct_dynasty_harper = {
+	name = "dynn_tct_harper"
+	culture = tct_northern
+}
+
+tct_dynasty_fisher = {
+	name = "dynn_tct_fisher"
+	culture = tct_northern
+}
+
+tct_dynasty_sailor = {
+	name = "dynn_tct_sailor"
+	culture = tct_northern
+}
+
+tct_dynasty_waters = {
+	name = "dynn_tct_waters"
+	culture = tct_southern
+}
+
+tct_dynasty_cooper = {
+	name = "dynn_tct_cooper"
+	culture = tct_southern
+}
+
+tct_dynasty_marsh = {
+	name = "dynn_tct_marsh"
+	culture = tct_southern
+}
+
+tct_dynasty_miller = {
+	name = "dynn_tct_miller"
+	culture = tct_eastern
+}
+
+tct_dynasty_shepherd = {
+	name = "dynn_tct_shepherd"
+	culture = tct_eastern
+}
+
+tct_dynasty_stone = {
+	name = "dynn_tct_stone"
+	culture = tct_eastern
+}

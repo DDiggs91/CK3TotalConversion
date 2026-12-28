@@ -1,0 +1,224 @@
+﻿# The rulers at the start of the game, and each king or queen's family.
+# Northern Kingdom
+tct0001 = {
+	name = "tct_adam"
+	dynasty = tct_dynasty_harper
+	culture = tct_northern
+	faith = tct_sun_faith
+	diplomacy = 8
+	martial = 7
+	stewardship = 9
+	intrigue = 5
+	learning = 6
+	trait = tct_brave
+	960.3.1 = { birth = yes }
+	985.1.1 = { add_spouse = tct0002 }
+}
+
+tct0002 = {
+	name = "tct_diana"
+	female = yes
+	culture = tct_northern
+	faith = tct_sun_faith
+	diplomacy = 7
+	martial = 4
+	stewardship = 6
+	intrigue = 6
+	learning = 8
+	trait = tct_timid
+	963.6.1 = { birth = yes }
+}
+
+tct0003 = {
+	name = "tct_anna"
+	female = yes
+	dynasty = tct_dynasty_harper
+	culture = tct_northern
+	faith = tct_sun_faith
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	father = tct0001
+	mother = tct0002
+	988.9.1 = { birth = yes }
+}
+
+tct0004 = {
+	name = "tct_beth"
+	female = yes
+	dynasty = tct_dynasty_fisher
+	culture = tct_northern
+	faith = tct_sun_faith
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	trait = tct_brave
+	968.2.1 = { birth = yes }
+}
+
+tct0005 = {
+	name = "tct_carl"
+	dynasty = tct_dynasty_sailor
+	culture = tct_northern
+	faith = tct_sun_faith
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	trait = tct_brave
+	968.2.1 = { birth = yes }
+}
+
+# Southern Kingdom
+tct0006 = {
+	name = "tct_emma"
+	female = yes
+	dynasty = tct_dynasty_waters
+	culture = tct_southern
+	faith = tct_sun_faith
+	diplomacy = 8
+	martial = 7
+	stewardship = 9
+	intrigue = 5
+	learning = 6
+	trait = tct_brave
+	964.3.1 = { birth = yes }
+	985.1.1 = { add_matrilineal_spouse = tct0007 }
+}
+
+tct0007 = {
+	name = "tct_george"
+	culture = tct_southern
+	faith = tct_sun_faith
+	diplomacy = 7
+	martial = 4
+	stewardship = 6
+	intrigue = 6
+	learning = 8
+	trait = tct_timid
+	967.6.1 = { birth = yes }
+}
+
+tct0008 = {
+	name = "tct_frank"
+	dynasty = tct_dynasty_waters
+	culture = tct_southern
+	faith = tct_sun_faith
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	father = tct0007
+	mother = tct0006
+	988.9.1 = { birth = yes }
+}
+
+tct0009 = {
+	name = "tct_david"
+	dynasty = tct_dynasty_cooper
+	culture = tct_southern
+	faith = tct_sun_faith
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	trait = tct_brave
+	972.2.1 = { birth = yes }
+}
+
+tct0010 = {
+	name = "tct_grace"
+	female = yes
+	dynasty = tct_dynasty_marsh
+	culture = tct_southern
+	faith = tct_sun_faith
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	trait = tct_brave
+	972.2.1 = { birth = yes }
+}
+
+# Eastern Kingdom
+tct0011 = {
+	name = "tct_leo"
+	dynasty = tct_dynasty_miller
+	culture = tct_eastern
+	faith = tct_moon_faith
+	diplomacy = 8
+	martial = 7
+	stewardship = 9
+	intrigue = 5
+	learning = 6
+	trait = tct_brave
+	968.3.1 = { birth = yes }
+	985.1.1 = { add_spouse = tct0012 }
+}
+
+tct0012 = {
+	name = "tct_ida"
+	female = yes
+	culture = tct_eastern
+	faith = tct_moon_faith
+	diplomacy = 7
+	martial = 4
+	stewardship = 6
+	intrigue = 6
+	learning = 8
+	trait = tct_timid
+	971.6.1 = { birth = yes }
+}
+
+tct0013 = {
+	name = "tct_kate"
+	female = yes
+	dynasty = tct_dynasty_miller
+	culture = tct_eastern
+	faith = tct_moon_faith
+	diplomacy = 5
+	martial = 5
+	stewardship = 5
+	intrigue = 5
+	learning = 5
+	father = tct0011
+	mother = tct0012
+	988.9.1 = { birth = yes }
+}
+
+tct0014 = {
+	name = "tct_nora"
+	female = yes
+	dynasty = tct_dynasty_shepherd
+	culture = tct_eastern
+	faith = tct_moon_faith
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	trait = tct_timid
+	976.2.1 = { birth = yes }
+}
+
+tct0015 = {
+	name = "tct_oscar"
+	dynasty = tct_dynasty_stone
+	culture = tct_eastern
+	faith = tct_moon_faith
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 5
+	trait = tct_brave
+	976.2.1 = { birth = yes }
+}

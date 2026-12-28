@@ -1,0 +1,10 @@
+﻿# No characters are featured here yet. Each one needs a portrait that only the game
+# can export, or the game may crash. See docs/features/bookmark.md.
+tct_bookmark = {
+	start_date = 1000.1.1
+	is_playable = yes
+	recommended = yes
+	test_default = yes
+	group = tct_bookmark_group
+	weight = { value = 100 }
+}

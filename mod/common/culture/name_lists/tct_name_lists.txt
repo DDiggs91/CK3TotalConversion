@@ -1,0 +1,45 @@
+﻿# Names are localization keys. The text is in tct_names_l_english.yml.
+tct_name_list_coastal = {
+	dynasty_names = {
+		"dynn_tct_harper"
+		"dynn_tct_fisher"
+		"dynn_tct_sailor"
+		"dynn_tct_waters"
+	}
+	cadet_dynasty_names = {
+		"dynn_tct_cooper"
+		"dynn_tct_marsh"
+	}
+	male_names = { tct_adam tct_ben tct_carl tct_david tct_erik tct_frank tct_george tct_henry }
+	female_names = { tct_anna tct_beth tct_clara tct_diana tct_emma tct_freya tct_grace tct_helen }
+
+	# Chances out of 100 of being named after a relative
+	pat_grf_name_chance = 30
+	mat_grf_name_chance = 10
+	father_name_chance = 10
+	pat_grm_name_chance = 10
+	mat_grm_name_chance = 30
+	mother_name_chance = 10
+}
+
+tct_name_list_inland = {
+	dynasty_names = {
+		"dynn_tct_miller"
+		"dynn_tct_shepherd"
+		"dynn_tct_stone"
+		"dynn_tct_hill"
+	}
+	cadet_dynasty_names = {
+		"dynn_tct_mason"
+		"dynn_tct_field"
+	}
+	male_names = { tct_ivan tct_jacob tct_karl tct_leo tct_martin tct_noah tct_oscar tct_peter }
+	female_names = { tct_ida tct_julia tct_kate tct_laura tct_maria tct_nora tct_olga tct_paula }
+
+	pat_grf_name_chance = 30
+	mat_grf_name_chance = 10
+	father_name_chance = 10
+	pat_grm_name_chance = 10
+	mat_grm_name_chance = 30
+	mother_name_chance = 10
+}
