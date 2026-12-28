@@ -1,0 +1,7 @@
+﻿# Every market has a toll level, so there must be at least one. Tolls are only paid
+# on sales by profit routes, which nobody here can create.
+tct_no_tolls = {
+	route_owner_toll_rate = 0
+	market_owner_toll_rate = 0
+	ai_market_owner_desire = 1
+}

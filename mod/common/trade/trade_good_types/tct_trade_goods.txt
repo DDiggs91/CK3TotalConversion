@@ -1,0 +1,13 @@
+﻿# These keep vanilla IDs because the game finds a good's icon by its ID. Vanilla's texts
+# and number formats also fit them. Everything else about them is ours.
+# A price is gold per unit. The game then adjusts it for each market.
+# "is_basic" lets distribution routes carry a good. They can't carry any other kind.
+trade_good_wood = {
+	base_price = 0.03
+	is_basic = yes
+}
+
+trade_good_textiles = {
+	base_price = 0.06
+	is_basic = yes
+}

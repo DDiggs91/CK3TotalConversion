@@ -1,0 +1,41 @@
+﻿# These check the start of a new game. None of them checks that goods move: we found
+# no effect that creates a distribution route, and the AI needs months to make one.
+
+tct_trade_goods_are_on_the_map = {
+	title_target = c_tct_pine
+	target = { flag = harbour title_target = c_tct_harbour }
+	assert = {
+		has_potential_for_trade_good = trade_good_type:trade_good_wood
+		scope:harbour = { has_potential_for_trade_good = trade_good_type:trade_good_textiles }
+	}
+}
+
+tct_trade_districts_produce_goods = {
+	title_target = b_tct_pine_1
+	target = { flag = harbour title_target = b_tct_harbour_1 }
+	assert = {
+		title_province = {
+			province_has_district = tct_wood_district
+			production_of_trade_good_type = { target = trade_good_type:trade_good_wood value > 0 }
+		}
+		scope:harbour.title_province = {
+			province_has_district = tct_textile_district
+			production_of_trade_good_type = { target = trade_good_type:trade_good_textiles value > 0 }
+		}
+	}
+}
+
+tct_trade_counties_are_in_two_markets = {
+	title_target = b_tct_pine_1
+	target = { flag = harbour title_target = b_tct_harbour_1 }
+	assert = {
+		exists = trade_market
+		exists = scope:harbour.trade_market
+		trade_market != scope:harbour.trade_market
+	}
+}
+
+tct_trade_king_may_create_routes = {
+	character_target = tct0001
+	assert = { can_create_distribution_routes = yes }
+}

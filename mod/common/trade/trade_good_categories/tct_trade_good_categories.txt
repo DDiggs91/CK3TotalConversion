@@ -1,0 +1,9 @@
+﻿# In vanilla every good is in one category with "need = yes", so ours are too.
+tct_craft_goods = {
+	need = yes
+	color = { 0.8 0.6 0.2 1 }
+	trade_goods = {
+		trade_good_wood
+		trade_good_textiles
+	}
+}

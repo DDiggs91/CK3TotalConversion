@@ -1,0 +1,25 @@
+﻿# "resource" districts have a slot of their own. Holdings do not list them, unlike
+# tct_craft_district.
+tct_wood_district = {
+	type = resource
+	primary_building = tct_wood_yard_1
+	can_construct_potential = {
+		county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
+	}
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/forest.dds"
+	}
+}
+
+tct_textile_district = {
+	type = resource
+	primary_building = tct_weaving_house_1
+	can_construct_potential = {
+		county = { has_potential_for_trade_good = trade_good_type:trade_good_textiles }
+	}
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/gdp_artisans_street_western.dds"
+	}
+}

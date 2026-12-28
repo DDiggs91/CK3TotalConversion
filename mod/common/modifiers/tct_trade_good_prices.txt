@@ -1,0 +1,57 @@
+﻿# The game's code uses these when script changes a price, for example with
+# add_trade_good_price_modifier. Every good needs all four, with exactly these names.
+trade_good_wood_buy_price_add_modifier = {
+	icon = trade_goods_mixed
+	trade_good_wood_buy_price_add = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_wood_buy_price_mult_modifier = {
+	icon = trade_goods_mixed
+	trade_good_wood_buy_price_mult = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_wood_sell_price_add_modifier = {
+	icon = trade_goods_mixed
+	trade_good_wood_sell_price_add = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_wood_sell_price_mult_modifier = {
+	icon = trade_goods_mixed
+	trade_good_wood_sell_price_mult = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_textiles_buy_price_add_modifier = {
+	icon = trade_goods_mixed
+	trade_good_textiles_buy_price_add = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_textiles_buy_price_mult_modifier = {
+	icon = trade_goods_mixed
+	trade_good_textiles_buy_price_mult = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_textiles_sell_price_add_modifier = {
+	icon = trade_goods_mixed
+	trade_good_textiles_sell_price_add = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_textiles_sell_price_mult_modifier = {
+	icon = trade_goods_mixed
+	trade_good_textiles_sell_price_mult = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
