@@ -1,0 +1,4 @@
+﻿# NConfederation in vanilla's common/defines names this type, so it must exist.
+nomadic_confederation = {
+	diplomatic_icon_frame_index = 5
+}

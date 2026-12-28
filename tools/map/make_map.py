@@ -74,7 +74,7 @@ PLACED_OBJECTS = [
 ]  # fmt: skip
 
 # Files of map positions the game looks up by province: name, layer, whether it rests on the
-# water surface, whether sea provinces need one too, and how far it stands from the centre.
+# water surface, whether seas and lakes need one too, and how far it stands from the centre.
 LOCATORS = {
     "building_locators": ("buildings", "building_layer", "yes", False, (0, 0)),
     "special_building_locators": ("special_building", "building_layer", "yes", False, (-9, 5)),
@@ -258,11 +258,11 @@ def write_terrain(out: Path, terrains: list[str]) -> None:
     write_text(out / "tct_province_terrain.txt", "\n".join(lines) + "\n")
 
 
-def write_locators(out: Path, provinces, land_count: int, passable_count: int) -> None:
+def write_locators(out: Path, provinces, land_count: int, all_count: int) -> None:
     """Put each marker in open ground: near the point of its province furthest from any border."""
     margin = np.zeros((HEIGHT, WIDTH), dtype=np.float32)
     centres = {}
-    for number in range(1, passable_count + 1):
+    for number in range(1, all_count + 1):
         mask = np.pad(provinces == number, 1)  # The edge of the map counts as a border
         depth = ndimage.distance_transform_edt(mask)[1:-1, 1:-1]
         margin = np.maximum(margin, depth)
@@ -270,7 +270,7 @@ def write_locators(out: Path, provinces, land_count: int, passable_count: int) -
         centres[number] = (int(column), int(row))
     for file, (name, layer, clamp, with_seas, (dx, dy)) in LOCATORS.items():
         blocks = []
-        for number in range(1, (passable_count if with_seas else land_count) + 1):
+        for number in range(1, (all_count if with_seas else land_count) + 1):
             px, py = centres[number][0] + dx, centres[number][1] - dy
             if provinces[py, px] != number:
                 sys.exit(f"The {name} marker for province {number} is outside it.")
@@ -314,8 +314,8 @@ def write_graphics(gfx: Path, provinces, terrains, land, lake, ridge, height) ->
     (terrain_folder / "flat_maps").mkdir(parents=True, exist_ok=True)
     (gfx / "water").mkdir(parents=True, exist_ok=True)
     for name, pixels in (("detail_index", index), ("detail_intensity", intensity)):
-        # Pillow stores rows from the bottom up, like vanilla.
-        Image.fromarray(pixels).save(terrain_folder / f"{name}.tga", compression="tga_rle")
+        # Uncompressed, with rows from the bottom up, like vanilla.
+        Image.fromarray(pixels).save(terrain_folder / f"{name}.tga")
 
     def dds(path: Path, pixels: np.ndarray, kind: str) -> None:
         Image.fromarray(pixels.astype(np.uint8)).save(path, pixel_format=kind)
@@ -346,7 +346,7 @@ def main() -> None:
     write_terrain(args.mod / "common/province_terrain", terrains)
     write_graphics(args.mod / "gfx/map", provinces, terrains, land, lake, ridge, height)
     write_locators(
-        args.mod / "gfx/map/map_object_data", provinces, len(terrains), len(terrains) + len(SEAS)
+        args.mod / "gfx/map/map_object_data", provinces, len(terrains), len(terrains) + len(SEAS) + 1
     )
 
     sizes = np.bincount(provinces.ravel())[1:]

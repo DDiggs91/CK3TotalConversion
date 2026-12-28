@@ -1,0 +1,109 @@
+﻿# Vanilla's event pictures, portraits and caravans ask whether a place is in one of
+# these regions. They are empty here, so the answer is always no.
+graphical_east_asia = {
+	graphical = yes
+	provinces = { }
+}
+graphical_india = {
+	graphical = yes
+	provinces = { }
+}
+graphical_mena = {
+	graphical = yes
+	provinces = { }
+}
+graphical_siberia = {
+	graphical = yes
+	provinces = { }
+}
+graphical_steppe = {
+	graphical = yes
+	provinces = { }
+}
+mediteranean_coast = {
+	provinces = { }
+}
+world_africa = {
+	provinces = { }
+}
+world_africa_north = {
+	provinces = { }
+}
+world_asia = {
+	provinces = { }
+}
+world_asia_china = {
+	provinces = { }
+}
+world_asia_japan = {
+	provinces = { }
+}
+world_asia_korea = {
+	provinces = { }
+}
+world_asia_minor = {
+	provinces = { }
+}
+world_asia_north_east = {
+	provinces = { }
+}
+world_asia_sakhalin_hokkaido = {
+	provinces = { }
+}
+world_asia_southeast = {
+	provinces = { }
+}
+world_europe = {
+	provinces = { }
+}
+world_europe_south_east = {
+	provinces = { }
+}
+world_europe_south_italy = {
+	provinces = { }
+}
+world_europe_west_iberia = {
+	provinces = { }
+}
+world_india = {
+	provinces = { }
+}
+world_innovation_camels = {
+	provinces = { }
+}
+world_middle_east = {
+	provinces = { }
+}
+world_middle_east_arabia = {
+	provinces = { }
+}
+world_middle_east_jerusalem = {
+	provinces = { }
+}
+world_middle_east_persia = {
+	provinces = { }
+}
+world_persian_empire = {
+	provinces = { }
+}
+world_siberia = {
+	provinces = { }
+}
+world_steppe = {
+	provinces = { }
+}
+world_steppe_central = {
+	provinces = { }
+}
+world_steppe_east = {
+	provinces = { }
+}
+world_steppe_tarim = {
+	provinces = { }
+}
+world_steppe_west = {
+	provinces = { }
+}
+world_tibet = {
+	provinces = { }
+}

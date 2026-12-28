@@ -1,4 +1,13 @@
-﻿# Start the camera over the middle of our map.
+﻿# Start the camera over the middle of our map, and stop it at our map's edges.
+# Vanilla's map is 4.5 times as wide and as high, so its values are divided by 4.5.
 NCamera = {
 	START_LOOK_AT = { 1024.0 0 512.0 }
+	START_ZOOM_STEP = 19
+	PANNING_WIDTH = 2020
+	PANNING_HEIGHT = 1043
+}
+
+# Where the clouds around the map begin
+NGraphics = {
+	SURROUND_MAP_INNER_RECT = { 111.0 222.0 111.0 822.0 }
 }

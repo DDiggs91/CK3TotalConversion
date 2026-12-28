@@ -1,0 +1,15 @@
+﻿# The game keeps its own list of governments here, and vanilla's names all of them.
+# Add every new government to it. The others are in common/governments/tct_code_needs.txt.
+NGovernment = {
+	GOVERNMENT_TYPES = {
+		"tct_council_government"
+		"feudal_government"
+		"theocracy_government"
+		"mercenary_government"
+		"holy_order_government"
+		"landless_adventurer_government"
+		"nomad_government"
+		"herder_government"
+		"merchant_government"
+	}
+}
