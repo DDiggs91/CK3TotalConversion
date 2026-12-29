@@ -46,3 +46,13 @@ tct_found_noble_family_effect = {
 		change_influence = 100
 	}
 }
+
+# Destroys the family title. The estate goes with it.
+tct_end_noble_family_effect = {
+	save_scope_as = tct_family_head
+	every_held_title = {
+		limit = { is_noble_family_title = yes }
+		save_scope_as = tct_family_title
+		scope:tct_family_head = { destroy_title = scope:tct_family_title }
+	}
+}

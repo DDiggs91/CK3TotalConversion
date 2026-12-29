@@ -13,6 +13,7 @@ No realm starts with this government. Take the decision "Example: Adopt Administ
 | `common/governments/tct_administrative.txt` | The government |
 | `common/decisions/tct_administrative_decisions.txt` | The decision that adopts it |
 | `common/scripted_effects/tct_administrative_effects.txt` | Changes a ruler and their vassals together, and founds the noble families |
+| `common/on_action/tct_administrative_on_actions.txt` | Gives new governors a family title, and ends the system for rulers who leave the realm |
 | `common/laws/tct_administrative_laws.txt` | Appointment for offices, and the law for family titles |
 | `common/law_groups/tct_administrative_law_groups.txt` | The group for laws of a single title |
 | `common/succession_appointment/tct_administrative.txt` | Who can become a governor, and how candidates are scored |
@@ -31,6 +32,8 @@ No realm starts with this government. Take the decision "Example: Adopt Administ
 - **Governors can't inherit.** `tct_can_choose_succession` closes the normal [succession laws](laws.md) to them, so they get `tct_appointment_law`. The ruler at the top still passes the realm to an heir.
 - `appointment_type` in that law names the rules in `common/succession_appointment`. The candidate with the highest score gets the office. The score is the sum of their skills plus the support others have bought.
 - Each house can have one family title, held by its head. The title keeps the family in the game after it loses its office. The estate belongs to it too.
+- New governors get a family title too, if their house has none. A ruler who becomes independent keeps this government only as a duke or higher.
+- **`GOVERNMENT_TYPES` in `common/defines/tct_governments.txt` must list every government.** The game reports errors otherwise.
 - `domicile_type` in the government names the estate, and the estate's house earns influence. Without the estate, nobody has a regular income of influence.
 - `vassal_contract_group` names the contract group. `admin_province_contract` in that group must name `administrative_themes`.
 
@@ -68,5 +71,6 @@ These are in `mod/tests/tct_administrative_tests.txt`. They change the eastern k
 - `tct_administrative_influence_is_gained_and_spent`: influence can go up and down
 - `tct_administrative_support_raises_score`: support for a candidate is recorded
 - `tct_administrative_decision_is_available`: another king can take the decision
+- `tct_administrative_independent_count_leaves`: a governor who becomes independent goes back to the normal government
 
 A test cannot wait for a governor to die. An appointment, the monthly influence and the administration window all need a check in the game.

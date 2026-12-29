@@ -30,10 +30,11 @@ A ruler without land leads a travelling camp instead of a realm. The example let
 - `domicile_type` in the government names the camp. `allowed_for_character` in the camp checks the government's flag. If they don't match, there is no camp.
 - `landless_playable = yes` lets a player go on without land. Without it, losing your last county ends the game.
 - Losing all land has the same result as the decision. A player gets a camp at once, then an event asks whether to go on. Computer rulers have a 25% chance to become adventurers.
-- **The game doesn't create contracts by itself.** `tct_find_contracts_effect` asks for one when the camp starts, when it arrives somewhere, and once a year, for up to three at a time.
+- **The game doesn't create contracts by itself.** `tct_find_contracts_effect` asks for one when the camp starts, when it arrives somewhere, and once a year, for up to three at a time. Each move withdraws offers that are now too far away, so that new ones can take their place.
 - `complete_task_contract` ends a contract with one of the names in its `task_contract_reward`. Ours are `success` and `failure`.
 - Moving uses up provisions. A camp that arrives with none gets `tct_hungry_camp_modifier`.
-- An adventurer who gains land in any way goes back to `tct_council_government`. `tct_adventurer_settles` does this.
+- An adventurer who gains land in any way goes back to `tct_council_government`, or becomes a governor if the new liege is [administrative](administrative.md). `tct_adventurer_settles` does this.
+- Computer camps end after three leaders, so that they don't pile up.
 - `tct_can_choose_succession` closes the normal succession laws to adventurers, and `tct_camp_law` allows nobody else. See [Laws](laws.md).
 
 ## Make your own
@@ -41,6 +42,10 @@ A ruler without land leads a travelling camp instead of a realm. The example let
 1. For a new camp building, copy `tct_camp_supply_tent` and give it a new ID. Add the texts `<ID>_domicile_building` and `<ID>_domicile_building_desc`. For more buildings at once, raise `base_external_slots` and add a slot with a position.
 2. For new work, copy `tct_repair_work`. Keep the group `tct_work_contracts`, so that `tct_find_contracts_effect` finds it. Give it its own event, and end the contract in every option.
 3. To change who may become an adventurer, edit `is_shown` and `is_valid` in the decision.
+
+## DLC
+
+This needs Roads to Power. The script checks `has_dlc_feature = landless_adventurer`, because giving up your land without it would end the game.
 
 ## Vanilla names we kept
 

@@ -1,0 +1,71 @@
+﻿# Keeps families and offices in order after the realm first becomes administrative. The
+# lists here add to the game's own on_actions.
+
+# root gained a title
+on_title_gain = {
+	on_actions = { tct_governor_founds_family }
+}
+# root has a new liege, or became independent
+on_vassal_change = {
+	on_actions = {
+		tct_governor_founds_family
+		tct_leaves_administration
+	}
+}
+# Catches anything the two above missed
+yearly_playable_pulse = {
+	on_actions = {
+		tct_governor_founds_family
+		tct_leaves_administration
+	}
+}
+
+# A new governor's family gets its title and estate, unless it has them already.
+tct_governor_founds_family = {
+	trigger = {
+		tct_is_governor = yes
+		is_landed = yes
+		highest_held_title_tier >= tier_county
+	}
+	effect = { tct_found_noble_family_effect = yes }
+}
+
+# Only a duke or higher can lead an administrative realm. A family outside one loses its title.
+tct_leaves_administration = {
+	trigger = {
+		is_independent_ruler = yes
+		OR = {
+			government_has_mechanic = administrative
+			any_held_title = { is_noble_family_title = yes }
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				is_landed = yes
+				government_has_mechanic = administrative
+				highest_held_title_tier < tier_duchy
+			}
+			change_government = tct_council_government
+		}
+		if = {
+			limit = {
+				OR = {
+					is_landed = no
+					NOT = { government_has_mechanic = administrative }
+				}
+			}
+			tct_end_noble_family_effect = yes
+			# A player with nothing left goes on as an adventurer
+			if = {
+				limit = {
+					is_ai = no
+					is_landed = no
+					NOT = { government_has_flag = government_is_landless_adventurer }
+				}
+				tct_become_adventurer_effect = yes
+				trigger_event = tct_landless.1
+			}
+		}
+	}
+}

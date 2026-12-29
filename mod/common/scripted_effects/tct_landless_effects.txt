@@ -68,6 +68,24 @@ tct_end_camp_effect = {
 	}
 }
 
+# Withdraws offers that are too far from the camp to accept. Otherwise they would count
+# towards the limit in tct_find_contracts_effect, and no new work would turn up.
+tct_drop_distant_offers_effect = {
+	save_scope_as = tct_adventurer
+	every_character_task_contract = {
+		limit = {
+			save_temporary_scope_as = tct_offer
+			NOT = {
+				scope:tct_adventurer = {
+					any_character_active_contract = { this = scope:tct_offer }
+				}
+			}
+			"task_contract_location.squared_distance(scope:tct_adventurer.location)" > define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
+		}
+		invalidate_contract = yes
+	}
+}
+
 # Looks for work near the camp. The contract type decides who can offer it.
 tct_find_contracts_effect = {
 	if = {

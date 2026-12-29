@@ -43,6 +43,10 @@ title_type_landless_adventurer = {
 	properties = {
 		landless = yes
 		require_landless = yes
+		ruler_uses_title_name = no
+		always_follows_primary_heir = yes
+		no_automatic_claims = yes
+		destroy_if_invalid_heir = yes
 	}
 }
 
@@ -57,5 +61,9 @@ title_type_noble_family = {
 	properties = {
 		landless = yes
 		noble_family = yes
+		ruler_uses_title_name = no
+		always_follows_primary_heir = yes
+		no_automatic_claims = yes
+		destroy_if_invalid_heir = yes
 	}
 }

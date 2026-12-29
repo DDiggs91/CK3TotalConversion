@@ -100,3 +100,26 @@ tct_administrative_decision_is_available = {
 	effect = { add_prestige = 2000 }
 	expect = { can_execute_decision = tct_adopt_administration_decision }
 }
+
+# A count can't lead an administrative realm, so independence brings the old government back.
+tct_administrative_independent_count_leaves = {
+	character_target = tct0015
+	assert = { has_government = tct_administrative_government }
+	effect = {
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		becomes_independent = { change = scope:change }
+		resolve_title_and_vassal_change = scope:change
+	}
+	expect = {
+		is_independent_ruler = yes
+		has_government = tct_council_government
+		has_realm_law = tct_eldest_child_law
+		NOT = {
+			any_held_title = { is_noble_family_title = yes }
+		}
+	}
+}

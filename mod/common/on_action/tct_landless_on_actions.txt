@@ -21,6 +21,7 @@ yearly_playable_pulse = {
 
 tct_lost_all_land = {
 	trigger = {
+		has_dlc_feature = landless_adventurer
 		is_alive = yes
 		is_landed = no
 		scope:title = {
@@ -31,7 +32,10 @@ tct_lost_all_land = {
 		NOT = { has_character_flag = tct_giving_up_land }
 		# A noble family in an administrative realm goes on without an office
 		NOT = {
-			any_held_title = { is_noble_family_title = yes }
+			AND = {
+				is_independent_ruler = no
+				any_held_title = { is_noble_family_title = yes }
+			}
 		}
 	}
 	effect = {
@@ -46,6 +50,7 @@ tct_lost_all_land = {
 				save_scope_as = tct_empty_title
 				scope:tct_adventurer = { destroy_title = scope:tct_empty_title }
 			}
+			tct_end_noble_family_effect = yes
 			tct_become_adventurer_effect = yes
 			trigger_event = tct_landless.1
 		}
@@ -70,7 +75,21 @@ tct_adventurer_settles = {
 	}
 	effect = {
 		tct_end_camp_effect = yes
+		# In an administrative realm, the land is an office
 		if = {
+			limit = {
+				is_independent_ruler = no
+				liege = { government_has_mechanic = administrative }
+			}
+			if = {
+				limit = {
+					NOT = { has_government = tct_administrative_government }
+				}
+				change_government = tct_administrative_government
+			}
+			tct_found_noble_family_effect = yes
+		}
+		else_if = {
 			limit = {
 				NOR = {
 					has_government = tct_council_government
@@ -95,6 +114,7 @@ tct_camp_arrives = {
 		current_travel_plan ?= { is_travel_with_domicile = yes }
 	}
 	effect = {
+		tct_drop_distant_offers_effect = yes
 		tct_find_contracts_effect = yes
 		if = {
 			limit = { domicile.provisions <= 0 }
@@ -110,8 +130,18 @@ tct_adventurer_year = {
 	trigger = { government_has_flag = government_is_landless_adventurer }
 	effect = {
 		tct_find_contracts_effect = yes
-		# The player accepts contracts in the interface. The computer needs script.
+		# Ends camps of the computer after three leaders, so that they don't pile up
 		if = {
+			limit = {
+				is_ai = yes
+				primary_title = {
+					any_past_holder = { count >= 3 }
+				}
+			}
+			tct_end_camp_effect = yes
+		}
+		# The player accepts contracts in the interface. The computer needs script.
+		else_if = {
 			limit = { is_ai = yes }
 			save_scope_as = tct_adventurer
 			random_available_task_contract = {
