@@ -195,6 +195,137 @@ character_view_bg = {
 					location = involved_activity.activity_location
 				}
 			}
+			location ?= {
+				OR = {
+					has_province_modifier = winter_normal_modifier
+					has_province_modifier = winter_harsh_modifier
+				}
+				graphical_wilderness_forest_trigger = yes
+			}
+		}
+		reference = "event_scenes/ep2_hunt_snowy_forest.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location ?= {
+				OR = {
+					has_province_modifier = winter_normal_modifier
+					has_province_modifier = winter_harsh_modifier
+				}
+				graphical_wilderness_forest_trigger = yes
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_mountains"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							OR = {
+								has_province_modifier = winter_normal_modifier
+								has_province_modifier = winter_harsh_modifier
+							}
+							graphical_wilderness_forest_trigger = yes
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location ?= {
+							OR = {
+								has_province_modifier = winter_normal_modifier
+								has_province_modifier = winter_harsh_modifier
+							}
+							graphical_wilderness_forest_trigger = yes
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location ?= {
+							OR = {
+								has_province_modifier = winter_normal_modifier
+								has_province_modifier = winter_harsh_modifier
+							}
+							graphical_wilderness_forest_trigger = yes
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_mountains"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
 			location = {
 				graphical_wilderness_forest_trigger = yes
 			}

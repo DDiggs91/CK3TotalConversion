@@ -823,6 +823,36 @@ dungeon_scope = {
 wilderness = {
 	background = {
 		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					location ?= {
+						OR = {
+							has_province_modifier = winter_normal_modifier
+							has_province_modifier = winter_harsh_modifier
+						}
+						graphical_wilderness_forest_trigger = yes
+					}
+				}
+			}
+			trigger_else = {
+				location ?= {
+					OR = {
+						has_province_modifier = winter_normal_modifier
+						has_province_modifier = winter_harsh_modifier
+					}
+					graphical_wilderness_forest_trigger = yes
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/ep2_hunt_snowy_forest.dds"
+		environment = "environment_hunt_snowy_forest"
+		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
+	}
+	background = {
+		trigger = {
 			location ?= {
 				is_riverside_province = yes
 				OR = {
