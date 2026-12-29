@@ -157,7 +157,7 @@ def run_step(step: str, options: argparse.Namespace) -> int:
             # Said here, so that the first problem is still the one reported.
             print(f"Could not close the game: {another}")
         raise
-    # The bridge has already taken the picture of the tests.
+    # The game is frozen after the tests, so there is nothing to take a picture of.
     found = collect(picture=step == "play")
     if step == "tests":
         found += judge_tests()

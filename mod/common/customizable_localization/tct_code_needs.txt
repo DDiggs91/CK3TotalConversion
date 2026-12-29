@@ -190,14 +190,6 @@ GetGovernorConceptPossessiveNoTooltip = {
 	parent = GetGovernorConcept
 	suffix = "_POSSESSIVE_NO_TOOLTIP"
 }
-GetProvinceConceptNoTooltip = {
-	parent = GetProvinceConcept
-	suffix = "_NO_TOOLTIP"
-}
-GetProvincePluralConceptNoTooltip = {
-	parent = GetProvinceConcept
-	suffix = "_PLURAL_NO_TOOLTIP"
-}
 GetProvinceAdministrationConcept = {
 	type = character
 	text = { localization_key = PROVINCE_ADMINISTRATION_CONCEPT }
