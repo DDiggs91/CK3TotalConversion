@@ -1,0 +1,90 @@
+﻿# Every terrain makes these modifiers by itself, named after its ID. This says how the game
+# writes ours. Their texts are in tct_gameplay_l_english.yml. Vanilla has those for its own.
+tct_moor_advantage = {
+	decimals = 0
+	prefix = MOD_ADVANTAGE_PREFIX
+}
+tct_moor_attrition_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+tct_moor_cancel_negative_supply = {
+	decimals = 0
+	prefix = MOD_SUPPLY_PREFIX
+}
+tct_moor_min_combat_roll = {
+	decimals = 0
+}
+tct_moor_max_combat_roll = {
+	decimals = 0
+}
+tct_moor_prosperity_growth = {
+	decimals = 0
+	prefix = MOD_PROSPERITY_PREFIX
+}
+tct_moor_prosperity_growth_factor = {
+	decimals = 0
+	prefix = MOD_PROSPERITY_PREFIX
+	percent = yes
+}
+tct_moor_construction_gold_cost = {
+	decimals = 0
+	prefix = MOD_GOLD_PREFIX
+	percent = yes
+	color = bad
+}
+tct_moor_construction_piety_cost = {
+	decimals = 0
+	prefix = MOD_PIETY_PREFIX
+	percent = yes
+	color = bad
+}
+tct_moor_construction_prestige_cost = {
+	decimals = 0
+	prefix = MOD_PRESTIGE_PREFIX
+	percent = yes
+	color = bad
+}
+tct_moor_holding_construction_gold_cost = {
+	decimals = 0
+	prefix = MOD_GOLD_PREFIX
+	percent = yes
+	color = bad
+}
+tct_moor_holding_construction_piety_cost = {
+	decimals = 0
+	prefix = MOD_PIETY_PREFIX
+	percent = yes
+	color = bad
+}
+tct_moor_holding_construction_prestige_cost = {
+	decimals = 0
+	prefix = MOD_PRESTIGE_PREFIX
+	percent = yes
+	color = bad
+}
+tct_moor_supply_limit = {
+	decimals = 0
+	prefix = MOD_SUPPLY_PREFIX
+}
+tct_moor_supply_limit_mult = {
+	decimals = 0
+	prefix = MOD_SUPPLY_PREFIX
+	percent = yes
+}
+tct_moor_tax_mult = {
+	decimals = 0
+	prefix = MOD_GOLD_PREFIX
+	percent = yes
+}
+tct_moor_levy_size = {
+	decimals = 0
+	prefix = MOD_SOLDIER_PREFIX
+	percent = yes
+}
+tct_moor_travel_danger = {
+	decimals = 0
+	prefix = MOD_TRAVEL_DANGER_PREFIX
+	color = bad
+}

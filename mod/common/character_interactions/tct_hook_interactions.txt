@@ -1,0 +1,47 @@
+﻿# Spends a hook: whoever owes you a favour pays you 50 gold.
+tct_call_in_favour_interaction = {
+	category = interaction_category_friendly
+	icon = icon_gold
+	desc = tct_call_in_favour_interaction_desc
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = hooked_characters
+		max = 5
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 24
+		duchy = 24
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor = {
+			has_hook_of_type = {
+				target = scope:recipient
+				type = tct_favour_hook
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { has_usable_hook = scope:recipient }
+		scope:recipient = { gold >= 50 }
+	}
+
+	on_accept = {
+		scope:actor = { use_hook = scope:recipient }
+		scope:recipient = {
+			pay_short_term_gold = {
+				target = scope:actor
+				gold = 50
+			}
+		}
+	}
+
+	ai_will_do = { base = 100 }
+}

@@ -107,3 +107,33 @@ tct_form_empire_decision = {
 	ai_potential = { highest_held_title_tier = tier_kingdom }
 	ai_will_do = { base = 100 }
 }
+
+# Creates a title that owns no land, using our title type tct_title_type_guild. The world has
+# room for one guild. A global variable remembers it.
+tct_found_guild_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	desc = tct_found_guild_decision_desc
+	selection_tooltip = tct_found_guild_decision_tooltip
+
+	ai_check_interval = 120
+
+	is_shown = {
+		is_ruler = yes
+		is_landed = yes
+		highest_held_title_tier >= tier_county
+		NOT = { exists = global_var:tct_guild }
+	}
+
+	is_valid_showing_failures_only = {
+		tct_is_available_adult = yes
+	}
+
+	cost = { gold = 150 }
+
+	effect = { tct_found_guild_effect = yes }
+
+	ai_potential = { always = yes }
+	ai_will_do = { base = 10 }
+}

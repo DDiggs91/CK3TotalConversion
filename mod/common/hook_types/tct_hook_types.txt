@@ -1,0 +1,18 @@
+﻿# A hook is power over someone: they owe you, or fear you. Script gives one with add_hook,
+# and spends it with use_hook.
+# See _hooks.info in the same vanilla folder for every field.
+
+# A weak hook is gone once used, or when it expires (in days)
+tct_favour_hook = {
+	expiration_days = 3650
+}
+
+# A strong hook is not used up. It can be used again after a pause.
+tct_life_debt_hook = {
+	strong = yes
+}
+
+# The game's code looks this one up by name
+house_head_hook = {
+	expiration_days = -1
+}

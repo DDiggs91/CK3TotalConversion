@@ -17,6 +17,8 @@ The results below are from 1.21.2 on 28 December 2026. The tests check each part
 |---|---|---|
 | World | [Map](features/map.md) | Loads, and its tests passed in the game |
 | World | [Landed titles](features/landed-titles.md) | Loads, and its tests passed in the game |
+| World | [Terrain types](features/terrain.md) | Written, not run in the game yet |
+| World | [Title types](features/title-types.md) | Written, not run in the game yet |
 | World | [Title and province history](features/history.md) | Loads, and its tests passed in the game |
 | World | [Bookmark and start date](features/bookmark.md) | Loads, and its tests passed in the game |
 | People | [Characters](features/characters.md) | Loads, and its tests passed in the game |
@@ -38,6 +40,7 @@ The results below are from 1.21.2 on 28 December 2026. The tests check each part
 | Gameplay | [Decisions](features/decisions.md) | Loads, and its tests passed in the game |
 | Gameplay | [Formable titles](features/formable-titles.md) | Loads, and its tests passed in the game |
 | Gameplay | [Character interactions](features/interactions.md) | Loads, and its tests passed in the game |
+| Gameplay | [Hooks](features/hooks.md) | Written, not run in the game yet |
 | Gameplay | [Schemes](features/schemes.md) | Loads, and its tests passed in the game |
 | Gameplay | [Activities](features/activities.md) | Loads, and its tests passed in the game |
 | Gameplay | [Lifestyles](features/lifestyles.md) | Loads, and its tests passed in the game |

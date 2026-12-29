@@ -37,7 +37,7 @@ tct_history_province_culture_and_faith = {
 tct_map_terrain_is_set = {
 	title_target = b_tct_frost_2
 	assert = {
-		title_province = { terrain = taiga }
+		title_province = { terrain = tct_moor }
 	}
 }
 
@@ -475,5 +475,50 @@ tct_marriage_close_family_is_refused = {
 		tct_can_marry = yes
 		scope:child = { tct_can_marry = yes }
 		NOT = { tct_can_marry_character = { CHARACTER = scope:child } }
+	}
+}
+
+tct_titles_guild_can_be_founded = {
+	character_target = tct0001
+	effect = { tct_found_guild_effect = yes }
+	expect = {
+		exists = scope:guild
+		scope:guild.holder = root
+		exists = global_var:tct_guild
+	}
+}
+
+tct_hooks_favour_can_be_called_in = {
+	character_target = tct0001
+	target = {
+		flag = debtor
+		character_target = tct0004
+	}
+	effect = {
+		scope:debtor = { add_gold = 500 }
+		add_hook = {
+			target = scope:debtor
+			type = tct_favour_hook
+		}
+	}
+	assert = { has_usable_hook = scope:debtor }
+	effect = {
+		run_interaction = {
+			interaction = tct_call_in_favour_interaction
+			actor = root
+			recipient = scope:debtor
+			execute_threshold = accept
+			send_threshold = decline
+		}
+	}
+	expect = {
+		NOT = { has_hook = scope:debtor }
+	}
+}
+
+tct_lists_landed_vassal_is_found = {
+	character_target = tct0001
+	expect = {
+		any_tct_landed_vassal = { this = character:tct0004 }
 	}
 }

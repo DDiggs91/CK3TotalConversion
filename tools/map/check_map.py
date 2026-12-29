@@ -149,6 +149,7 @@ def check_map(mod: Path) -> list[str]:
         wanted = set(baronies) if name in LAND_LOCATORS else numbers - blocked
         if wanted - set(found):
             problems.append(f"{name}.txt: no position for provinces {sorted(wanted - set(found))}")
+        found.pop(0, None)  # The game wants a marker for province 0, which is not on the map
         for number, (x, y) in found.items():
             if not (0 <= x < width and 0 <= y < height) or provinces[y, x] != number:
                 problems.append(f"{name}.txt: the position of province {number} is outside it")

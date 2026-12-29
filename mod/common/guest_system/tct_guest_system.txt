@@ -1,0 +1,40 @@
+﻿# Where people go when they leave a court. The game runs one of these two just before
+# on_courtier_ready_to_move_to_pool or on_guest_ready_to_move_to_pool, and hands them
+# scope:destination. Those on_actions do the moving: see common/on_action/tct_on_actions.txt.
+#
+# Both keys are required, and no others are used. Only effects that save scopes work here.
+# A "random" effect picks the same way every time, so the choice should depend on the person.
+
+# Courtiers go home, to the ruler who leads their culture
+destination_for_courtier_entering_pool = {
+	scope:mover = {
+		if = {
+			limit = {
+				exists = culture.culture_head.capital_province
+			}
+			culture.culture_head.capital_province = { save_scope_as = destination }
+		}
+		else = { tct_any_court_as_destination_effect = yes }
+	}
+}
+
+# Guests travel on, to a realm next to their host's
+destination_for_guest_entering_pool = {
+	scope:mover = {
+		if = {
+			limit = { exists = host }
+			host.top_liege = {
+				random_neighboring_and_across_water_top_liege_realm_owner = {
+					limit = { exists = capital_province }
+					capital_province = { save_scope_as = destination }
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:destination }
+			}
+			tct_any_court_as_destination_effect = yes
+		}
+	}
+}

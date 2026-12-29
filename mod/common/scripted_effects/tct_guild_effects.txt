@@ -1,0 +1,16 @@
+﻿# Used by tct_found_guild_decision and its test. root becomes the guild's holder.
+tct_found_guild_effect = {
+	create_dynamic_title = {
+		type = tct_title_type_guild
+		tier = county
+		name = tct_guild_name
+		article = tct_guild_name_article
+		holder = root
+		save_scope_as = guild
+	}
+	set_global_variable = {
+		name = tct_guild
+		value = scope:guild
+	}
+	add_prestige = 150
+}

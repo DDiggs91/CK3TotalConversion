@@ -1,0 +1,38 @@
+﻿# How the computer fights a war: what its armies go for first. Vanilla's seven stances are
+# still there, because the game's code uses them by name. A stance here is added to them.
+# In can_be_picked and ai_will_do, root is the war.
+# See _ai_war_stances.info in the same vanilla folder for every field.
+
+# A brave attacker with the bigger army marches straight for the enemy's capital
+tct_attacker_bold = {
+	side = attacker
+
+	behaviour_attributes = { stronger = yes }
+
+	can_be_picked = {
+		primary_attacker = { has_trait = tct_brave }
+	}
+
+	# Vanilla's stances have no weight, so any weight from 10 (AI_WAR_STANCE_WEIGHT_CUTOFF)
+	# should win over them
+	ai_will_do = { value = 100 }
+
+	enemy_unit_priority = 100
+
+	# Higher numbers first, up to 1000
+	objectives = {
+		enemy_capital_province = 700
+		wargoal_province = 400
+		enemy_unit_province = {
+			priority = 250
+			area = wargoal
+			area = primary_attacker
+		}
+		enemy_province = 100
+		capital_province = 50
+		province = 25
+	}
+
+	# Used when nothing above is possible
+	objectives = { defend_wargoal_province = 5 }
+}

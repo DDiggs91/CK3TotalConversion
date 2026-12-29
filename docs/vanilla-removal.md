@@ -34,6 +34,8 @@ These hold rules, interface and art settings, not content.
 - **Art and interface:** `accolade_icons`, `coat_of_arms`, `combat_effects`, `connection_arrows`, `console_groups`, `defines`, `ethnicities`, `event_2d_effects`, `event_backgrounds`, `event_themes`, `event_transitions`, `game_concepts`, `genes`, `graphical_unit_types`, `holding_sprawl_graphics`, `holding_sprawl_patterns`, `menu_scenes`, `message_filter_types`, `message_group_types`, `modifier_definition_formats`, `modifier_icons`, `morpheme_strip_rules`, `named_colors`, `playable_difficulty_infos`, `portrait_types`, `scripted_animations`, `trade_goods_graphics`
 - **Rules:** `ai_goaltypes`, `ai_war_stances`, `casus_belli_groups`, `character_backgrounds`, `character_interaction_categories`, `deathreasons`, `decision_group_types`, `guest_system`, `holdings`, `hook_types`, `law_groups`, `pool_character_selectors`, `raids`, `scripted_lists`, `succession_election`, `suggestions`, `terrain_types`, `title_types`, `vassal_stances`
 
+We have since replaced some of the rules with our own: `guest_system`, `hook_types`, `scripted_lists`, `terrain_types`, `title_types` and `vassal_stances`.
+
 Some of these still mention vanilla content and will need editing. The largest are `coat_of_arms`, `ethnicities`, `trade_goods_graphics`, `terrain_types` and `succession_election`, with 150 to 600 broken references each.
 
 ## What the interface needs
@@ -92,6 +94,17 @@ Some rules are easy to break when writing your own version:
 - Do not use `join_era` for a culture's first era. It has it already.
 - A succession law that divides titles can't have `can_title_have`.
 - In `run_interaction`, `send_threshold` must be lower than `execute_threshold`, such as `decline` and `accept`.
+
+## Scripted lists
+
+`common/scripted_lists` holds named filters, such as `powerful_vassal`, which gives script the words `any_powerful_vassal` and `every_powerful_vassal`. We looked for all seven of vanilla's:
+
+- **Script and interface files we keep:** none use them.
+- **Our own files:** none used them.
+- **Texts:** a few English texts have names like `custom.every_held_county`. They are only labels, and do not need the list.
+- **The game's code:** the files don't mark any as needed. Only a run in the game can prove it, and that has not been done yet.
+
+So we dropped all seven. Our own example is `tct_landed_vassal`, which the fair uses to decide whom to invite.
 
 ## Easiest to remove
 

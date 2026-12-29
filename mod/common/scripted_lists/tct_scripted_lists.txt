@@ -1,0 +1,8 @@
+﻿# A named filter on one of the game's own lists. This one makes four new words:
+# any_tct_landed_vassal, every_tct_landed_vassal, random_tct_landed_vassal and
+# ordered_tct_landed_vassal. "base" is the list's name without any_ or every_.
+# common/activities/guest_invite_rules/tct_invite_rules.txt uses it.
+tct_landed_vassal = {
+	base = vassal
+	conditions = { highest_held_title_tier >= tier_county }
+}

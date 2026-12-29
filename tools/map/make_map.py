@@ -30,18 +30,18 @@ SEED = 7
 
 # County, position of its centre, and the terrain of each barony (county capital first).
 LAYOUT = [
-    ("c_tct_frost", (430, 330), ("plains", "taiga", "hills")),
-    ("c_tct_pine", (690, 245), ("taiga", "taiga", "forest")),
-    ("c_tct_harbour", (950, 235), ("farmlands", "plains", "forest")),
+    ("c_tct_frost", (430, 330), ("plains", "tct_moor", "hills")),
+    ("c_tct_pine", (690, 245), ("forest", "forest", "forest")),
+    ("c_tct_harbour", (950, 235), ("plains", "plains", "forest")),
     ("c_tct_ridge", (1200, 290), ("hills", "mountains", "plains")),
-    ("c_tct_marsh", (440, 610), ("wetlands", "plains", "forest")),
-    ("c_tct_field", (690, 750), ("farmlands", "farmlands", "plains")),
-    ("c_tct_river", (950, 760), ("floodplains", "farmlands", "plains")),
+    ("c_tct_marsh", (440, 610), ("tct_moor", "plains", "forest")),
+    ("c_tct_field", (690, 750), ("plains", "plains", "plains")),
+    ("c_tct_river", (950, 760), ("plains", "plains", "plains")),
     ("c_tct_vale", (1190, 690), ("plains", "hills", "forest")),
     ("c_tct_lake", (1390, 395), ("plains", "forest", "hills")),
-    ("c_tct_steppe", (1620, 400), ("steppe", "steppe", "drylands")),
-    ("c_tct_dune", (1620, 640), ("drylands", "desert", "desert")),
-    ("c_tct_coast", (1390, 720), ("plains", "drylands", "hills")),
+    ("c_tct_steppe", (1620, 400), ("plains", "plains", "desert")),
+    ("c_tct_dune", (1620, 640), ("desert", "desert", "desert")),
+    ("c_tct_coast", (1390, 720), ("plains", "desert", "hills")),
 ]
 SEAS = [
     ("tct_north_west_sea", (350, 60)), ("tct_north_sea", (1000, 50)), ("tct_north_east_sea", (1700, 60)),
@@ -55,15 +55,13 @@ RIVER = [(905, 520), (890, 580), (865, 640), (840, 710), (815, 780), (830, 860),
 # Heights are 0-65535 for 0-50 map units. The sea surface is at 3 (WATERLEVEL in common/defines).
 SEA_LEVEL = 65535 * 3 // 50
 SHORE, SHALLOWS = SEA_LEVEL + 300, SEA_LEVEL - 500  # Nothing in between, so the coast is clear
-ROUGHNESS = {"mountains": 14000, "hills": 5000, "desert": 1500, "forest": 1500, "taiga": 2000}
+ROUGHNESS = {"mountains": 14000, "hills": 5000, "desert": 1500, "forest": 1500}
 RIDGE_HEIGHT = 24000
 
 # Ground textures for each terrain, by their id in vanilla's gfx/map/terrain/materials.settings.
 GROUND = {
-    "plains": "plains_01", "farmlands": "farmland_01", "hills": "hills_01", "forest": "forest_leaf_01",
-    "taiga": "forest_pine_01", "wetlands": "wetlands_02", "floodplains": "floodplains_01",
-    "steppe": "steppe_grass", "drylands": "drylands_01", "desert": "desert_01",
-    "mountains": "central_mountain", "beach": "beach_02",
+    "plains": "plains_01", "hills": "hills_01", "forest": "forest_leaf_01", "tct_moor": "wetlands_02",
+    "desert": "desert_01", "mountains": "central_mountain", "beach": "beach_02",
 }  # fmt: skip
 
 # Vanilla files that place things at fixed spots on vanilla's map. We blank them.
@@ -336,6 +334,22 @@ def write_graphics(gfx: Path, provinces, terrains, land, lake, ridge, height) ->
     dds(terrain_folder / "flat_maps/flatmap.dds", flat, "DXT1")
 
 
+def write_terrain_pictures(folder: Path) -> None:
+    """Draw the icon and the picture of our own terrain. The game finds both by the terrain's ID."""
+    for name, width, height, folds in (("icons", 60, 60, 2), ("illustrations", 1200, 600, 4)):
+        x, y = np.meshgrid(np.linspace(0, 1, width), np.linspace(0, 1, height))
+        picture = np.dstack([190 - 40 * y, 200 - 30 * y, 215 - 20 * y, np.full_like(x, 255)])  # a grey sky
+        for fold in range(folds):
+            ridge = 0.35 + 0.6 * fold / folds + 0.05 * np.sin(2 * np.pi * (x * (1.5 + fold * 0.7) + fold * 0.3))
+            picture[y > ridge, :3] = np.array([150, 115, 150]) * (1 - 0.18 * fold)  # heather
+        if name == "icons":
+            picture[(x - 0.5) ** 2 + (y - 0.5) ** 2 > 0.23, 3] = 0  # vanilla's icons are round
+        path = folder / name / "terrain_types/tct_moor.dds"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image = Image.fromarray(picture.astype(np.uint8))
+        image.save(path, **({} if name == "icons" else {"pixel_format": "DXT1"}))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--mod", type=Path, default=REPO / "mod", help="folder to write into")
@@ -351,6 +365,7 @@ def main() -> None:
     names += [name for name, _ in SEAS] + ["tct_lake", "tct_ridge"]
     write_map_data(args.mod / "map_data", provinces, land, lake, path, height, names)
     write_terrain(args.mod / "common/province_terrain", terrains)
+    write_terrain_pictures(args.mod / "gfx/interface")
     write_graphics(args.mod / "gfx/map", provinces, terrains, land, lake, ridge, height)
     write_locators(
         args.mod / "gfx/map/map_object_data", provinces, len(terrains), len(terrains) + len(SEAS) + 1

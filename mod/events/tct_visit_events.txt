@@ -24,6 +24,23 @@ tct_visit.1 = {
 				modifier = tct_friendly_visit_opinion
 			}
 		}
+		ai_chance = { base = 50 }
+	}
+
+	# Take a promise instead. tct_call_in_favour_interaction spends it.
+	option = {
+		name = tct_visit.1.b
+		trigger = {
+			can_add_hook = {
+				target = scope:target
+				type = tct_favour_hook
+			}
+		}
+		add_hook = {
+			target = scope:target
+			type = tct_favour_hook
+		}
+		ai_chance = { base = 50 }
 	}
 }
 

@@ -1,0 +1,61 @@
+﻿# What titles of the same kind have in common. A title gets its type from the "prefix" in its
+# ID, such as d_mc_example, or from "type" when a script creates it.
+# See _title_types.info in the same vanilla folder for every field.
+
+# Our own: a guild. It owns no land, and passes to the holder's main heir.
+# tct_found_guild_decision in common/decisions creates one.
+tct_title_type_guild = {
+	prefix = guild
+	landless = yes
+
+	properties = {
+		landless = yes
+		definite_form = yes
+		always_follows_primary_heir = yes
+		no_automatic_claims = yes
+		destroy_if_invalid_heir = yes
+		# The holder is still "King of the North", not "King of the Guild"
+		ruler_uses_title_name = no
+		can_be_named_after_dynasty = no
+	}
+}
+
+### Vanilla marks these as used by the game's code, so they must exist.
+
+# Every title in common/landed_titles that matches no other prefix
+title_type_default_static = {}
+
+# Every title a script creates without naming a type
+title_type_default_dynamic = {}
+
+title_type_mercenary_company = {
+	prefix = mc
+	properties = { landless = yes }
+}
+
+title_type_holy_order = {
+	prefix = ho
+	properties = { landless = yes }
+}
+
+title_type_landless_adventurer = {
+	prefix = laamp
+	properties = {
+		landless = yes
+		require_landless = yes
+	}
+}
+
+title_type_nomad = {
+	prefix = nomad
+}
+
+title_type_noble_family = {
+	prefix = nf
+	landless = yes
+	house_title = yes
+	properties = {
+		landless = yes
+		noble_family = yes
+	}
+}
