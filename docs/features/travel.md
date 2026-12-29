@@ -13,10 +13,9 @@ Rulers move across the map to reach places, and things can happen on the way. Th
 | `common/travel/point_of_interest_types/tct_points_of_interest.txt` | Marks the capitals of kings, and rewards the first visit |
 | `common/court_positions/types/tct_travel_leader.txt` | The Caravan Master, who leads the journey |
 | `common/scripted_costs/tct_travel_costs.txt` | What the leader costs for each journey |
-| `common/modifiers/tct_travel_modifiers.txt` | The unsafe road, and what skills do for a leader |
+| `common/modifiers/tct_travel_modifiers.txt` | The unsafe road. What skills do for a leader is in `tct_basic_modifiers.txt`. |
 | `common/on_action/tct_travel_on_actions.txt` | Marks the unsafe road, and decides when there is trouble |
 | `common/scripted_effects/tct_travel_effects.txt` | Gives travel experience |
-| `common/script_values/tct_travel_values.txt` | A number the game needs for court positions |
 | `events/tct_travel_events.txt` | Trouble on the road, and arriving |
 | `gfx/interface/icons/travel_options/`, `gfx/interface/icons/point_of_interest_types/` | Icons, plain colors for now |
 | `localization/english/tct_travel_l_english.yml` | Text |
@@ -49,7 +48,7 @@ The game's code or windows look these up by name:
 
 - `travel_leader_court_position`: the travel window opens this position. Its icon and texts are vanilla's.
 - `travel_leader`: the cost of a leader.
-- `stewardship_modifier` and `martial_modifier`: what each point of a skill gives. In vanilla these also change other things, such as taxes. Ours only give travel speed and safety.
+- `stewardship_modifier` and `martial_modifier`: what each point of a skill gives. They are in `common/modifiers/tct_basic_modifiers.txt`. Ours give the travel leader speed and safety.
 - `court_position_liege_score_base_value`: part of how the AI hires people.
 
 ## Test

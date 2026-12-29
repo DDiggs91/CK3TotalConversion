@@ -65,6 +65,7 @@ With all of `common` except its settings removed, the interface files have about
 - Clearing also removes ordinary actions, such as declaring war, marrying and granting titles. The template has small versions of [the most common ones](features/interactions.md). Any others are gone until someone adds them.
 - Vanilla's scripts also did quiet work that is easy to miss, such as moving guests between courts and choosing which people to create. The template [does this itself](features/guests.md).
 - Some buttons and texts in vanilla's windows look up decisions, relations, scripted GUIs and custom texts by name. The template has stubs for the ordinary windows. Windows of large DLC systems, such as nomads or trade, still refer to things that are gone.
+- Royal courts need more than the table below lists: 20 modifiers for being above or below the expected grandeur, the `court_position_liege_score_base_value` script value, the artifact slots of the throne room, and four amenity categories. We also replace two files in `gfx/court_scene/` that asked for cleared content. See [Royal court](features/royal-court.md).
 - Vanilla's doctrines are gone too. We wrote [our own](features/religions.md), and nine of them keep a vanilla ID because the religion window looks them up by name.
 
 **If the game does not start,** `python3 tools/find_folder.py` finds the folder it needs by trying again through the [bridge](../bridge/README.md). To keep folders by hand for one run, use `python3 tools/clear_vanilla.py --keep common/traits common/laws`, and run it again without `--keep` afterwards.
@@ -72,6 +73,22 @@ With all of `common` except its settings removed, the interface files have about
 With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. The game itself logs about 19,000 errors while loading. None names our files. Nearly all come from vanilla's scripts for portraits, coats of arms, illustrations and event backgrounds, which mention cultures, faiths and governments that are gone. The world still loads, and people still have clothes and faces.
 
 **Vanilla's history and landed titles must go together with the map.** With only the map replaced, the game crashes, because vanilla's history names titles that no longer exist.
+
+## Vanilla's art scripts
+
+Vanilla picks clothes, backgrounds, animations and coats of arms with rules such as "if the religion is Christianity, use this picture". Rules about content we dropped log an error each. They were most of the 19,000 errors the game logged while loading.
+
+`python3 tools/trim_vanilla.py` writes a copy of each file in [tools/vanilla-trim.txt](../tools/vanilla-trim.txt) into `mod/`, without the rules that can never apply. Don't edit those copies by hand. Run the tool again:
+
+- after a game update
+- after adding content the art should react to, such as a trait with vanilla's name
+- after adding an answer to `common/scripted_triggers/tct_portrait_triggers.txt`
+
+That last file answers the questions vanilla's art asks, such as "is this a western noble?". Rules that ask anything else are left out. **To add a clothing style,** give a culture its `clothing_gfx`, add one trigger there, and run the tool.
+
+An unknown rule is not the same as a false one: the game skips the missing question and may use the art anyway.
+
+Four folders ignore `replace_path`: `court_amenities`, `confederation_types`, `house_relation_types` and `ruler_objective_advice_types`. For the first two, empty files with vanilla's names do the job. The other two log only a few errors, so we left them.
 
 ## What the game crashes or breaks without
 

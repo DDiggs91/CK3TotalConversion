@@ -1,0 +1,46 @@
+﻿# Vanilla's court windows look these texts up by name. Vanilla picks another word for
+# adventurers and merchants, which we don't have.
+GetCourt = {
+	type = character
+	text = { localization_key = court }
+}
+GetCourtier = {
+	type = character
+	text = { localization_key = courtier }
+}
+GetCourtierPlural = {
+	type = character
+	text = { localization_key = courtier_plural }
+}
+GetCourtiersTypeConcept = {
+	type = character
+	text = { localization_key = COURTIER_PLURAL }
+}
+GetCourtOwnerConcept = {
+	type = character
+	text = { localization_key = LIEGE }
+}
+GetCourtPositionPlural = {
+	type = character
+	text = { localization_key = game_concept_court_positions }
+}
+GetCourtOrOfficerPositionConceptPlural = {
+	type = character
+	text = { localization_key = COURT_POSITION_PLURAL }
+}
+GetCourtOrDomicileArtifactConceptPlural = {
+	type = character
+	text = { localization_key = COURT_ARTIFACT_PLURAL }
+}
+GetGrantCourtPositionName = {
+	type = character
+	text = { localization_key = grant_court_position_court }
+}
+GetProvinceConcept = {
+	type = character
+	text = { localization_key = PROVINCE_CONCEPT }
+}
+GetRealmOrDomicileConcept = {
+	type = character
+	text = { localization_key = activity_filter_realm }
+}

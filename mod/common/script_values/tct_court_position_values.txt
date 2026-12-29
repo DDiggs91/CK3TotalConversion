@@ -1,0 +1,11 @@
+﻿# How much the AI wants to hire someone, or keep them. Above 0 it may hire, and below -50
+# it fires. It must not depend on whether they have the job already, or the AI hires and
+# fires the same person forever.
+tct_court_position_candidate_score = {
+	value = 50
+	add = scope:base_value
+	add = {
+		value = scope:employee_aptitude
+		multiply = 10
+	}
+}

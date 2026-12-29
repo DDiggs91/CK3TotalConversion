@@ -1,0 +1,8 @@
+﻿# The game runs this every few years for each ruler with a royal court. The event waits in
+# the throne room until the ruler answers it. NRoyalCourt in the defines sets how often.
+on_trigger_court_events = {
+	trigger = { tct_is_available_adult = yes }
+	random_events = {
+		100 = tct_court.1
+	}
+}

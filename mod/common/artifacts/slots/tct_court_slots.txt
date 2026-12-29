@@ -1,0 +1,77 @@
+﻿# Places in the throne room that can hold an artifact. We have no artifacts, but vanilla's
+# scenes in gfx/court_scene/scene_settings place these slots by name.
+wall_big_1 = {
+	type = "wall_big"
+	category = court
+	available = { has_royal_court = yes }
+}
+wall_big_2 = {
+	type = "wall_big"
+	category = court
+	available = { has_royal_court = yes }
+}
+wall_big_3 = {
+	type = "wall_big"
+	category = court
+	available = { has_royal_court = yes }
+}
+wall_small_1 = {
+	type = "wall_small"
+	category = court
+	available = { has_royal_court = yes }
+}
+wall_small_2 = {
+	type = "wall_small"
+	category = court
+	available = { has_royal_court = yes }
+}
+wall_small_3 = {
+	type = "wall_small"
+	category = court
+	available = { has_royal_court = yes }
+}
+throne = {
+	type = "throne"
+	category = court
+	available = { has_royal_court = yes }
+}
+sculpture_1 = {
+	type = "sculpture"
+	category = court
+	available = { has_royal_court = yes }
+}
+sculpture_2 = {
+	type = "sculpture"
+	category = court
+	available = { has_royal_court = yes }
+}
+lectern_1 = {
+	type = "book"
+	category = court
+	available = { has_royal_court = yes }
+}
+lectern_2 = {
+	type = "book"
+	category = court
+	available = { has_royal_court = yes }
+}
+pedestal_1 = {
+	type = "pedestal"
+	category = court
+	available = { has_royal_court = yes }
+}
+pedestal_2 = {
+	type = "pedestal"
+	category = court
+	available = { has_royal_court = yes }
+}
+pedestal_3 = {
+	type = "pedestal"
+	category = court
+	available = { has_royal_court = yes }
+}
+pedestal_4 = {
+	type = "pedestal"
+	category = court
+	available = { has_royal_court = yes }
+}

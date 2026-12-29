@@ -13,7 +13,8 @@ tct_council_government = {
 	mechanic_type = feudal
 	# Used when no other government fits. The game needs at least one like this.
 	fallback = 1
-	royal_court = none
+	# Kings and emperors have a royal court. Set this to "none" to turn courts off.
+	royal_court = any
 
 	primary_holding = castle_holding
 	required_county_holdings = { castle_holding city_holding church_holding }

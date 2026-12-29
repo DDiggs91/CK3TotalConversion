@@ -24,15 +24,12 @@ battle_winner_piety_gain = 0
 random_ruler_chance_for_female = 50
 random_theocratic_ruler_chance_for_female = 50
 num_perk_points = 0
-court_position_liege_score_base_value = 100
 ghw_score_mult = 1
 ghw_max_score_percentage = 20
 ghw_war_start_handout_percentage = 0.2
 
 # These belong to systems we don't use
 court_language_ai_score = 0
-court_grandeur_minimum_expected_value = 0
-court_grandeur_level_difference_modifier_multiplier = 0
 great_holy_war_target_kingdom_weight = 0
 holy_war_defensive_join_value = 0
 ep3_hire_laamp_mercs_cost_value = 0

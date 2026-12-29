@@ -1,0 +1,59 @@
+﻿namespace = tct_court
+
+# Someone at court asks for money. Fired by hold_court_decision, and now and then by
+# on_trigger_court_events. A court event plays in the throne room, not in the usual window.
+tct_court.1 = {
+	type = court_event
+	title = tct_court.1.t
+	desc = tct_court.1.desc
+	theme = court
+
+	# Where people stand. The groups are in gfx/court_scene/character_groups.
+	court_scene = {
+		button_position_character = scope:petitioner
+		roles = {
+			scope:petitioner = {
+				group = event_group
+				animation = beg
+			}
+		}
+	}
+
+	trigger = {
+		has_royal_court = yes
+		any_courtier = { tct_can_petition = yes }
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = { tct_can_petition = yes }
+			save_scope_as = petitioner
+		}
+	}
+
+	# Help them
+	option = {
+		name = tct_court.1.a
+		remove_short_term_gold = 25
+		change_current_court_grandeur = 5
+		scope:petitioner = {
+			add_opinion = {
+				target = root
+				modifier = tct_helped_at_court_opinion
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	# Send them away
+	option = {
+		name = tct_court.1.b
+		scope:petitioner = {
+			add_opinion = {
+				target = root
+				modifier = tct_refused_at_court_opinion
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}

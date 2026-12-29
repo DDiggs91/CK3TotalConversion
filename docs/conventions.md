@@ -23,6 +23,7 @@
 - **A file that replaces a vanilla file keeps vanilla's exact name**, because that is how the game knows to replace it. Its first line must say why it exists: `# Overrides vanilla: <reason>`. **(checked)**
 - Files in `mod/map_data/` and `mod/gfx/` are exempt from both rules, because the game expects many fixed names there.
 - To drop a whole vanilla folder, use `replace_path` in `mod/descriptor.mod`.
+- Files that `tools/trim_vanilla.py` made say so in their first line. Change them by running it again, not by hand.
 - Never copy anything from After the End.
 
 ## Encoding

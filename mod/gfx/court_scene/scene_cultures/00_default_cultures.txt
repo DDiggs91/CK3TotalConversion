@@ -1,0 +1,37 @@
+﻿# Overrides vanilla: its rules ask for places, cultures and triggers that are gone.
+# Which throne room a ruler gets. root is the ruler. Everyone gets the western one. To use
+# another, give it a trigger and exclude those rulers from "western".
+# The names must stay: gfx/court_scene/scene_settings has the rooms for each.
+western = {
+	trigger = { always = yes }
+}
+papal = {
+	trigger = { always = no }
+}
+byzantine = {
+	trigger = { always = no }
+}
+mediterranean = {
+	trigger = { always = no }
+}
+steppe = {
+	trigger = { always = no }
+}
+mena = {
+	trigger = { always = no }
+}
+indian = {
+	trigger = { always = no }
+}
+chinese = {
+	trigger = { always = no }
+}
+japanese = {
+	trigger = { always = no }
+}
+southeast_asia = {
+	trigger = { always = no }
+}
+chinese_alt = {
+	trigger = { always = no }
+}

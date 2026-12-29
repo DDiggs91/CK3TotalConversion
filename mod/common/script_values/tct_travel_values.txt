@@ -1,3 +1,0 @@
-﻿# The game's code looks this up by name when the AI thinks about hiring for a court
-# position. Our travel leader does not use it.
-court_position_liege_score_base_value = 0

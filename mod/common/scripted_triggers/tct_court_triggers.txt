@@ -1,0 +1,16 @@
+﻿# Someone who can come before the throne and ask for help.
+tct_can_petition = {
+	tct_is_available_adult = yes
+	is_ruler = no
+}
+
+# One court position per person. POSITION is the one being filled.
+tct_can_hold_court_position = {
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+	OR = {
+		has_court_position = $POSITION$
+		has_any_court_position = no
+	}
+}

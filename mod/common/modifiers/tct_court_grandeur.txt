@@ -1,0 +1,24 @@
+﻿# The game's code looks these up by name. It compares a court's grandeur level with the
+# level people expect, and applies one of these for each level of difference.
+# The modifiers for the levels themselves are in tct_code_needs.txt.
+court_grandeur_above_expected_level_1 = { monthly_prestige = 0.1 }
+court_grandeur_above_expected_level_2 = {}
+court_grandeur_above_expected_level_3 = {}
+court_grandeur_above_expected_level_4 = {}
+court_grandeur_above_expected_level_5 = {}
+court_grandeur_above_expected_level_6 = {}
+court_grandeur_above_expected_level_7 = {}
+court_grandeur_above_expected_level_8 = {}
+court_grandeur_above_expected_level_9 = {}
+court_grandeur_above_expected_level_10 = {}
+
+court_grandeur_below_expected_level_1 = { monthly_prestige = -0.1 }
+court_grandeur_below_expected_level_2 = {}
+court_grandeur_below_expected_level_3 = {}
+court_grandeur_below_expected_level_4 = {}
+court_grandeur_below_expected_level_5 = {}
+court_grandeur_below_expected_level_6 = {}
+court_grandeur_below_expected_level_7 = {}
+court_grandeur_below_expected_level_8 = {}
+court_grandeur_below_expected_level_9 = {}
+court_grandeur_below_expected_level_10 = {}

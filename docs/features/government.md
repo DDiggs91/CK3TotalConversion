@@ -17,7 +17,8 @@ How a ruler governs. The example is close to feudalism, with more vassals, less 
 - `mechanic_type` picks one of the game's built-in rule sets.
 - `fallback` marks the government the game uses when no other fits. At least one government needs it.
 - `flags` turn features on. Vanilla's script looks for its own flags by name.
-- Royal courts and legitimacy are off, because the content behind them was cleared.
+- `royal_court = any` gives kings and emperors a [royal court](royal-court.md).
+- Legitimacy is off, because the content behind it was cleared.
 - Our flag `tct_government_has_builder` unlocks the [council position](council-positions.md).
 
 ## Make your own
