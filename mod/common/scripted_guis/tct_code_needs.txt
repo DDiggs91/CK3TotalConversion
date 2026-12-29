@@ -23,3 +23,19 @@ tenet_popularity_gui_very_popular = {
 	scope = tenet
 	is_valid = { always = no }
 }
+# The title window asks for these three. They belong to vanilla's rules for creating empires.
+empire_faith_gate_organized_faith_check = {
+	scope = character
+	saved_scopes = { landed_title }
+	is_shown = { always = no }
+}
+empire_faith_gate_hof_check = {
+	scope = character
+	saved_scopes = { landed_title }
+	is_shown = { always = no }
+}
+empire_faith_gate_vassals_check = {
+	scope = character
+	saved_scopes = { landed_title }
+	is_shown = { always = no }
+}
