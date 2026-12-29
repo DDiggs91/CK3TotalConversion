@@ -67,7 +67,7 @@ With all of `common` except its settings removed, the interface files have about
 
 **If the game does not start,** `python3 tools/find_folder.py` finds the folder it needs by trying again through the [bridge](../bridge/README.md). To keep folders by hand for one run, use `python3 tools/clear_vanilla.py --keep common/traits common/laws`, and run it again without `--keep` afterwards.
 
-With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. The game itself logs about 19,500 errors while loading. None names our files. Nearly all come from vanilla's scripts for portraits, coats of arms, illustrations and event backgrounds, which mention cultures, faiths and governments that are gone. The world still loads, and people still have clothes and faces.
+With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. The game itself logs about 19,000 errors while loading. None names our files. Nearly all come from vanilla's scripts for portraits, coats of arms, illustrations and event backgrounds, which mention cultures, faiths and governments that are gone. The world still loads, and people still have clothes and faces.
 
 **Vanilla's history and landed titles must go together with the map.** With only the map replaced, the game crashes, because vanilla's history names titles that no longer exist.
 
@@ -82,6 +82,9 @@ We found each of these by loading the game. Most give no useful error.
 | A main district for each holding | Errors for every holding |
 | Your government's name in the define `NGovernment.GOVERNMENT_TYPES` | The game does not accept the government |
 | Modifiers named `dungeon` and `house_arrest` | `imprison` fails |
+| `common/vassal_stances` and `common/deathreasons` written for vanilla | The game still runs, but they log tens of thousands of errors during play. Ours are small replacements. |
+| `death_battle` and `death_siege` in `common/deathreasons` | An error while loading. The code uses both by name. |
+| A usable `grant_title_to_new_random_character_interaction` | Rulers with too many titles try to give one away for ever, with an error each time |
 | `common/trigger_localization` and `common/effect_localization` | Tooltips show "BUG: missing localization", so we keep both |
 
 Some rules are easy to break when writing your own version:

@@ -1,0 +1,30 @@
+﻿# Causes of a natural death. The highest priority whose trigger passes is used.
+# One must have "default = yes", for when no trigger passes.
+# They keep vanilla's IDs, because vanilla already has their texts, such as "died of old age".
+death_natural_causes = {
+	default = yes
+	icon = "death_natural.dds"
+}
+
+death_old_age = {
+	natural_death_trigger = { age >= 60 }
+	priority = 10
+	icon = "death_natural.dds"
+}
+
+death_dungeon_passive = {
+	natural_death_trigger = { is_imprisoned = yes }
+	priority = 14
+	icon = "death_natural.dds"
+}
+
+# The game's code uses these two by name, in battles and sieges.
+death_battle = {
+	public_knowledge = yes
+	icon = "death_murder.dds"
+}
+
+death_siege = {
+	public_knowledge = yes
+	icon = "death_murder.dds"
+}

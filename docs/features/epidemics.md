@@ -52,7 +52,6 @@ An apocalyptic outbreak never starts by itself. To start one, use the console: `
 
 - **The ID `court_physician_court_position`.** Vanilla's `gui/window_epidemics.gui` looks it up by name to offer the job. The physician also uses vanilla's name, description and icon.
 - **`court_position_liege_score_base_value`,** in `common/script_values/tct_code_needs.txt`. Vanilla's notes say the game works out this value when the AI hires.
-- Vanilla's `common/deathreasons` is kept, and some of its entries name vanilla epidemics that are gone, such as `smallpox`. The game may report them in its log.
 
 ## Test
 

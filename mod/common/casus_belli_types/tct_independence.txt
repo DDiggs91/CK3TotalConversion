@@ -49,9 +49,15 @@ tct_independence_war = {
 		tct_break_up_faction_effect = yes
 		scope:defender = {
 			add_prestige = 200
-			imprison = {
-				target = scope:attacker
-				type = dungeon
+			# They may have been captured during the war
+			if = {
+				limit = {
+					scope:attacker = { is_imprisoned = no }
+				}
+				imprison = {
+					target = scope:attacker
+					type = dungeon
+				}
 			}
 		}
 	}

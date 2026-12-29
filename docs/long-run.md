@@ -2,7 +2,7 @@
 
 A world can load without errors and still die out. Rulers have no children, wars never end, or nobody earns any gold. This page says what the game does by itself, and what a total conversion must add.
 
-**Status: the template loads and its tests pass in the game (1.21.2), but nobody has let it run for 50 years yet.** We worked this page out from vanilla's files, so the "by itself" column is what those files suggest, not something we have seen.
+**Status: tried in the game (1.21.2).** With the computer playing every ruler, the world ran from 1000 to past 1230 AD more than once, without a crash or freeze. Kingdoms, wars and new rulers were still there at the end. To repeat it, start the game with `ck3.py launch --mode play --title k_tct_north`, then run `ck3.py test unattended_start`. It takes about a minute. The "by itself" column was worked out from vanilla's files.
 
 ## What the game does by itself, and what it needs from you
 
@@ -13,7 +13,7 @@ A world can load without errors and still die out. Rulers have no children, wars
 | **Prestige and piety** | Keeps count | A steady source. Ours are held titles and learning, in the basic modifiers. Our conquest war costs 100 prestige |
 | **Births** | Pregnancy, fertility by age, limits on children | Nothing, as long as people marry |
 | **Marriage** | Looks for matches between courts | The [marriage interaction](../mod/common/character_interactions/tct_realm_interactions.txt), and a fallback for when there are no matches: `tct_find_a_spouse` |
-| **Ageing and death** | Lowers health from the age of 25, and picks a cause of death | Nothing. Vanilla's `deathreasons` folder has a default cause that needs no traits |
+| **Ageing and death** | Lowers health from the age of 25, and picks a cause of death | A cause of death with `default = yes`, plus `death_battle` and `death_siege`, which the code uses by name: [tct_natural_deaths.txt](../mod/common/deathreasons/tct_natural_deaths.txt) |
 | **Succession** | Finds heirs, or creates a ruler if there are none | A [succession law](features/laws.md), and a government with `fallback` set: [tct_governments.txt](../mod/common/governments/tct_governments.txt) |
 | **Cities and temples** | Finds a new holder when one dies | [Laws](../mod/common/laws/tct_baron_laws.txt) and [selectors](../mod/common/pool_character_selectors/tct_selectors.txt), and a government for each: [city](../mod/common/governments/tct_city_government.txt) and [temple](../mod/common/governments/tct_code_needs.txt) |
 | **Child rulers** | Runs a regency | The rule `should_have_diarchy` and the [regency types](../mod/common/diarchies/diarchy_types/tct_code_needs.txt) |

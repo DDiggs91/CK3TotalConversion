@@ -1,0 +1,31 @@
+﻿# What a vassal wants from their liege. The computer picks the highest score for each vassal,
+# and modifiers such as courtly_opinion apply only to vassals with that stance.
+#
+# These keep vanilla's IDs, because the game finds a stance's icon by its ID, and vanilla
+# already has the icons, texts and modifier formats for these two. For a new stance, add
+# gfx/interface/icons/vassal_stances/<id>.dds, texts, and the modifiers listed in
+# _vassal_stances.info. In a script here, root is the vassal and scope:liege is the liege.
+courtly = {
+	score = {
+		value = 10
+		add = ai_sociability
+		add = ai_honor
+	}
+
+	# How much a vassal with this stance likes each possible heir
+	heir_score = {
+		value = diplomacy
+	}
+}
+
+belligerent = {
+	score = {
+		value = 10
+		add = ai_boldness
+		add = ai_vengefulness
+	}
+
+	heir_score = {
+		value = martial
+	}
+}

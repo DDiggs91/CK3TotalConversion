@@ -40,7 +40,6 @@ common/trigger_localization
 common/ai_goaltypes
 common/ai_war_stances
 common/character_interaction_categories
-common/deathreasons
 common/decision_group_types
 common/guest_system
 common/holdings
@@ -49,4 +48,3 @@ common/raids
 common/scripted_lists
 common/terrain_types
 common/title_types
-common/vassal_stances

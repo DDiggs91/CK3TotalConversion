@@ -2,7 +2,7 @@
 
 What a character learned as a child. The example has two kinds, crafts and war, with two levels each.
 
-**Status: works in the game (1.21.2). It loads, and its tests passed there.** One exception: `tct_education_child_gets_a_default` failed in one of two runs. We have changed it since, and not run it again.
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

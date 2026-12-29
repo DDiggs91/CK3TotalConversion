@@ -31,6 +31,16 @@ call_ally_interaction = {
 			is_imprisoned = no
 			NOT = { is_at_war_with = scope:actor }
 		}
+		# Two rulers can't fight each other in two wars at once
+		scope:target = {
+			trigger_if = {
+				limit = { is_attacker = scope:actor }
+				NOT = { primary_defender = { is_at_war_with = scope:recipient } }
+			}
+			trigger_else = {
+				NOT = { primary_attacker = { is_at_war_with = scope:recipient } }
+			}
+		}
 	}
 
 	on_accept = {

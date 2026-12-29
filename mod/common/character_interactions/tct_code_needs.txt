@@ -12,11 +12,22 @@ offer_ward_interaction = {
 	auto_accept = yes
 }
 
+# A ruler with too many titles gives one to a new character. The game's code creates that
+# character and runs this. It must stay possible: with "is_shown = { always = no }" the game
+# tries again and again, and logs an error each time.
 grant_title_to_new_random_character_interaction = {
 	category = interaction_category_diplomacy
 	special_interaction = grant_titles_interaction
-	is_shown = { always = no }
+	hidden = yes
 	auto_accept = yes
+	use_diplomatic_range = no
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			this != scope:recipient
+			any_held_title = { count > 1 }
+		}
+	}
 }
 
 designate_heir_interaction = {

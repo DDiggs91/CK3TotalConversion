@@ -122,6 +122,8 @@ ransom_interaction = {
 		opinion_modifier = {
 			who = scope:recipient
 			opinion_target = scope:secondary_recipient
+			# A ruler who pays for themselves has no opinion to add
+			trigger = { scope:recipient != scope:secondary_recipient }
 			multiplier = 0.5
 		}
 	}

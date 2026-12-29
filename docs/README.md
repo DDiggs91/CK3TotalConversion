@@ -11,7 +11,7 @@
 
 A feature is finished when it has a working example, a passing test and a page here. The scope comes from section 3 of the [plan](../PLAN.md).
 
-The results below are from 1.21.2 on 28 December 2026. The tests check each part at the start of a new game. Nobody has yet played the world for 50 years.
+The results below are from 1.21.2 on 28 December 2026. The tests check each part at the start of a new game. The world has also run unattended for over 200 years; see [Keeping a world going](long-run.md).
 
 | Area | Feature | Status |
 |---|---|---|

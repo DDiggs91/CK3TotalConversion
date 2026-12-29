@@ -26,7 +26,8 @@ tct_faction.1 = {
 			every_faction_member = { tct_leave_liege_effect = yes }
 		}
 		resolve_title_and_vassal_change = scope:change
-		scope:faction = { destroy_faction = yes }
+		# The game may have ended it already, now that its members are gone
+		scope:faction ?= { destroy_faction = yes }
 
 		ai_chance = { base = 10 }
 	}

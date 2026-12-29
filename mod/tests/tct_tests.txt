@@ -333,15 +333,26 @@ tct_education_child_can_learn = {
 	expect = { has_focus = tct_education_war }
 }
 
-# Raises his stewardship first, so that the default is crafts. With equal skills the game can
-# pick either.
+# Uses a new child, because those in our history already have a focus when the game starts,
+# and set_default_education does not replace one.
 tct_education_child_gets_a_default = {
-	character_target = tct0008
+	character_target = tct0001
 	effect = {
-		add_stewardship_skill = 10
-		set_default_education = yes
+		create_character = {
+			location = capital_province
+			culture = root.culture
+			faith = root.faith
+			gender = male
+			age = 8
+			martial = 1
+			stewardship = 10
+			save_scope_as = child
+		}
+		scope:child = { set_default_education = yes }
 	}
-	expect = { has_focus = tct_education_craft }
+	expect = {
+		scope:child = { has_focus = tct_education_craft }
+	}
 }
 
 # Not the northern king: tct_wars_conquest_can_start puts him at war, and a ruler at war

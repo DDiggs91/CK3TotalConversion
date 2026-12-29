@@ -89,10 +89,14 @@ arrange_marriage_interaction = {
 	# The game's code marries them, or betroths them if one is a child. It also makes
 	# the alliance and gives prestige. This only adds a small extra.
 	on_accept = {
-		scope:recipient = {
-			add_opinion = {
-				target = scope:actor
-				modifier = tct_joined_our_families_opinion
+		# A ruler can also match two of their own people, and is then both actor and recipient
+		if = {
+			limit = { scope:actor != scope:recipient }
+			scope:recipient = {
+				add_opinion = {
+					target = scope:actor
+					modifier = tct_joined_our_families_opinion
+				}
 			}
 		}
 	}

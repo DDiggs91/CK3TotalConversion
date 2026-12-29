@@ -52,7 +52,12 @@ tct_find_personality = {
 tct_grow_up = {
 	trigger = {
 		age = 16
-		NOT = { any_character_trait = { has_trait_category = education } }
+		# Checks the trait groups, not each trait in turn, because some characters turn out to
+		# have an empty trait, which the game reports as an error when script looks at it.
+		NOR = {
+			has_trait = tct_education_craft
+			has_trait = tct_education_war
+		}
 	}
 	effect = {
 		tct_finish_education_effect = yes
