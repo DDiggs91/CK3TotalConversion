@@ -1,6 +1,6 @@
 # Conventions
 
-`tools/check.py` enforces the rules marked **(checked)**. GitHub runs those checks and the tests of our tools on every push. It can't run ck3-tiger, which needs the game's files, so a green tick there is not a full pass.
+`tools/check.py` enforces the rules marked **(checked)**. It also reports buildings that no district offers, governments missing from the game's list, and cultures that join the first era twice. GitHub runs those checks and the tests of our tools on every push. It can't run ck3-tiger, which needs the game's files, so a green tick there is not a full pass.
 
 ## Names
 
@@ -28,7 +28,7 @@
 
 ## Encoding
 
-- **Script and localization files (`.txt`, `.yml`, `.gui`, `.map`) are UTF-8 with a byte order mark (BOM).** Vanilla's are too. **(checked)** Many editors and most scripts leave the BOM out, so watch for this.
+- **Script and localization files (`.txt`, `.yml`, `.gui`, `.map`) are UTF-8 with a byte order mark (BOM).** Vanilla's are too. **(checked)** Many editors and most scripts leave the BOM out, so watch for this. It also comes before the first word of the file, so a `sed` pattern that starts with `^` does not match there.
 - `descriptor.mod` and `.csv` files have no BOM.
 - Line endings are LF.
 

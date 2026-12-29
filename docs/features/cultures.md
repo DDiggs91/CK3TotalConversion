@@ -28,8 +28,8 @@ The example has three cultures. Two share a heritage and language, and one is un
 
 1. Copy a culture and change its color and name.
 2. Reuse our pillars, or add your own.
-3. Add a file for it in `history/cultures/`.
-4. Set it on some provinces and characters.
+3. To give it innovations at the start, add a file in `history/cultures/`, named exactly like the culture. A file named after its heritage also works, for every culture that has none of its own. Do not use `join_era` for the first era, because the culture has it already.
+4. Set it on some provinces and characters. See [Title and province history](history.md) and [Characters](characters.md).
 5. Add its three texts: the ID, `_collective_noun` and `_prefix`.
 
 ## Vanilla parts we kept

@@ -5,9 +5,9 @@
   rename_mod.py abc "My Mod" --apply     do it
 
 It changes the prefix "tct" to yours in file names and in text, throughout
-mod/, docs/, tests/ and tools/, and the mod's name in descriptor.mod. The
-bridge keeps its own file name, tct_template.mod. Commit your work first, so
-that you can undo it with git.
+mod/, docs/, tests/ and tools/, and the mod's name in descriptor.mod. In
+bridge/ it changes only the README. The bridge keeps its own file name,
+tct_template.mod. Commit your work first, so that you can undo it with git.
 
 Exit codes: 0 = done, 1 = refused.
 """
@@ -20,7 +20,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 FOLDERS = ("mod", "docs", "tests", "tools")
-FILES = ("CLAUDE.md", "README.md", "PLAN.md")
+FILES = ("CLAUDE.md", "README.md", "PLAN.md", "bridge/README.md")
 OLD = "tct"
 # Also inside names, as in k_tct_north, and in the character IDs, as in tct0001.
 TOKEN = re.compile(r"(?<![A-Za-z0-9])%s(?![A-Za-z]|_template\b)" % OLD)

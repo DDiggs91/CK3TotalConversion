@@ -14,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 import cache_vanilla
+from check_content import check_content
 from check_scripted_tests import as_scripted_effects
 
 REPO = Path(__file__).resolve().parent.parent
@@ -125,6 +126,7 @@ def main() -> int:
             print(f"  {problem}")
 
     report("conventions", check_conventions(mod))
+    report("content", check_content(mod))
     if options.conventions_only:
         return 1 if failed else 0
 
