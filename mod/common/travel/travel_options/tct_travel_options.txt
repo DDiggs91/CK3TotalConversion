@@ -1,0 +1,33 @@
+﻿# Choices in the travel window. A traveler can pick two of them. That limit is
+# MAX_SELECTABLE_TRAVEL_OPTIONS in vanilla's defines.
+
+# Slow and safe
+tct_guards_option = {
+	cost = { gold = 20 }
+
+	travel_modifier = {
+		travel_speed = -10
+		travel_safety = 30
+	}
+
+	ai_will_do = {
+		value = 0
+		# root is the travel plan here, not the traveler
+		if = {
+			limit = { scope:highest_future_danger_value > travel_safety }
+			add = 100
+		}
+	}
+}
+
+# Fast and risky
+tct_fast_horses_option = {
+	cost = { gold = 20 }
+
+	travel_modifier = {
+		travel_speed = 30
+		travel_safety = -10
+	}
+
+	ai_will_do = { value = 20 }
+}

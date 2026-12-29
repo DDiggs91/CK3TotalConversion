@@ -1,0 +1,11 @@
+﻿# The game gives everyone these two, once for each point of the skill, and looks them up
+# by name. Without them every travel leader has a speed and safety of 0.
+stewardship_modifier = { character_travel_speed = 1 }
+martial_modifier = { character_travel_safety = 1 }
+
+# A dangerous stretch of road. The list of danger types is fixed in the game's code, but any
+# county modifier can add danger.
+tct_unsafe_road_modifier = {
+	icon = travel_safety_negative
+	travel_danger = 40
+}

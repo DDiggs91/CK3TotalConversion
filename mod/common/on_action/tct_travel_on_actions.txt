@@ -1,0 +1,39 @@
+﻿# One road is unsafe from the start of the game.
+on_game_start = {
+	on_actions = { tct_mark_unsafe_road }
+}
+
+tct_mark_unsafe_road = {
+	effect = {
+		title:c_tct_ridge = { add_county_modifier = tct_unsafe_road_modifier }
+	}
+}
+
+# Runs each time a traveler enters a province. The game works out how dangerous a place is,
+# but nothing happens there unless script makes it happen.
+on_travel_plan_movement = {
+	on_actions = { tct_road_danger }
+}
+
+tct_road_danger = {
+	trigger = {
+		is_ruler = yes
+		is_adult = yes
+		exists = current_travel_plan
+	}
+	random_events = {
+		# Danger above the traveler's safety is the chance of trouble
+		chance_of_no_event = {
+			value = 100
+			subtract = root.current_travel_plan.current_danger_value
+			add = root.current_travel_plan.travel_safety
+			max = 99
+		}
+		100 = tct_travel.1
+	}
+}
+
+# The player closed the travel window without leaving, so let them try again.
+tct_journey_cancelled = {
+	effect = { remove_decision_cooldown = tct_visit_capital_decision }
+}

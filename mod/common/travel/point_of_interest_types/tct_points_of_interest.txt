@@ -1,0 +1,22 @@
+﻿# Places worth seeing. The travel map marks them, and the first visit has an effect.
+tct_poi_capital = {
+	# The game runs this every month, so the marks move when a king moves his capital
+	build_province_list = {
+		every_kingdom = {
+			limit = {
+				exists = holder.capital_province
+				this = holder.primary_title
+			}
+			holder.capital_province = { add_to_list = provinces }
+		}
+	}
+
+	# root is the traveler, scope:province is the place
+	on_visit = {
+		send_interface_toast = {
+			title = tct_poi_capital.visit
+			left_icon = root
+			tct_travel_experience_effect = { AMOUNT = 10 }
+		}
+	}
+}

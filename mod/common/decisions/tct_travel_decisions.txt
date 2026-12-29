@@ -1,0 +1,50 @@
+﻿# Starts a journey to another king's capital and back.
+tct_visit_capital_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	desc = tct_visit_capital_decision_desc
+	selection_tooltip = tct_visit_capital_decision_tooltip
+
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+
+	is_shown = {
+		is_ruler = yes
+		is_landed = yes
+	}
+
+	is_valid_showing_failures_only = {
+		tct_is_available_adult = yes
+		is_at_war = no
+	}
+
+	effect = {
+		# Hidden, because the tooltip would describe a random kingdom
+		hidden_effect = {
+			random_kingdom = {
+				limit = {
+					exists = holder.capital_province
+					holder != root
+					holder.capital_province != root.location
+				}
+				holder.capital_province = { save_scope_as = destination }
+			}
+		}
+		if = {
+			limit = { exists = scope:destination }
+			start_travel_plan = {
+				destination = scope:destination
+				return_trip = yes
+				players_use_planner = yes
+				# Home is the last destination, so this leaves it out
+				on_arrival_destinations = all_but_last
+				on_arrival_event = tct_travel.2
+				on_travel_planner_cancel_on_action = tct_journey_cancelled
+			}
+		}
+	}
+
+	ai_potential = { is_at_war = no }
+	ai_will_do = { base = 25 }
+}

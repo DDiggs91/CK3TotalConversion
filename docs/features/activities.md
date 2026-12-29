@@ -24,6 +24,7 @@ An event that a ruler plans, pays for and invites guests to. The example is a fa
 - `on_end` runs for the host and for each guest, so it checks who `this` is.
 - Hosts and guests each need a default intent, and it must always be allowed.
 - The AI only holds activities whose `ai_will_do` is above 20. That limit is `ACTIVITY_SCORE_THRESHOLD` in vanilla's defines.
+- Guests [travel](travel.md) to the fair by themselves. No script moves them. `can_be_activity_guest` in `common/scripted_rules/tct_rules.txt` keeps out anyone who is already on another journey.
 - The price is halved by a parameter from a [doctrine](religions.md).
 
 ## Make your own

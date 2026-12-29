@@ -1,0 +1,62 @@
+﻿# Leads the journey. The travel window looks this position up by name, so the ID, the
+# icon and the texts are vanilla's.
+travel_leader_court_position = {
+	max_available_positions = 1
+	is_travel_related = yes
+	skill = stewardship
+
+	court_position_asset = {
+		animation = holding_staff
+		background = "gfx/interface/illustrations/event_scenes/ep2_travel_mountains.dds"
+	}
+
+	opinion = { value = 10 }
+
+	# travel_leader_speed and travel_leader_safety come from the game. They add up this
+	# person's character_travel_speed and character_travel_safety modifiers.
+	aptitude = {
+		value = 1
+		add = {
+			value = stewardship
+			desc = court_position_skill_stewardship
+		}
+		add = {
+			value = travel_leader_speed
+			multiply = 2
+			desc = court_position_speed
+		}
+		add = {
+			value = travel_leader_safety
+			multiply = 2
+			desc = court_position_safety
+		}
+		min = 0
+	}
+
+	is_shown = { highest_held_title_tier >= tier_county }
+
+	valid_character = {
+		scope:employee = {
+			is_adult = yes
+			is_ruler = no
+			is_imprisoned = no
+			is_incapable = no
+		}
+	}
+
+	salary = {
+		gold = 0.1
+		round = no
+	}
+	revoke_cost = { prestige = 25 }
+
+	custom_employer_modifier_description = travel_leader_court_position_custom_desc
+
+	ai_position_score = { value = 100 }
+	# Must not depend on whether the person already has the job. Otherwise the AI hires and
+	# fires the same person forever.
+	ai_candidate_score = {
+		value = 100
+		add = scope:employee.stewardship
+	}
+}
