@@ -48,11 +48,20 @@ tct_independence_war = {
 		tct_truce_effect = { RESULT = defeat }
 		tct_break_up_faction_effect = yes
 		scope:defender = {
-			add_prestige = 200
-			# They may have been captured during the war
+			# The war can end because the liege died or lost everything
+			if = {
+				limit = { is_alive = yes }
+				add_prestige = 200
+			}
+			# The leader may have been captured during the war
 			if = {
 				limit = {
-					scope:attacker = { is_imprisoned = no }
+					is_alive = yes
+					is_ruler = yes
+					scope:attacker = {
+						is_alive = yes
+						is_imprisoned = no
+					}
 				}
 				imprison = {
 					target = scope:attacker
