@@ -68,3 +68,11 @@ tct_longrun_city_and_temple_have_their_own_laws = {
 		}
 	}
 }
+
+tct_longrun_places_start_with_size_and_prosperity = {
+	title_target = b_tct_frost_1
+	assert = {
+		title_province = { province_size_level >= 3 }
+		title_province.county = { prosperity_level >= 12 }
+	}
+}

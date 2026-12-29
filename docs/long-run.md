@@ -20,6 +20,8 @@ A world can load without errors and still die out. Rulers have no children, wars
 | **Courts and councils** | Creates wanderers from your templates, and appoints councillors | [Templates](features/guests.md), and new courtiers when a court is too small: `tct_fill_the_court` |
 | **Wars** | Declares them and adds up the score | `ai_will_do` on each way to end a war, or the computer never ends it: [tct_war_interactions.txt](../mod/common/character_interactions/tct_war_interactions.txt) |
 | **Prisoners** | Holds them for ever | Ransom and release [interactions](../mod/common/character_interactions/tct_prison_interactions.txt), and a time limit: `tct_free_old_prisoners` |
+| **Size of places** | Drifts to a target | A starting `province_size` in [history](../mod/history/provinces/tct_provinces.txt), and a target from the land and the [main building](../mod/common/buildings/tct_holding_buildings.txt). Without them every place stays at size 1, with no houses around it on the map |
+| **Prosperity** | Raises taxes and speeds up innovations | A starting level in [history](../mod/history/titles/tct_titles.txt), and steady growth. Ours comes from the castle. Without them it stays at 0 |
 | **County control** | Drifts towards a target | A high enough target. The castle raises it, and [tct_longrun.txt](../mod/common/defines/tct_longrun.txt) speeds up the drift |
 | **Factions** | Vassals join and leave them | The [faction](features/factions.md) and its war |
 | **Innovations** | Cultures discover them over time | Enough of them to last. We have three, and the second era starts in 1100 |
@@ -50,4 +52,5 @@ These are in `mod/tests/tct_longrun_tests.txt`. They test the parts, not 50 year
 - `tct_longrun_baronies_have_holders`: a city and a temple each have a holder
 - `tct_longrun_city_and_temple_have_their_own_laws`: those holders have the right government and succession
 - `tct_longrun_single_ruler_marries`: the marriage fallback finds someone
+- `tct_longrun_places_start_with_size_and_prosperity`: a castle and its county start with both
 - `tct_longrun_court_gets_a_new_courtier`: a new courtier can sit on the council

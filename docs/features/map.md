@@ -17,6 +17,7 @@ The example world is one continent with 36 baronies, 8 sea zones, a lake, a rive
 | `common/landed_titles/` | Which titles own which provinces | Hand |
 | `common/defines/` | The size of the map, and where the camera starts | Hand |
 | `gfx/map/terrain/`, `gfx/map/water/` | Ground textures, and plain colour maps | Script |
+| `gfx/map/surround_map/` | Where the clouds around the map begin | Script |
 | `gfx/map/map_object_data/` | Where buildings and armies stand. Blank files remove vanilla's trees, bridges and other objects. | Script |
 
 "Script" means `tools/map/make_map.py`, which overwrites these files each time it runs.

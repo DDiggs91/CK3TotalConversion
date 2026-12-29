@@ -24,7 +24,7 @@ Changing the size means changing all of these together:
 - `WORLD_EXTENTS_X` and `WORLD_EXTENTS_Z` in `common/defines`: the width and height of `provinces.png`, minus one. Vanilla's map is 9216 x 4608, so they are 9215 and 4607.
 - `gfx/map/terrain/detail_index.tga` and `detail_intensity.tga`, which say which ground textures appear where, and `colormap.dds`.
 - Everything placed on the map in `gfx/map/map_object_data/`: trees, bridges, and the positions of buildings, armies, battles and sieges. These use map coordinates, so vanilla's would land in the wrong places or off the map.
-- The edges of the map: `SURROUND_MAP_INNER_RECT` in `common/defines/graphic`.
+- The clouds around the map: `gfx/map/surround_map/surround_mask.dds`, a picture stretched over the whole map. Vanilla's has the shape of vanilla's world, and hides the edges of any other. White shows clouds, and black shows the map. Its red channel is the clouds' shadow, green the clouds, and blue the edge of the zoomed-out map.
 
 ## How heights are packed
 
@@ -67,4 +67,3 @@ These still show vanilla's continents until they are replaced: `flat_maps/flatma
 ## Still open
 
 - Whether `positions.txt` can be left out, and the smallest map size the game accepts.
-- The dark surround of the map covers a strip along our northern coast. `SURROUND_MAP_INNER_RECT` is the likely cause.

@@ -23,7 +23,12 @@ tct_castle_1 = {
 		monthly_civic_tax = 1
 		# See county_control_level_0 in common/modifiers/tct_basic_modifiers.txt
 		control_baseline_add = 25
+		# The size that the place drifts to. 100 is one level.
+		province_size_baseline_add = 130
 	}
+
+	# Without this, prosperity never grows by itself. It raises taxes and speeds up innovations.
+	county_modifier = { prosperity_growth = 0.05 }
 }
 
 tct_city_1 = {
@@ -46,6 +51,7 @@ tct_city_1 = {
 	province_modifier = {
 		building_slots_for_host_district = 1
 		monthly_urban_tax = 1
+		province_size_baseline_add = 150
 	}
 }
 
@@ -69,6 +75,7 @@ tct_temple_1 = {
 	province_modifier = {
 		building_slots_for_host_district = 1
 		monthly_religious_tax = 0.6
+		province_size_baseline_add = 50
 	}
 }
 

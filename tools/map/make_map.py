@@ -57,6 +57,7 @@ SEA_LEVEL = 65535 * 3 // 50
 SHORE, SHALLOWS = SEA_LEVEL + 300, SEA_LEVEL - 500  # Nothing in between, so the coast is clear
 ROUGHNESS = {"mountains": 14000, "hills": 5000, "desert": 1500, "forest": 1500}
 RIDGE_HEIGHT = 24000
+CLOUD_EDGE = 40  # How far the clouds around the map reach into it, in pixels
 
 # Ground textures for each terrain, by their id in vanilla's gfx/map/terrain/materials.settings.
 GROUND = {
@@ -332,6 +333,16 @@ def write_graphics(gfx: Path, provinces, terrains, land, lake, ridge, height) ->
     shade = np.where((land & ~lake)[..., None], (150, 141, 118), (120, 124, 112))
     flat = np.dstack([shade, np.full((HEIGHT, WIDTH), 255)])
     dds(terrain_folder / "flat_maps/flatmap.dds", flat, "DXT1")
+
+    # Where the clouds around the map show: white at the edge of the map, black over it.
+    # Vanilla's mask has the shape of vanilla's world, and would hide our northern coast.
+    x, z = np.meshgrid(np.arange(WIDTH // 2) * 2, np.arange(HEIGHT // 2) * 2)
+    to_edge = np.minimum.reduce([x, WIDTH - 2 - x, z, HEIGHT - 2 - z])
+    cloud = np.clip(1 - to_edge / CLOUD_EDGE, 0, 1)
+    cloud = 255 * cloud * cloud * (3 - 2 * cloud)  # a soft edge
+    # Red is the clouds' shadow, green the clouds, and blue the edge of the zoomed-out map.
+    (gfx / "surround_map").mkdir(exist_ok=True)
+    dds(gfx / "surround_map/surround_mask.dds", np.dstack([cloud * 0.6, cloud, cloud, np.full_like(cloud, 255)]), "DXT1")
 
 
 def write_terrain_pictures(folder: Path) -> None:

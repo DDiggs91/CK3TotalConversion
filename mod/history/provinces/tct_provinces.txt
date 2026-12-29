@@ -1,4 +1,6 @@
 ﻿# Culture and faith are set on each county's capital barony, which is its first.
+# province_size is how big the place is when the game starts, from 0 to 10. It then drifts
+# to a size set by the land (common/terrain_types) and the main building (common/buildings).
 # Frost
 1 = {
 	culture = tct_northern
@@ -7,6 +9,7 @@
 
 	# Start with our example district and a building in it
 	990.1.1 = {
+		province_size = 3
 		districts = {
 			district = {
 				type = tct_craft_district
@@ -18,9 +21,11 @@
 }
 2 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 3 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Pine
@@ -28,12 +33,15 @@
 	culture = tct_northern
 	faith = tct_sun_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 5 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 6 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Harbour
@@ -41,12 +49,15 @@
 	culture = tct_northern
 	faith = tct_sun_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 8 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 9 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Ridge
@@ -54,12 +65,15 @@
 	culture = tct_northern
 	faith = tct_sun_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 11 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 12 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Marsh
@@ -67,12 +81,15 @@
 	culture = tct_southern
 	faith = tct_sun_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 14 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 15 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Field
@@ -80,12 +97,15 @@
 	culture = tct_southern
 	faith = tct_sun_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 17 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 18 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # River
@@ -93,12 +113,15 @@
 	culture = tct_southern
 	faith = tct_sun_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 20 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 21 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Vale
@@ -106,12 +129,15 @@
 	culture = tct_southern
 	faith = tct_sun_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 23 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 24 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Lake
@@ -119,12 +145,15 @@
 	culture = tct_eastern
 	faith = tct_moon_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 26 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 27 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Steppe
@@ -132,12 +161,15 @@
 	culture = tct_eastern
 	faith = tct_moon_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 29 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 30 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Dune
@@ -145,12 +177,15 @@
 	culture = tct_eastern
 	faith = tct_moon_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 32 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 33 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }
 
 # Coast
@@ -158,10 +193,13 @@
 	culture = tct_eastern
 	faith = tct_moon_faith
 	holding = castle_holding
+	990.1.1 = { province_size = 3 }
 }
 35 = {
 	holding = city_holding
+	990.1.1 = { province_size = 3 }
 }
 36 = {
 	holding = church_holding
+	990.1.1 = { province_size = 2 }
 }

@@ -17,7 +17,7 @@ What each kind of land does to travel, battles, people and food. The example has
 
 - **The game finds a terrain's icon and picture by its ID.** That is why the ordinary kinds keep vanilla's IDs, and why a new kind needs two pictures.
 - **Each terrain makes its own modifiers,** such as `tct_moor_advantage`. They need a format and a text.
-- `province_size_baseline_add` adds to the population a province has room for. In our world the current population still shows as 0, and we have not found out why.
+- `province_size_baseline_add` is part of the size that a place drifts to. 100 is one level. See [Keeping a world going](../long-run.md).
 - The ground you see on the map is separate. `GROUND` in `tools/map/make_map.py` picks a texture for each terrain.
 
 ## Make your own

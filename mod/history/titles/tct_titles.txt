@@ -1,5 +1,6 @@
 ﻿# Who holds what at the start of the game. The empire has no holder, so it does not
 # exist until someone forms it.
+# Prosperity starts at 0 unless history raises it. Ours start at 12, like a middling county in vanilla.
 k_tct_north = {
 	990.1.1 = {
 		holder = tct0001
@@ -8,11 +9,17 @@ k_tct_north = {
 }
 
 c_tct_frost = {
-	990.1.1 = { holder = tct0001 }
+	990.1.1 = {
+		holder = tct0001
+		change_prosperity_level = 12
+	}
 }
 
 c_tct_pine = {
-	990.1.1 = { holder = tct0001 }
+	990.1.1 = {
+		holder = tct0001
+		change_prosperity_level = 12
+	}
 }
 
 c_tct_harbour = {
@@ -20,6 +27,7 @@ c_tct_harbour = {
 		holder = tct0004
 		liege = k_tct_north
 		government = tct_council_government
+		change_prosperity_level = 12
 	}
 }
 
@@ -28,6 +36,7 @@ c_tct_ridge = {
 		holder = tct0005
 		liege = k_tct_north
 		government = tct_council_government
+		change_prosperity_level = 12
 	}
 }
 
@@ -39,11 +48,17 @@ k_tct_south = {
 }
 
 c_tct_marsh = {
-	990.1.1 = { holder = tct0006 }
+	990.1.1 = {
+		holder = tct0006
+		change_prosperity_level = 12
+	}
 }
 
 c_tct_field = {
-	990.1.1 = { holder = tct0006 }
+	990.1.1 = {
+		holder = tct0006
+		change_prosperity_level = 12
+	}
 }
 
 c_tct_river = {
@@ -51,6 +66,7 @@ c_tct_river = {
 		holder = tct0009
 		liege = k_tct_south
 		government = tct_council_government
+		change_prosperity_level = 12
 	}
 }
 
@@ -59,6 +75,7 @@ c_tct_vale = {
 		holder = tct0010
 		liege = k_tct_south
 		government = tct_council_government
+		change_prosperity_level = 12
 	}
 }
 
@@ -70,11 +87,17 @@ k_tct_east = {
 }
 
 c_tct_lake = {
-	990.1.1 = { holder = tct0011 }
+	990.1.1 = {
+		holder = tct0011
+		change_prosperity_level = 12
+	}
 }
 
 c_tct_steppe = {
-	990.1.1 = { holder = tct0011 }
+	990.1.1 = {
+		holder = tct0011
+		change_prosperity_level = 12
+	}
 }
 
 c_tct_dune = {
@@ -82,6 +105,7 @@ c_tct_dune = {
 		holder = tct0014
 		liege = k_tct_east
 		government = tct_council_government
+		change_prosperity_level = 12
 	}
 }
 
@@ -90,5 +114,6 @@ c_tct_coast = {
 		holder = tct0015
 		liege = k_tct_east
 		government = tct_council_government
+		change_prosperity_level = 12
 	}
 }
