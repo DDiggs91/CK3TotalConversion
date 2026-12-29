@@ -26,7 +26,7 @@ No realm starts with this government. Take the decision "Example: Become a Nomad
 - `domicile_type` in the government names the yurt. `herd = yes` in the yurt is what stores the herd. Without a yurt there is no herd.
 - `uses_county_fertility` makes land feed the herd. The starting fertility is `county_fertility` in each [terrain type](terrain.md), and `tct_nomad_1` makes it grow.
 - **The herd is a currency.** `herd` works in any cost, as in `tct_sell_animals_decision` and `tct_yurt_herders`. In an effect, use `domicile = { change_herd = 100 }`.
-- Each nomad has a nomad title, which stands for the people and not for land. `tct_stopped_being_nomad` destroys it when its holder changes government.
+- Each nomad has a nomad title, which stands for the people and not for land. `tct_stopped_being_nomad` destroys it a day after its holder changes government.
 - Nomads have their own [succession law](laws.md), `single_heir_succession_kurultai_law` in `common/laws/tct_nomad_laws.txt`. The game's code looks it up by that name. `required_heir_government_types` in the holding limits who can inherit a camp, and `use_as_base_on_landed` gives an heir without land the same government.
 - Only the ruler changes. Vassals stay settled, and so do counties that a nomad conquers later.
 - A nomad can't become an adventurer by decision, and has to settle down first. A player who loses all land still gets a camp, as described in [Landless adventurers](landless.md).
@@ -46,7 +46,11 @@ The yurt's pictures, icons and sounds are vanilla's too.
 
 ## Known problem
 
-**Long games can crash when a nomad ruler dies.** One realm that started as nomads ran for 244 years without a crash. With all three realms as nomads, three runs out of three crashed after 31 to 124 years, at the moment a nomad ruler died. We have not found out why yet.
+**Long games can crash when a nomad ruler dies.** With all three realms as nomads, two of our seven latest runs crashed, after 23 and 36 years. The other five ran for over 200 years. It is always at the same address in the game's code, in the moment the heir takes over.
+
+Before that, all six comparable runs crashed. What helped was making the scripts in `tct_nomad_on_actions.txt` wait a day before they change a title. We have not found the rest of the cause. One lead: a single run without `required_heir_government_types` in `nomad_holding` did not crash.
+
+The game also still logs "unhandled succession order [invalid]" at some of these deaths.
 
 ## What we left out
 
