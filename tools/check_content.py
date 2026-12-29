@@ -8,6 +8,25 @@ from pathlib import Path
 from trim_vanilla import Node, parse
 
 
+# The game's windows show how these are worked out, by calling GetScriptValueBreakdown.
+# The game crashes when one of them is a plain number.
+SHOWN_VALUES = {
+    "appointment_investment_cap",
+    "appointment_title_value",
+    "child_examination_success_chance_value",
+    "debate_outcome_value",
+    "disciples_limit_value",
+    "hunt_success_chance_value",
+    "inspection_success_chance_value",
+    "pam_papal_pious_priority_value",
+    "pam_papal_populist_priority_value",
+    "pam_papal_powerful_priority_value",
+    "situation_ghibelline_group_score",
+    "situation_guelph_ghibelline_score_total",
+    "situation_guelph_group_score",
+}
+
+
 def children(node: Node, key: str) -> list[Node]:
     return [n for n in node.block() or [] if n.key == key]
 
@@ -26,8 +45,8 @@ class Content:
         self.mod = mod
         self.problems: list[str] = []
 
-    def load(self, folder: str) -> list[tuple[str, Node]]:
-        """Every `name = { ... }` in a folder, in the order the game reads them."""
+    def load(self, folder: str, plain: bool = False) -> list[tuple[str, Node]]:
+        """Every `name = { ... }` in a folder, in the order the game reads them. Or every `name = word`, if plain."""
         found = []
         for path in sorted((self.mod / folder).rglob("*.txt")):
             rel = path.relative_to(self.mod).as_posix()
@@ -36,7 +55,7 @@ class Content:
             except (ValueError, IndexError):
                 self.problems.append(f"{rel}: could not be read. Look for a missing or extra brace.")
                 continue
-            found += [(rel, node) for node in nodes if node.key and node.block() is not None]
+            found += [(rel, node) for node in nodes if node.key and (node.block() is None) == plain]
         return found
 
     def check_buildings(self) -> None:
@@ -86,10 +105,19 @@ class Content:
             if node.key not in listed:
                 self.problems.append(f"{rel}: add {node.key} to GOVERNMENT_TYPES in common/defines/")
 
+    def check_shown_values(self) -> None:
+        """A window that shows the parts of a plain number crashes the game."""
+        for rel, node in self.load("common/script_values", plain=True):
+            if node.key in SHOWN_VALUES:
+                self.problems.append(
+                    f"{rel}: write {node.key} = {{ value = {node.value} }}. The game crashes when a window shows a plain number"
+                )
+
 
 def check_content(mod: Path) -> list[str]:
     content = Content(mod)
     content.check_buildings()
     content.check_eras()
     content.check_governments()
+    content.check_shown_values()
     return content.problems

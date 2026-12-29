@@ -2,6 +2,7 @@
 tct_activity_fair = {
 	# --- Who can host it, where and how often
 	is_shown = {
+		is_landed = yes
 		highest_held_title_tier >= tier_county
 	}
 	can_start_showing_failures_only = {
