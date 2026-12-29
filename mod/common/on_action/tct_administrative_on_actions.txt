@@ -3,29 +3,68 @@
 
 # root gained a title
 on_title_gain = {
-	on_actions = { tct_governor_founds_family }
+	on_actions = { tct_check_family_tomorrow }
 }
 # root has a new liege, or became independent
 on_vassal_change = {
 	on_actions = {
-		tct_governor_founds_family
+		tct_check_family_tomorrow
 		tct_leaves_administration
 	}
 }
-# Catches anything the two above missed
+# root changed government. An heir gets this one a moment after the title.
+on_government_change = {
+	on_actions = { tct_check_family_tomorrow }
+}
+# Catches anything the ones above missed
 yearly_playable_pulse = {
 	on_actions = {
-		tct_governor_founds_family
+		tct_family_check
 		tct_leaves_administration
 	}
 }
 
-# A new governor's family gets its title and estate, unless it has them already.
+# When a ruler dies, the realm and the family title can go to different people, one after
+# the other. By the next day, both have their new owners.
+tct_check_family_tomorrow = {
+	trigger = { government_has_mechanic = administrative }
+	effect = {
+		trigger_event = {
+			on_action = tct_family_check
+			days = 1
+		}
+	}
+}
+tct_family_check = {
+	on_actions = {
+		tct_family_finds_liege
+		tct_governor_founds_family
+	}
+}
+
+# A family without land must serve the ruler at the top directly, and have no vassals of
+# its own. Some deaths leave it otherwise: a king's family title can go to a relative who
+# serves nobody. The game crashes months later if this is not put right.
+tct_family_finds_liege = {
+	trigger = {
+		government_has_mechanic = administrative
+		is_landed = no
+		any_held_title = { is_noble_family_title = yes }
+	}
+	effect = { tct_put_family_under_top_liege_effect = yes }
+}
+
+# A new governor's family gets its title and estate, unless it has them already. So does
+# the ruler at the top. The game crashes within months if that ruler has no family title.
 tct_governor_founds_family = {
 	trigger = {
-		tct_is_governor = yes
+		government_has_mechanic = administrative
 		is_landed = yes
 		highest_held_title_tier >= tier_county
+		trigger_if = {
+			limit = { is_independent_ruler = yes }
+			highest_held_title_tier >= tier_duchy
+		}
 	}
 	effect = { tct_found_noble_family_effect = yes }
 }
