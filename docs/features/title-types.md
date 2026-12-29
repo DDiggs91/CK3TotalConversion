@@ -2,7 +2,7 @@
 
 What titles of the same kind have in common: whether they own land, how they are inherited, and what their holder is called. The example is a guild, which a ruler can found and pass on.
 
-**Status: written and passes the file checks. Not run in the game yet.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

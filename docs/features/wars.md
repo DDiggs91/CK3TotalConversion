@@ -20,7 +20,7 @@ A casus belli is a reason for war. It says who can be attacked, for what, and wh
 
 - `target_titles` and `target_title_tier` decide what can be fought over.
 - `on_victory` hands over the land. The other results only change prestige.
-- **War stances** tell the computer what its armies go for first. Vanilla's seven stay, because the game's code uses them by name, and ours is added to them. No scripted test covers ours, and it has not been run in the game yet.
+- **War stances** tell the computer what its armies go for first. Vanilla's seven stay, because the game's code uses them by name, and ours is added to them. Ours loads in the game, but no test shows the computer choosing it.
 - The game reports an error if any of the four `_desc` fields is missing.
 - The interactions use vanilla's IDs. `special_interaction` links each one to the game's own war rules, and `interface` picks its window.
 

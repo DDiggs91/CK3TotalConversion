@@ -2,7 +2,7 @@
 
 A hook is power over someone who owes you, or fears you. In the example, a good visit can earn you a favour, and an interaction turns it into gold.
 
-**Status: written and passes the file checks. Not run in the game yet.**
+**Status: works in the game (1.21.2). It loads, and its tests passed there.**
 
 ## Files
 

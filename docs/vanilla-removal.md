@@ -102,7 +102,7 @@ Some rules are easy to break when writing your own version:
 - **Script and interface files we keep:** none use them.
 - **Our own files:** none used them.
 - **Texts:** a few English texts have names like `custom.every_held_county`. They are only labels, and do not need the list.
-- **The game's code:** the files don't mark any as needed. Only a run in the game can prove it, and that has not been done yet.
+- **The game's code:** the files don't mark any as needed. The game loads and runs for over 200 years without them, and reports nothing missing.
 
 So we dropped all seven. Our own example is `tct_landed_vassal`, which the fair uses to decide whom to invite.
 

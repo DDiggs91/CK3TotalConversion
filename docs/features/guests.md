@@ -19,7 +19,7 @@ People who have no land move between courts. They live in a pool of characters a
 ## How it fits together
 
 - **The game only announces that someone is leaving.** Our `on_courtier_ready_to_move_to_pool` and `on_guest_ready_to_move_to_pool` do the moving. Without them, nobody would ever leave.
-- Just before that, the game asks `common/guest_system` for a place. In our rules, courtiers go home to the ruler who leads their culture, and guests travel on to a realm next to their host's. If there is no such place, `tct_any_court_as_destination_effect` picks the capital of an independent ruler. These rules are new, and have not been run in the game yet.
+- Just before that, the game asks `common/guest_system` for a place. In our rules, courtiers go home to the ruler who leads their culture, and guests travel on to a realm next to their host's. If there is no such place, `tct_any_court_as_destination_effect` picks the capital of an independent ruler. The world runs with these rules, but no test checks where people end up.
 - Both keys in `tct_guest_system.txt` are required, and the game uses no others.
 - The keys in the `tct_guests.txt` and `tct_selectors.txt` files are vanilla's, because the game's code looks them up.
 
