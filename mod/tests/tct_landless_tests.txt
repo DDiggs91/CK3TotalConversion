@@ -84,25 +84,26 @@ tct_landless_contract_can_fail = {
 	}
 }
 
-# Gives up the county, then gets it back from the liege.
+# Uses the adventurer from tct_landless_choice_makes_an_adventurer, who gets the county back.
 tct_landless_adventurer_can_settle = {
-	character_target = tct0015
+	character_target = tct0010
 	target = {
 		flag = liege
-		character_target = tct0011
+		character_target = tct0006
 	}
+	assert = { has_government = landless_adventurer_government }
 	effect = {
-		tct_choose_adventure_effect = yes
 		tct_settle_effect = {
 			ADVENTURER = root
 			LIEGE = scope:liege
-			COUNTY = title:c_tct_coast
+			COUNTY = title:c_tct_vale
 		}
 	}
 	expect = {
-		has_title = title:c_tct_coast
+		has_title = title:c_tct_vale
 		is_vassal_of = scope:liege
 		has_government = tct_council_government
+		has_realm_law = tct_eldest_child_law
 		NOT = { any_held_title = { has_variable = tct_is_camp } }
 	}
 }

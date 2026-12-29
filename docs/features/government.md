@@ -21,6 +21,11 @@ How a ruler governs. The example is close to feudalism, with more vassals, less 
 - Legitimacy is off, because the content behind it was cleared.
 - Our flag `tct_government_has_builder` unlocks the [council position](council-positions.md).
 
+## Other governments
+
+- [Landless adventurers](landless.md) lead a camp and own no land.
+- [Administrative realms](administrative.md) appoint governors.
+
 ## Make your own
 
 1. Copy the government and choose its rules and flags. `vanilla/game/common/governments/_governments.info` lists them.
@@ -33,7 +38,7 @@ How a ruler governs. The example is close to feudalism, with more vassals, less 
 
 ## Stubs
 
-- `common/governments/tct_code_needs.txt` holds eight small governments that the game's code looks up by name. Holders of temples get `theocracy_government`. Nobody can have the others.
+- `common/governments/tct_code_needs.txt` holds seven small governments that the game's code looks up by name. Holders of temples get `theocracy_government`. Nobody can have the others.
 - `common/governments/tct_city_government.txt` holds `republic_government`, for holders of cities.
 
 ## Test

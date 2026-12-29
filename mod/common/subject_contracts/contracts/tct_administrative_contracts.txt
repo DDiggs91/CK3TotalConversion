@@ -1,0 +1,46 @@
+﻿# What every governor owes. It has one level, so there is nothing to choose.
+tct_governor_dues = {
+	display_mode = hidden
+	obligation_levels = {
+		tct_governor_dues_normal = {
+			default = yes
+			tax = 0.3
+			levies = 0.3
+		}
+	}
+}
+
+# What a governor's province is for. The game's code looks this contract up by name.
+administrative_themes = {
+	display_mode = radiobutton
+	is_shown = {
+		scope:subject.primary_title.tier >= tier_county
+	}
+	obligation_levels = {
+		tct_province_balanced = {
+			default = yes
+			position = { 0 0 }
+			icon = "gfx/interface/icons/theme_administration_types/icon_balanced_administration.dds"
+			gui_tags = { byzantine_purple }
+			color = { 0.7 0.7 0.7 1.0 }
+			score = 0
+			ai_liege_desire = 1
+			ai_subject_desire = 0
+			enable_title_maa = no
+			flag = tct_province_balanced
+		}
+		tct_province_trade = {
+			position = { 1 0 }
+			icon = "gfx/interface/icons/theme_administration_types/icon_civilian_administration.dds"
+			gui_tags = { byzantine_purple }
+			color = { 0.2 0.2 0.7 1.0 }
+			score = 0
+			tax_factor = 0.5
+			levies_factor = -0.5
+			ai_liege_desire = 0
+			ai_subject_desire = 0
+			enable_title_maa = no
+			flag = tct_province_trade
+		}
+	}
+}

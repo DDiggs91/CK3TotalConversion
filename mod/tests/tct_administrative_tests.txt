@@ -1,0 +1,102 @@
+﻿# Tests for the administrative government. They change the eastern kingdom for good, and
+# run in this order: the later ones need the first. Use a new game each time.
+
+# The decision itself cannot be run from a test, so this runs its effect.
+tct_administrative_realm_changes_together = {
+	character_target = tct0011
+	target = {
+		flag = governor
+		character_target = tct0014
+	}
+	assert = {
+		has_government = tct_council_government
+		scope:governor = { has_government = tct_council_government }
+	}
+	effect = { tct_adopt_administration_effect = yes }
+	expect = {
+		has_government = tct_administrative_government
+		government_has_mechanic = administrative
+	}
+	expect = {
+		scope:governor = {
+			has_government = tct_administrative_government
+			liege = root
+		}
+	}
+}
+
+# A king's title is inherited, a governor's office is not.
+tct_administrative_only_governors_are_appointed = {
+	character_target = tct0011
+	target = {
+		flag = governor
+		character_target = tct0014
+	}
+	expect = { has_realm_law = tct_eldest_child_law }
+	expect = {
+		scope:governor = { has_realm_law = tct_appointment_law }
+		title:c_tct_dune = { has_order_of_succession = appointment }
+	}
+}
+
+tct_administrative_families_have_title_and_estate = {
+	character_target = tct0014
+	expect = {
+		any_held_title = {
+			is_noble_family_title = yes
+			has_title_law = noble_family_succession_law
+		}
+	}
+	expect = {
+		domicile ?= { is_domicile_type = tct_estate }
+	}
+}
+
+tct_administrative_governor_has_our_contract = {
+	character_target = tct0014
+	expect = { vassal_contract_has_flag = tct_province_balanced }
+}
+
+tct_administrative_influence_is_gained_and_spent = {
+	character_target = tct0014
+	effect = { change_influence = 200 }
+	expect = { influence >= 200 }
+	effect = { change_influence = -50 }
+	expect = { influence >= 150 }
+}
+
+# This repeats what the interaction does when it is sent.
+tct_administrative_support_raises_score = {
+	title_target = c_tct_dune
+	target = {
+		flag = investor
+		character_target = tct0015
+	}
+	target = {
+		flag = candidate
+		character_target = tct0015
+	}
+	effect = {
+		change_appointment_investment = {
+			target = scope:candidate
+			investor = scope:investor
+			value = tct_support_score
+		}
+	}
+	expect = {
+		scope:investor = {
+			succession_appointment_score_invested = {
+				title = root
+				candidate = scope:candidate
+				value >= tct_support_score
+			}
+		}
+	}
+}
+
+# Another king still has the old government, and can choose to change.
+tct_administrative_decision_is_available = {
+	character_target = tct0006
+	effect = { add_prestige = 2000 }
+	expect = { can_execute_decision = tct_adopt_administration_decision }
+}

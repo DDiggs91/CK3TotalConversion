@@ -12,7 +12,6 @@ rite_creation_cost_mult = 1
 # These belong to rules the template leaves out, or only appear in vanilla texts
 accolade_prowess_requirement_value = 0
 accolade_squires_quality_value = 0
-appointment_investment_cap = 0
 appointment_title_value = 0
 artifact_ai_will_equip_score = 0
 artifact_ai_will_reforge_score = 0

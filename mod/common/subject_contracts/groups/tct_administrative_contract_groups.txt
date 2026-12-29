@@ -1,0 +1,8 @@
+﻿tct_governor = {
+	admin_province_contract = administrative_themes
+	contracts = {
+		tct_governor_dues
+		administrative_themes
+	}
+	modify_contract_layout = admin
+}

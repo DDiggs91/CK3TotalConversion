@@ -1,0 +1,23 @@
+﻿# The game builds the first building of a main slot by itself. This is how a family
+# earns influence.
+tct_estate_house = {
+	slot_type = main
+	internal_slots = 0
+	construction_time = 365
+	allowed_domicile_types = { tct_estate }
+
+	cost = { gold = 100 }
+
+	character_modifier = {
+		domicile_monthly_influence_add = 2
+	}
+
+	ai_value = { value = 100 }
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+		texture = "gfx/interface/window_domiciles/estate_building_villa_western.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_western_mask.png"
+		soundeffect = "event:/DLC/EP3/SFX/UI/domicile_buildings/ep3_ui_domicile_buildings_estate_main_building"
+	}
+}

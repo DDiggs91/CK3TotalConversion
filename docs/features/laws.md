@@ -24,7 +24,7 @@ Laws are rules a ruler sets for the whole realm. Contracts set what each vassal 
 
 ## Make your own
 
-1. Copy a law, give it its own `index`, and put it in a group.
+1. Copy a law, give it its own `index`, and put it in a group. The laws in `tct_baron_laws.txt`, `tct_landless_laws.txt` and `tct_administrative_laws.txt` use some numbers already.
 2. Set `can_have` for who may use it, and `pass_cost` for what it costs.
 3. Add its name, and `<id>_effects` for the description.
 

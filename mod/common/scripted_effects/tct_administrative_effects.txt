@@ -1,0 +1,50 @@
+﻿# Used on an independent ruler. They and their vassals change government together. A
+# vassal with another government would stay as they are, under a different contract.
+tct_adopt_administration_effect = {
+	tct_become_administrative_effect = yes
+	every_vassal_or_below = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			has_government = tct_council_government
+		}
+		tct_become_administrative_effect = yes
+		# The game would do this by itself, but only within a month
+		add_realm_law_skip_effects = tct_appointment_law
+	}
+}
+
+tct_become_administrative_effect = {
+	change_government = tct_administrative_government
+	tct_found_noble_family_effect = yes
+}
+
+# Only the head of a house can hold its family title, and each house has one. If
+# another ruler is the head, the family title is theirs to get.
+tct_found_noble_family_effect = {
+	if = {
+		limit = {
+			exists = house
+			house.house_head ?= { is_ruler = no }
+		}
+		house = { set_house_head = prev }
+	}
+	if = {
+		limit = {
+			this = house.house_head
+			NOT = {
+				any_held_title = { is_noble_family_title = yes }
+			}
+		}
+		# This also gives them the estate, which the government names
+		give_noble_family_title = {
+			name = tct_noble_family_name
+			tier = county
+			article = DEFAULT_TITLE_NAME_ARTICLE
+			government = tct_administrative_government
+			save_scope_as = new_title
+		}
+		scope:new_title ?= { set_coa = prev.house }
+		# Enough to support a candidate twice
+		change_influence = 100
+	}
+}

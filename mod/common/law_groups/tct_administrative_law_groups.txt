@@ -1,0 +1,4 @@
+﻿# Laws of a single title, not of a ruler. Nobody can have one as a realm law.
+title_succession_laws = {
+	can_have_group = { always = no }
+}

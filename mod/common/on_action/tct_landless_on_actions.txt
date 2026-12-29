@@ -29,6 +29,10 @@ tct_lost_all_land = {
 		}
 		NOT = { government_has_flag = government_is_landless_adventurer }
 		NOT = { has_character_flag = tct_giving_up_land }
+		# A noble family in an administrative realm goes on without an office
+		NOT = {
+			any_held_title = { is_noble_family_title = yes }
+		}
 	}
 	effect = {
 		# A player gets the camp right away and chooses in the event. Waiting for the
@@ -68,12 +72,16 @@ tct_adventurer_settles = {
 		tct_end_camp_effect = yes
 		if = {
 			limit = {
-				NOT = { has_government = tct_council_government }
+				NOR = {
+					has_government = tct_council_government
+					has_government = tct_administrative_government
+				}
 			}
 			change_government = tct_council_government
 		}
 		if = {
 			limit = {
+				tct_can_choose_succession = yes
 				NOT = { has_realm_law = tct_eldest_child_law }
 			}
 			add_realm_law = tct_eldest_child_law

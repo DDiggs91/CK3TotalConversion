@@ -34,7 +34,7 @@ A ruler without land leads a travelling camp instead of a realm. The example let
 - `complete_task_contract` ends a contract with one of the names in its `task_contract_reward`. Ours are `success` and `failure`.
 - Moving uses up provisions. A camp that arrives with none gets `tct_hungry_camp_modifier`.
 - An adventurer who gains land in any way goes back to `tct_council_government`. `tct_adventurer_settles` does this.
-- The other succession laws exclude adventurers with `can_have`, and `tct_camp_law` allows nobody else. See [Laws](laws.md).
+- `tct_can_choose_succession` closes the normal succession laws to adventurers, and `tct_camp_law` allows nobody else. See [Laws](laws.md).
 
 ## Make your own
 
@@ -58,6 +58,6 @@ These are in `mod/tests/tct_landless_tests.txt`.
 - `tct_landless_choice_makes_an_adventurer`: doing so gives the land away, and gives a camp with provisions
 - `tct_landless_contract_can_succeed`: good work is paid, and pleases the employer
 - `tct_landless_contract_can_fail`: bad work annoys the employer
-- `tct_landless_adventurer_can_settle`: getting a county ends the camp and restores the normal government
+- `tct_landless_adventurer_can_settle`: the same person gets the county back, which ends the camp and restores the normal government
 
 A test cannot wait for the camp to travel. Moving it, the hungry camp, the camp window, buying land and playing on after losing your land all need a check in the game.
