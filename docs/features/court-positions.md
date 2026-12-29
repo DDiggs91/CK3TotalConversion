@@ -2,7 +2,7 @@
 
 Paid jobs for people at court. The example has two: a storyteller for rulers with a royal court, who can also be given a task, and a gardener for any count or higher.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: loads, and its tests passed in the game (1.21.2).**
 
 ## Files
 

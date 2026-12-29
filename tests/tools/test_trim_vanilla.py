@@ -66,6 +66,9 @@ class TrimTest(unittest.TestCase):
     def test_art_named_like_missing_content_stays(self):
         self.check("a = { animation = gone_trait 100 = b }", "a = { animation = gone_trait 100 = b }")
 
+    def test_keeps_the_last_background_when_none_can_apply(self):
+        self.check("a = { background = { trigger = { gone_trigger = yes } r = 1 } }", "a = { background = { r = 1 } }")
+
     def test_list_of_traits(self):
         self.check("a = { traits = { gone_trait our_trait } x = 1 }", "a = { traits = { our_trait } x = 1 }")
         self.check("a = { b = { traits = { gone_trait } x = 1 } }", "a = {}")

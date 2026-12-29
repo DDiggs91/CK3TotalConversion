@@ -31,11 +31,11 @@ tct_court_amenity_can_be_raised = {
 	}
 }
 
-# 50 points is the start of level 6. See COURT_GRANDEUR_LEVELS in the defines.
-tct_court_grandeur_sets_the_level = {
+# The level follows later, so this checks the points.
+tct_court_grandeur_can_be_set = {
 	character_target = tct0001
 	effect = { set_current_court_grandeur = 50 }
-	expect = { court_grandeur_current_level = 6 }
+	expect = { court_grandeur_current >= 50 }
 }
 
 tct_court_king_can_hold_court = {

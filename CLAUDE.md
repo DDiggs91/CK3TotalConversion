@@ -4,7 +4,7 @@ This repo is a template for total conversion mods for Crusader Kings III. Its re
 
 **Read first:** [PLAN.md](PLAN.md) for scope, decisions and the current phase, then [docs/conventions.md](docs/conventions.md).
 
-**Current phase:** end of iteration 1. The mod loads and runs in 1.21.2, and its scripted tests pass. It also runs unattended for over 200 years. Still to do: the errors that vanilla's leftover art scripts log. [docs/vanilla-removal.md](docs/vanilla-removal.md) lists what the game needs or crashes without.
+**Current phase:** iteration 2. The mod loads and runs in 1.21.2, and its scripted tests pass. It also runs unattended for over 200 years. Iteration 2 has started: travel and the royal court are in. After adding content that art should react to, run `python3 tools/trim_vanilla.py`. [docs/vanilla-removal.md](docs/vanilla-removal.md) lists what the game needs or crashes without.
 
 ## Looking things up
 

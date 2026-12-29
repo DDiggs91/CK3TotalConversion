@@ -55,3 +55,7 @@ gfx/portraits/portrait_modifiers/06_headgear_special.txt
 gfx/portraits/portrait_modifiers/06_makeup.txt
 gfx/portraits/portrait_modifiers/99_special.txt
 gfx/portraits/trait_portrait_modifiers/00_trait_modifiers.txt
+gfx/court_scene/character_roles/00_event_roles.txt
+gfx/map/flat_map_styles/flat_map_styles.txt
+gfx/map/table_styles/table_styles.txt
+common/playable_difficulty_infos/00_playable_difficulty_infos.txt

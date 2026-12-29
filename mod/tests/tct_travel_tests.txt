@@ -39,7 +39,13 @@ tct_travel_journey_starts_with_an_option = {
 			return_trip = yes
 			players_use_planner = no
 		}
-		current_travel_plan ?= { add_travel_option = tct_guards_option }
+		# The AI may have picked it already
+		current_travel_plan ?= {
+			if = {
+				limit = { NOT = { has_travel_option = tct_guards_option } }
+				add_travel_option = tct_guards_option
+			}
+		}
 	}
 	expect = {
 		is_travelling = yes

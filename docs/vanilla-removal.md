@@ -70,7 +70,13 @@ With all of `common` except its settings removed, the interface files have about
 
 **If the game does not start,** `python3 tools/find_folder.py` finds the folder it needs by trying again through the [bridge](../bridge/README.md). To keep folders by hand for one run, use `python3 tools/clear_vanilla.py --keep common/traits common/laws`, and run it again without `--keep` afterwards.
 
-With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. The game itself logs about 19,000 errors while loading. None names our files. Nearly all come from vanilla's scripts for portraits, coats of arms, illustrations and event backgrounds, which mention cultures, faiths and governments that are gone. The world still loads, and people still have clothes and faces.
+With everything cleared, ck3-tiger finds no problems in our files. Vanilla's own leftover files still have about 44,000 broken references, mostly in texts and art. The game itself logs about 1,100 errors while loading, down from 19,000 before we [trimmed the art scripts](#vanillas-art-scripts). None names our files. What is left:
+
+- About 500 are vanilla's English texts mentioning traits, activities and other things that are gone.
+- About 130 are army models for cultures we don't have.
+- About 100 are names the game's code looks up for systems we left out.
+- About 50 are vanilla's raid rules, which we kept as they are.
+- The rest are mostly small gaps in vanilla's own files.
 
 **Vanilla's history and landed titles must go together with the map.** With only the map replaced, the game crashes, because vanilla's history names titles that no longer exist.
 

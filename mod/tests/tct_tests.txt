@@ -134,7 +134,7 @@ tct_buildings_district_and_workshop_exist = {
 		title_province = {
 			has_holding_type = castle_holding
 			province_has_district = tct_craft_district
-			any_built_regular_district = { has_building = tct_workshop_1 }
+			any_built_regular_district = { has_building_or_higher = tct_workshop_1 }
 		}
 	}
 }

@@ -49,6 +49,8 @@ WORDS = {"government_has_flag", "has_building_gfx", "has_clothing_gfx", "has_coa
          "has_trait", "has_current_phase"}
 # Outside questions, a name only matters in these lists. Elsewhere it is art.
 NAME_LISTS = {"traits"}
+# An entry must keep at least one of each of these that it had.
+REQUIRED = {"background", "icon", "header_background"}
 # Vanilla also uses these plain words as names.
 ENGINE_WORDS = {"yes", "no", "none", "default", "all"}
 YES, NO = object(), object()
@@ -291,6 +293,10 @@ class Trimmer:
                 block.append(child)
         done = [n for n in block if n.key in TRIGGERS or n.key in ("weight", "ai_will_do")]
         rest = self.trim([n for n in block if n not in done])
+        for key in sorted(REQUIRED - {n.key for n in rest}):
+            last = next((n for n in reversed(block) if n.key == key and n.block()), None)
+            if last:
+                rest.append(last.copy(value=[n for n in last.block() if n.key != "trigger"]))
         # Keep the order, because the game takes the first rule that fits.
         order = {id(n): i for i, n in enumerate(done)}
         result = [n for n in block if id(n) in order]

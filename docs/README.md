@@ -11,7 +11,7 @@
 
 A feature is finished when it has a working example, a passing test and a page here. The scope comes from section 3 of the [plan](../PLAN.md).
 
-The results below are from 1.21.2 on 28 December 2026. The tests check each part at the start of a new game. The world has also run unattended for over 200 years; see [Keeping a world going](long-run.md).
+The results below are from 1.21.2 on 28 and 29 December 2026. The tests check each part at the start of a new game. The world has also run unattended for over 200 years; see [Keeping a world going](long-run.md).
 
 | Area | Feature | Status |
 |---|---|---|
@@ -32,6 +32,8 @@ The results below are from 1.21.2 on 28 December 2026. The tests check each part
 | Realm | [Buildings](features/buildings.md) | Loads, and its tests passed in the game |
 | Realm | [Men-at-arms](features/men-at-arms.md) | Loads, and its tests passed in the game |
 | Realm | [Council positions](features/council-positions.md) | Loads, and its tests passed in the game |
+| Realm | [Royal court](features/royal-court.md) | Loads, and its tests passed in the game |
+| Realm | [Court positions](features/court-positions.md) | Loads, and its tests passed in the game |
 | Realm | [Laws and vassal contracts](features/laws.md) | Loads, and its tests passed in the game |
 | Realm | [Wars](features/wars.md) | Loads, and its tests passed in the game |
 | Realm | [Factions](features/factions.md) | Loads, and its tests passed in the game |
@@ -43,4 +45,5 @@ The results below are from 1.21.2 on 28 December 2026. The tests check each part
 | Gameplay | [Hooks](features/hooks.md) | Loads, and its tests passed in the game |
 | Gameplay | [Schemes](features/schemes.md) | Loads, and its tests passed in the game |
 | Gameplay | [Activities](features/activities.md) | Loads, and its tests passed in the game |
+| Gameplay | [Travel](features/travel.md) | Loads, and its tests passed in the game |
 | Gameplay | [Lifestyles](features/lifestyles.md) | Loads, and its tests passed in the game |

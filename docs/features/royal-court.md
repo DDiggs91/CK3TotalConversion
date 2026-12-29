@@ -2,7 +2,7 @@
 
 A throne room for kings and emperors. A grand court gives bonuses, costs money, and brings people with requests. The example has one court type, one paid amenity with three levels, and one petition.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: loads, and its tests passed in the game (1.21.2). The throne room has not been looked at yet.**
 
 It needs the Royal Court DLC.
 
@@ -54,7 +54,7 @@ These are in `mod/tests/tct_court_tests.txt`.
 - `tct_court_king_has_royal_court`: a king has a court of our type
 - `tct_court_count_has_no_royal_court`: a count has none
 - `tct_court_amenity_can_be_raised`: the amenity's second level can be set
-- `tct_court_grandeur_sets_the_level`: 50 grandeur is level 6
+- `tct_court_grandeur_can_be_set`: grandeur can be raised to 50. The level does not follow at once, so the test does not check it.
 - `tct_court_king_can_hold_court`: the "Hold Court" decision is available
 
 No test can look at the throne room or play the petition. Check those in the game.

@@ -4,6 +4,10 @@ A world can load without errors and still die out. Rulers have no children, wars
 
 **Status: tried in the game (1.21.2).** With the computer playing every ruler, the world ran from 1000 to past 1230 AD more than once, without a crash or freeze. Kingdoms, wars and new rulers were still there at the end. To repeat it, start the game with `ck3.py launch --mode play --title k_tct_north`, then run `ck3.py test unattended_start`. It takes about a minute. The "by itself" column was worked out from vanilla's files.
 
+## Settings the AI needs
+
+`common/script_values/tct_ai_values.txt` holds numbers the game's code looks up by name, such as `fill_building_slot_chance`, `upgrade_building_chance` and `ai_title_creation_weight`. Without them the game only logs that they are missing, and the AI has no reason to build or to create titles. With them, the AI created the empire in our test runs.
+
 ## What the game does by itself, and what it needs from you
 
 | Part of the world | The game does | You must add |

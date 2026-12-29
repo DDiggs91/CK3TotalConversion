@@ -16,6 +16,8 @@ tct_can_marry = {
 	is_imprisoned = no
 	is_betrothed = no
 	allowed_more_spouses = yes
+	# The game refuses to marry clergy. A ruler can be clergy too, as a councillor.
+	is_clergy = no
 }
 
 # Could these two marry? Use it on one of them, and pass the other as CHARACTER.

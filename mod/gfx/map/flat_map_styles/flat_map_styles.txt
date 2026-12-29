@@ -1,0 +1,14 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+paper_map_style_western = {
+	texture = "flatmap.dds"
+	default = yes
+}
+paper_map_style_newsletter = {
+	is_shown = {
+		exists = culture
+		government_has_flag = government_is_republic
+	}
+	texture = "titus_flatmap_newsletter.dds"
+	requires_newsletter = yes
+	priority = 2
+}

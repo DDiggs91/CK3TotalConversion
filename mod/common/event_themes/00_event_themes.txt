@@ -2085,6 +2085,12 @@ dynastic_cycle = {
 	background = {
 		reference = study
 	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_orange.dds"
+	}
+	icon = {
+		reference = "gfx/interface/icons/event_types/type_dynastic_cycle_chaos.dds"
+	}
 }
 imperial_examination = {
 	icon = {

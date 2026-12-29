@@ -2,7 +2,7 @@
 
 Rulers move across the map to reach places, and things can happen on the way. The example adds a journey to another king's capital, two travel options, an unsafe road, a place worth seeing and a travel leader.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: loads, and its tests passed in the game (1.21.2). The travel window has not been tried by hand.**
 
 ## Files
 
