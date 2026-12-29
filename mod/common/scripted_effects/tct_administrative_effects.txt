@@ -8,8 +8,6 @@ tct_adopt_administration_effect = {
 			has_government = tct_council_government
 		}
 		tct_become_administrative_effect = yes
-		# The game would do this by itself, but only within a month
-		add_realm_law_skip_effects = tct_appointment_law
 	}
 }
 

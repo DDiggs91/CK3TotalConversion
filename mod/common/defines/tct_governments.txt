@@ -3,6 +3,7 @@
 NGovernment = {
 	GOVERNMENT_TYPES = {
 		"tct_council_government"
+		"tct_administrative_government"
 		"feudal_government"
 		"theocracy_government"
 		"republic_government"
