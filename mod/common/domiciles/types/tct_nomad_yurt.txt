@@ -1,0 +1,59 @@
+﻿# The yurt: a home that holds the herd. All the art is vanilla's.
+tct_yurt = {
+	rename_window = primary_title
+	header = "gfx/interface/window_domiciles/domicile_header_background.dds"
+	frame = "gfx/interface/window_domiciles/domicile_frame.dds"
+	illustration = "gfx/interface/illustrations/event_scenes/mpo_camp_steppe.dds"
+	icon = "gfx/interface/icons/flat_icons/yurt.dds"
+	map_pin_texture = "gfx/interface/icons/map_icons/map_icon_yurt.dds"
+	map_pin_anchor = up
+
+	# The herd is stored here, so a nomad without a yurt has none
+	herd = yes
+	travel = yes
+	culture_and_faith = yes
+
+	# It stands in the realm capital. Moving the capital moves it.
+	move_with_realm_capital = yes
+	can_move_manually = no
+
+	# One slot for each building apart from the main yurt
+	base_external_slots = 1
+	domicile_building_slots = {
+		main_slot = {
+			slot_type = main
+			position = { 28.2% 13.2% }
+			size = { 28.6% 37% }
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/yurt_empty_slot_01.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/yurt_empty_slot_01_mask.png"
+			}
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/under_construction_main_yurt.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/under_construction_main_yurt_mask.png"
+			}
+		}
+		external_slot_1 = {
+			position = { 4% 19% }
+			size = { 15% 30% }
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/yurt_empty_slot_02.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/yurt_empty_slot_02_mask.png"
+			}
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/under_construction_yurt.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/under_construction_yurt_mask.png"
+			}
+		}
+	}
+
+	domicile_asset = {
+		background = "gfx/interface/window_domiciles/nomadic_domicile_background_steppe_terrain.dds"
+		foreground = "gfx/interface/window_domiciles/nomadic_domicile_background_steppe_terrain_foreground.dds"
+		ambience = "event:/DLC/CE2/Ambience/2D/Domicile/ce2_amb_2d_domicile_yurt"
+	}
+}

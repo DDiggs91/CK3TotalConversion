@@ -1,0 +1,62 @@
+﻿# Tests for nomads. They change one vassal and then change them back, and run in this
+# order: the later ones need the first.
+
+tct_nomad_king_can_choose_the_life = {
+	character_target = tct0001
+	assert = { can_execute_decision = tct_become_nomad_decision }
+}
+
+# The decision itself cannot be run from a test, so this runs its effect.
+tct_nomad_choice_changes_ruler_and_land = {
+	character_target = tct0005
+	assert = { has_government = tct_council_government }
+	effect = { tct_become_nomad_effect = yes }
+	expect = {
+		has_government = nomad_government
+		government_has_mechanic = nomad
+		has_realm_law = tct_eldest_child_law
+		any_held_title = { is_nomad_title = yes }
+	}
+	expect = {
+		title:c_tct_ridge.title_province = { has_holding_type = nomad_holding }
+	}
+}
+
+tct_nomad_has_yurt_and_herd = {
+	character_target = tct0005
+	expect = {
+		domicile ?= {
+			is_domicile_type = tct_yurt
+			has_domicile_building = tct_yurt_main
+			herd >= 500
+		}
+	}
+}
+
+tct_nomad_herd_can_shrink = {
+	character_target = tct0005
+	effect = {
+		save_scope_value_as = {
+			name = herd_before
+			value = domicile.herd
+		}
+		domicile = { change_herd = -200 }
+	}
+	expect = { domicile.herd < scope:herd_before }
+}
+
+# Uses the nomad from the tests above, and gives the county a castle again.
+tct_nomad_can_settle_down = {
+	character_target = tct0005
+	assert = { has_government = nomad_government }
+	effect = { tct_settle_down_effect = yes }
+	expect = {
+		has_government = tct_council_government
+		has_title = title:c_tct_ridge
+		NOT = { any_held_title = { is_nomad_title = yes } }
+		NOT = { exists = domicile }
+	}
+	expect = {
+		title:c_tct_ridge.title_province = { has_holding_type = castle_holding }
+	}
+}

@@ -143,6 +143,10 @@ cloaks_situational = {
 				factor = 0
 				government_has_flag = government_is_landless_adventurer
 			}
+			modifier = {
+				factor = 0
+				government_has_flag = government_is_nomadic
+			}
 		}
 	}
 	ep2_mena_travel_cloak = {
@@ -160,6 +164,10 @@ cloaks_situational = {
 			modifier = {
 				factor = 0
 				government_has_flag = government_is_landless_adventurer
+			}
+			modifier = {
+				factor = 0
+				government_has_flag = government_is_nomadic
 			}
 		}
 	}

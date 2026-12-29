@@ -1,0 +1,44 @@
+﻿# The game's code looks this ID up by name, so it can't start with tct_.
+nomad_government = {
+	government_rules = {
+		create_cadet_branches = yes
+		rulers_should_have_dynasty = yes
+		# The heir to a nomad is a nomad too
+		use_as_base_on_landed = yes
+		allow_as_base_for_baronies = no
+		# Land feeds the herd according to its fertility
+		uses_county_fertility = yes
+		# Nomads build in their yurt, not on their land
+		buildings = no
+		affected_by_prosperity = no
+		# They may move their capital as often as they like, and the yurt follows
+		no_capital_movement_cooldown = yes
+		legitimacy = no
+	}
+
+	mechanic_type = nomad
+	is_mechanic_type_default = yes
+	# A king who becomes a nomad keeps their court
+	royal_court = any
+
+	# The ruler gets this domicile along with the government
+	domicile_type = tct_yurt
+
+	can_get_government = { has_dlc_feature = khans_of_the_steppe }
+
+	# Nomads can only use camps. tct_become_nomad_effect turns their castles into camps.
+	primary_holding = nomad_holding
+	required_county_holdings = { nomad_holding }
+
+	vassal_contract_group = tct_vassal
+
+	# Vanilla's names. Its art and texts look for them, and so does our own script.
+	flags = {
+		government_is_nomadic
+		government_has_herd
+		government_has_yurt
+		government_uses_domicile_but_not_adventurer
+	}
+
+	color = { 200 120 60 }
+}

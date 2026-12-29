@@ -1,0 +1,51 @@
+﻿# Each of these adds to one of the game's own on_actions.
+
+# root changed government. The old one is scope:old_government.
+on_government_change = {
+	on_actions = { tct_stopped_being_nomad }
+}
+# root gained scope:title
+on_title_gain = {
+	on_actions = { tct_camp_becomes_castle }
+}
+# root lost scope:title
+on_title_lost = {
+	on_actions = { tct_nomad_without_land }
+}
+
+tct_stopped_being_nomad = {
+	trigger = {
+		scope:old_government = government_type:nomad_government
+		NOT = { government_has_flag = government_is_nomadic }
+	}
+	effect = { tct_end_nomad_title_effect = yes }
+}
+
+# Settled rulers can't use a nomad camp, so it becomes a castle. An heir is left out:
+# they may gain the land before they get the nomad government.
+tct_camp_becomes_castle = {
+	trigger = {
+		government_has_flag = government_is_settled
+		NOT = { scope:transfer_type = flag:inheritance }
+		scope:title = {
+			tier = tier_county
+			title_province ?= { has_holding_type = nomad_holding }
+		}
+	}
+	effect = {
+		scope:title.title_province = { set_holding_type = castle_holding }
+	}
+}
+
+# The nomad title would keep a computer ruler in the game with nothing to rule. A player
+# is handled by tct_lost_all_land in tct_landless_on_actions.txt.
+tct_nomad_without_land = {
+	trigger = {
+		is_alive = yes
+		is_ai = yes
+		is_landed = no
+		government_has_flag = government_is_nomadic
+		scope:title = { is_nomad_title = no }
+	}
+	effect = { tct_end_nomad_title_effect = yes }
+}

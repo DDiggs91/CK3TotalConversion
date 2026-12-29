@@ -15,14 +15,22 @@ character_view_bg = {
 	texture = {
 		trigger = {
 			is_in_prison_type = dungeon
-			imprisoner = {}
+			imprisoner = {
+				NOR = {
+					government_has_flag = government_is_nomadic
+				}
+			}
 		}
 		reference = "event_scenes/dungeon.dds"
 	}
 	environment = {
 		trigger = {
 			is_in_prison_type = dungeon
-			imprisoner = {}
+			imprisoner = {
+				NOR = {
+					government_has_flag = government_is_nomadic
+				}
+			}
 		}
 		reference = "environment_event_dungeon"
 	}
@@ -31,17 +39,29 @@ character_view_bg = {
 			OR = {
 				primary_spouse ?= {
 					is_in_prison_type = dungeon
-					imprisoner = {}
+					imprisoner = {
+						NOR = {
+							government_has_flag = government_is_nomadic
+						}
+					}
 				}
 				betrothed ?= {
 					is_in_prison_type = dungeon
-					imprisoner = {}
+					imprisoner = {
+						NOR = {
+							government_has_flag = government_is_nomadic
+						}
+					}
 				}
 				AND = {
 					liege.diarch ?= this
 					liege ?= {
 						is_in_prison_type = dungeon
-						imprisoner = {}
+						imprisoner = {
+							NOR = {
+								government_has_flag = government_is_nomadic
+							}
+						}
 					}
 				}
 			}
@@ -2414,6 +2434,47 @@ character_view_bg = {
 	texture = {
 		trigger = {
 			has_court_position = court_physician_court_position
+			employer ?= {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "event_scenes/fp4_physician_tribal.dds"
+	}
+	environment = {
+		trigger = {
+			has_court_position = court_physician_court_position
+			employer ?= {
+				government_has_flag = government_is_nomadic
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_ce1_physician_tribal"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				primary_spouse ?= {
+					has_court_position = court_physician_court_position
+					employer ?= {
+						government_has_flag = government_is_nomadic
+					}
+					is_character_window_main_character = yes
+				}
+				betrothed ?= {
+					has_court_position = court_physician_court_position
+					employer ?= {
+						government_has_flag = government_is_nomadic
+					}
+					is_character_window_main_character = yes
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_ce1_physician_tribal"
+	}
+	texture = {
+		trigger = {
+			has_court_position = court_physician_court_position
 		}
 		reference = "event_scenes/study_physician.dds"
 	}
@@ -2439,6 +2500,56 @@ character_view_bg = {
 			is_character_window_main_character = no
 		}
 		reference = "environment_event_study_physician"
+	}
+	texture = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_in_prison_type = house_arrest
+				}
+				imprisoner = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "event_scenes/mpo_tent_interior_mongol.dds"
+	}
+	environment = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_in_prison_type = house_arrest
+				}
+				imprisoner = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_mpo_tent_interior_mongol"
+	}
+	environment = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_in_prison_type = house_arrest
+				}
+				imprisoner = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_mpo_tent_interior_mongol_spouse"
 	}
 	texture = {
 		reference = "character_view/west.dds"

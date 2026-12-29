@@ -1,12 +1,48 @@
 ﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
 alley_night = {
 	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_campfire_steppe.dds"
+		environment = "environment_mpo_campfire_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_campfire_steppe"
+	}
+	background = {
 		reference = "gfx/interface/illustrations/event_scenes/alley.dds"
 		environment = "environment_event_alley"
 		ambience = "event:/SFX/Events/Backgrounds/city_alley_night"
 	}
 }
 alley_day = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_camp_steppe.dds"
+		environment = "environment_mpo_camp_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_camp_steppe"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -49,6 +85,24 @@ armory = {
 					exists = scope:bg_override_char
 				}
 				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
 					has_government = landless_adventurer_government
 				}
 			}
@@ -81,6 +135,24 @@ temple = {
 					exists = scope:bg_override_char
 				}
 				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_temple_steppe.dds"
+		environment = "environment_mpo_temple_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_temple_steppe"
+	}
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
 					location ?= {
 						geographical_region = world_europe_west_iberia
 					}
@@ -103,6 +175,18 @@ temple = {
 	}
 }
 temple_scope = {
+	background = {
+		trigger = {
+			scope:background_temple_scope = {
+				barony.holder ?= {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_temple_steppe.dds"
+		environment = "environment_mpo_temple_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_temple_steppe"
+	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/temple.dds"
 		environment = "environment_event_temple"
@@ -131,6 +215,24 @@ temple_generic = {
 	}
 }
 corridor_night = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_campfire_steppe.dds"
+		environment = "environment_mpo_campfire_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_campfire_steppe"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -185,6 +287,24 @@ corridor_day = {
 					exists = scope:bg_override_char
 				}
 				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_camp_steppe.dds"
+		environment = "environment_mpo_camp_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_camp_steppe"
+	}
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
 					has_government = landless_adventurer_government
 				}
 			}
@@ -225,6 +345,24 @@ corridor_day = {
 	}
 }
 council_chamber = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -294,6 +432,24 @@ council_chamber = {
 	}
 }
 courtyard = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_camp_steppe.dds"
+		environment = "environment_mpo_camp_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_camp_steppe"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -581,6 +737,24 @@ courtyard_scope = {
 	}
 }
 dungeon = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/fp1_tribal_prison.dds"
+		environment = "environment_event_fp1_tribal_prison"
+		ambience = "event:/DLC/FP1/SFX/Events/event_prison"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -1666,6 +1840,24 @@ docks = {
 		ambience = "event:/SFX/Events/Backgrounds/docks_day"
 	}
 	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/bp1_docks_tribal.dds"
+		environment = "environment_event_bp1_docks_tribal"
+		ambience = "event:/SFX/Events/Backgrounds/docks_day"
+	}
+	background = {
 		reference = "gfx/interface/illustrations/event_scenes/docks.dds"
 		environment = "environment_event_docks"
 		ambience = "event:/SFX/Events/Backgrounds/docks_day"
@@ -1696,6 +1888,34 @@ farmland = {
 	}
 }
 feast = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else_if = {
+				limit = {
+					NOT = {
+						exists = scope:activity
+					}
+				}
+				government_has_flag = government_is_nomadic
+			}
+			trigger_else = {
+				scope:activity.activity_host ?= {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/ep2_feast_steppe.dds"
+		environment = "environment_steppe_feast"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_steppe"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -1739,12 +1959,48 @@ feast_event = {
 }
 gallows = {
 	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_campfire_steppe.dds"
+		environment = "environment_mpo_campfire_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_campfire_steppe"
+	}
+	background = {
 		reference = "gfx/interface/illustrations/event_scenes/gallows.dds"
 		environment = "environment_event_gallows"
 		ambience = "event:/SFX/Events/Backgrounds/gallows_execution_platform"
 	}
 }
 garden = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_hunt_steppe.dds"
+		environment = "environment_mpo_hunt_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_hunt_steppe"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -2393,6 +2649,24 @@ sitting_room = {
 					exists = scope:bg_override_char
 				}
 				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
 					has_government = landless_adventurer_government
 				}
 			}
@@ -2486,6 +2760,24 @@ bedchamber = {
 					exists = scope:bg_override_char
 				}
 				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
 					has_government = landless_adventurer_government
 				}
 			}
@@ -2507,6 +2799,24 @@ bedchamber = {
 	}
 }
 study = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -2588,6 +2898,24 @@ location_study = {
 	}
 }
 relaxing_room = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -2701,6 +3029,24 @@ physicians_study = {
 					exists = scope:bg_override_char
 				}
 				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
 					has_government = landless_adventurer_government
 				}
 			}
@@ -2720,6 +3066,26 @@ physicians_study = {
 }
 tavern = {
 	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char.location.county.holder ?= {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				location.county.holder ?= {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/ep2_feast_steppe.dds"
+		environment = "environment_steppe_feast"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_steppe"
+	}
+	background = {
 		reference = "gfx/interface/illustrations/event_scenes/tavern.dds"
 		environment = "environment_event_tavern"
 		ambience = "event:/SFX/Events/Backgrounds/corner_of_tavern"
@@ -2733,6 +3099,24 @@ western_tavern = {
 	}
 }
 throne_room = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
 	background = {
 		trigger = {
 			trigger_if = {
@@ -2827,6 +3211,16 @@ throne_room_scope = {
 	background = {
 		trigger = {
 			scope:background_throne_room_scope = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
+	background = {
+		trigger = {
+			scope:background_throne_room_scope = {
 				has_government = landless_adventurer_government
 			}
 		}
@@ -2893,6 +3287,24 @@ estate = {
 	}
 }
 army_camp = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_hunt_steppe.dds"
+		environment = "environment_mpo_hunt_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_hunt_steppe"
+	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/genericcamp.dds"
 		environment = "environment_event_genericcamp"
@@ -3103,6 +3515,34 @@ bp1_kitchen_western = {
 					exists = scope:bg_override_char
 				}
 				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else_if = {
+				limit = {
+					NOT = {
+						exists = scope:activity
+					}
+				}
+				government_has_flag = government_is_nomadic
+			}
+			trigger_else = {
+				scope:activity.activity_host ?= {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/ep2_feast_steppe.dds"
+		environment = "environment_steppe_feast"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_steppe"
+	}
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
 					has_government = landless_adventurer_government
 				}
 			}
@@ -3121,6 +3561,24 @@ bp1_kitchen_western = {
 	}
 }
 bp1_bonfire = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_campfire_steppe.dds"
+		environment = "environment_mpo_campfire_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_campfire_steppe"
+	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/bp1_bonfire.dds"
 		environment = "environment_event_bp1_bonfire"
@@ -3142,6 +3600,34 @@ bp1_courtyard_mena = {
 	}
 }
 bp1_wine_cellar = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else_if = {
+				limit = {
+					NOT = {
+						exists = scope:activity
+					}
+				}
+				government_has_flag = government_is_nomadic
+			}
+			trigger_else = {
+				scope:activity.activity_host ?= {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/ep2_feast_steppe.dds"
+		environment = "environment_steppe_feast"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_steppe"
+	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/bp1_wine_cellar.dds"
 		environment = "environment_event_bp1_wine_cellar"
@@ -3727,6 +4213,16 @@ ep2_hunt_activity_camp = {
 	}
 	background = {
 		trigger = {
+			scope:activity.activity_host = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_hunt_steppe.dds"
+		environment = "environment_mpo_hunt_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_hunt_steppe"
+	}
+	background = {
+		trigger = {
 			scope:activity.activity_location ?= {
 				graphical_wilderness_desert_trigger = yes
 			}
@@ -3994,6 +4490,24 @@ bp2_nursery = {
 					exists = scope:bg_override_char
 				}
 				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/SFX/Events/Backgrounds/BP2/bp2_nursery"
+	}
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
 					has_government = landless_adventurer_government
 				}
 			}
@@ -4012,6 +4526,24 @@ bp2_nursery = {
 	}
 }
 bp2_courtyard = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_camp_steppe.dds"
+		environment = "environment_mpo_camp_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_camp_steppe"
+	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/bp2_courtyard.dds"
 		environment = "environment_bp2_courtyard"
@@ -4102,6 +4634,24 @@ ce1_catacombs = {
 	}
 }
 ce1_condemned_village = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = scope:bg_override_char
+				}
+				scope:bg_override_char = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			trigger_else = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_campfire_steppe.dds"
+		environment = "environment_mpo_campfire_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_campfire_steppe"
+	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/fp4_condemned_village.dds"
 		environment = "environment_ce1_condemned_village"
