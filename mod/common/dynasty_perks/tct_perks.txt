@@ -1,0 +1,46 @@
+﻿# The perks of tct_roads_legacy_track, in the order they are bought. Each one is paid
+# for with the dynasty's renown, and works for all its members.
+tct_roads_legacy_1 = {
+	legacy = tct_roads_legacy_track
+
+	character_modifier = {
+		movement_speed = 0.1
+	}
+
+	# How much the AI wants it. The default is 1000.
+	ai_chance = { value = 100 }
+}
+
+tct_roads_legacy_2 = {
+	legacy = tct_roads_legacy_track
+
+	character_modifier = {
+		diplomacy = 1
+	}
+}
+
+# A perk can also do something once, when it is bought. root is the head of the dynasty.
+tct_roads_legacy_3 = {
+	legacy = tct_roads_legacy_track
+
+	effect = {
+		add_prestige = 500
+	}
+}
+
+tct_roads_legacy_4 = {
+	legacy = tct_roads_legacy_track
+
+	character_modifier = {
+		domain_tax_mult = 0.05
+	}
+}
+
+# The window has room for five
+tct_roads_legacy_5 = {
+	legacy = tct_roads_legacy_track
+
+	character_modifier = {
+		monthly_prestige_gain_mult = 0.1
+	}
+}

@@ -57,6 +57,12 @@ class ContentTest(unittest.TestCase):
         self.add("common/defines/a.txt", 'NGovernment = { GOVERNMENT_TYPES = { "crown" } }')
         self.assert_one_problem("common/governments/a.txt", "tribe")
 
+    def test_a_plain_number_that_a_window_explains_is_reported(self):
+        self.add("common/script_values/a.txt", "other = 0\ndebate_outcome_value = { value = 0 }")
+        self.assertEqual(check_content(self.mod), [])
+        self.add("common/script_values/b.txt", "appointment_title_value = 0")
+        self.assert_one_problem("common/script_values/b.txt", "appointment_title_value = { value = 0 }")
+
     def test_a_broken_file_is_reported(self):
         self.add("common/buildings/a.txt", "mill = {")
         self.assert_one_problem("common/buildings/a.txt", "brace")

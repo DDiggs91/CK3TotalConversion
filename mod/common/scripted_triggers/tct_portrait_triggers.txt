@@ -163,3 +163,8 @@ graphical_wilderness_forest_trigger = { terrain = forest }
 graphical_wilderness_mountains_trigger = { terrain = mountains }
 
 graphical_wilderness_desert_trigger = { terrain = desert }
+
+### Places. Vanilla picks the picture behind a ruler from the region of their capital.
+
+# Our whole world looks western. This also makes sure that everyone has a picture.
+has_graphical_western_region_trigger = { always = yes }

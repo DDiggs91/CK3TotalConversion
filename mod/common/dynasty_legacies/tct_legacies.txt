@@ -1,0 +1,5 @@
+﻿# A legacy is a row of perks that a whole dynasty shares. The game crashes when a
+# dynasty's window opens and no legacy exists, so keep at least one.
+#
+# Triggers here can't use our own scripted triggers. The game crashes while loading.
+tct_roads_legacy_track = {}

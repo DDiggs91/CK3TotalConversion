@@ -51,3 +51,243 @@ GetSpecialBuildingLearningSkill = {
 	type = province
 	text = { localization_key = blank_line }
 }
+
+# Words and names in the windows. Vanilla picks them by culture, religion or government. We
+# have one of each, except where our own governments differ.
+GetCouncilWindowTitle = {
+	type = character
+	text = { localization_key = COUNCIL_WINDOW_TITLE_GENERIC }
+}
+GetCourtButton = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		localization_key = follower_plural
+	}
+	text = { localization_key = courtier_plural }
+}
+GetCourtierType = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		localization_key = game_concept_follower
+	}
+	text = { localization_key = game_concept_courtier }
+}
+GetCourtierTypePlural = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		localization_key = game_concept_followers
+	}
+	text = { localization_key = game_concept_courtiers }
+}
+GetGuestsOrNot = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		localization_key = COURT_WINDOW_HAS_FOLLOWERS
+	}
+	text = { localization_key = COURT_WINDOW_HAS_COURTIERS }
+}
+GetNoGuestsOrNot = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		localization_key = COURT_WINDOW_NO_FOLLOWERS
+	}
+	text = { localization_key = COURT_WINDOW_NO_COURTIERS }
+}
+GetRealmOrDomicile = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		localization_key = camp
+	}
+	text = {
+		trigger = { government_has_flag = government_is_nomadic }
+		localization_key = yurt
+	}
+	text = { localization_key = realm }
+}
+GetRealmOrDomicileTooltip = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		localization_key = ADVENTURER
+	}
+	text = {
+		trigger = { government_has_flag = government_is_nomadic }
+		localization_key = NOMAD
+	}
+	text = { localization_key = REALM_TOOLTIP }
+}
+GetGovernmentIcon = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_landless_adventurer }
+		localization_key = adventurer_icon_concept
+	}
+	text = {
+		trigger = { government_has_flag = government_is_nomadic }
+		localization_key = nomadic_icon_concept
+	}
+	text = {
+		trigger = { government_has_mechanic = administrative }
+		localization_key = administrative_icon_concept
+	}
+	text = { localization_key = feudal_icon_concept }
+}
+GetGovernmentTypeIcon = {
+	type = government_type
+	text = { localization_key = feudal_icon_concept }
+}
+GetBastardTraitDesc = {
+	type = character
+	text = {
+		trigger = { is_lowborn = no }
+		localization_key = CV_TT_BASTARD_HIGHBORN
+	}
+	text = { localization_key = CV_TT_BASTARD_LOWBORN }
+}
+AIEconomicPersonality = {
+	type = character
+	text = { localization_key = ai_economical_unpredictable_personality }
+}
+KnightCulture = {
+	type = character
+	text = { localization_key = knight_default }
+}
+KnightCulturePlural = {
+	parent = KnightCulture
+	suffix = "_plural"
+}
+KnightCulturePluralNoTooltip = {
+	parent = KnightCulture
+	suffix = "_no_tooltip_plural"
+}
+KnightCultureNoTooltip = {
+	parent = KnightCulture
+	suffix = "_no_tooltip"
+}
+KnightCulturePluralNoTooltipLowercase = {
+	parent = KnightCulture
+	suffix = "_no_tooltip_lowercase_plural"
+}
+KnightCultureNoTooltipLowercase = {
+	parent = KnightCulture
+	suffix = "_no_tooltip_lowercase"
+}
+GetGovernorConcept = {
+	type = character
+	text = { localization_key = GOVERNOR_CONCEPT }
+}
+GetGovernorConceptNoTooltip = {
+	parent = GetGovernorConcept
+	suffix = "_NO_TOOLTIP"
+}
+GetGovernorConceptPossessiveNoTooltip = {
+	parent = GetGovernorConcept
+	suffix = "_POSSESSIVE_NO_TOOLTIP"
+}
+GetProvinceAdministrationConcept = {
+	type = character
+	text = { localization_key = PROVINCE_ADMINISTRATION_CONCEPT }
+}
+GetProvincialArmyConcept = {
+	type = character
+	text = { localization_key = PROVINCIAL_ARMY_CONCEPT }
+}
+GetProvincialArmiesConcept = {
+	type = character
+	text = { localization_key = PROVINCIAL_ARMIES_CONCEPT }
+}
+GetProvincialArmiesConceptNoTooltip = {
+	parent = GetProvincialArmiesConcept
+	suffix = "_NO_TOOLTIP"
+}
+GetCeremonialLiegeOrLiegeTitle = {
+	type = character
+	text = { localization_key = top_liege_title_from_any_vassal }
+}
+GetImperialFamilyType = {
+	type = character
+	text = { localization_key = game_concept_imperial_family }
+}
+GetSubjectContractGroupGameConcept = {
+	type = character
+	text = { localization_key = vassal_contract }
+}
+SubjectStanding = {
+	type = character
+	text = { localization_key = SUBJECT_STANDING_CONCEPT }
+}
+SubjectStandingIcon = {
+	type = character
+	text = { localization_key = blank_line }
+}
+SubjectStandingLoss = {
+	type = character
+	text = { localization_key = blank_line }
+}
+vassal_directive_text = {
+	type = character
+	text = { localization_key = blank_line }
+}
+vassal_directive_text_and_icon = {
+	type = character
+	text = { localization_key = blank_line }
+}
+FactionCountyMemberNoun = {
+	type = landed_title
+	text = { localization_key = gdp_faction_county_member_peasants }
+}
+GetDominateTitleLoc = {
+	type = character
+	text = { localization_key = TITLE_VIEW_CREATE_TITLE_NOMAD }
+}
+DestroyOrSellArtifactLabel = {
+	type = artifact
+	text = { localization_key = inventory_destroy_artifact_label }
+}
+GetCourtOrDomicileArtifactNoConceptPlural = {
+	type = character
+	text = { localization_key = game_concept_court_artifacts }
+}
+GetCourtOrDomicileArtifactNoRoyalCourtTabDesc = {
+	type = character
+	text = { localization_key = CHARACTER_WITHOUT_ROYAL_COURT_COURT_ARTIFACT_TAB_court }
+}
+GetContractOrIssue = {
+	type = character
+	text = { localization_key = TASK_CONTRACT_CONTRACT }
+}
+GetContractOrIssueGameConcept = {
+	type = character
+	text = { localization_key = TASK_CONTRACT }
+}
+GetContractOrIssueGameConceptPlural = {
+	parent = GetContractOrIssueGameConcept
+	suffix = "_PLURAL"
+}
+GetTaskContractTierName = {
+	type = character
+	text = { localization_key = TASK_CONTRACT_TIER }
+}
+GetDiarchyArticle = {
+	type = character
+	text = { localization_key = article_a }
+}
+CharacterDifficulty = {
+	type = character
+	text = { localization_key = normal_difficult }
+}
+GetTradeGoodUnit = {
+	type = all
+	text = { localization_key = trade_good_unit_crate }
+}
+GetTradeGoodUnitPlural = {
+	type = all
+	parent = GetTradeGoodUnit
+	suffix = "_plural"
+}

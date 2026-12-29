@@ -4,7 +4,7 @@ tct_support_score = 20
 
 # The game's code looks this up by name. It is the most support that one person can
 # give one candidate.
-appointment_investment_cap = 60
+appointment_investment_cap = { value = 60 }
 
 # How much a family matters in its realm. root is the family's house.
 tct_house_power = {

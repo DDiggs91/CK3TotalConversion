@@ -76,6 +76,16 @@ Each step takes about a minute on a fast PC. If yours needs longer to load, rais
 
 **The game freezes after running scripted tests.** This happens in 1.21.2 even with a single simple test. The results are already in the log by then, so `try_mod.py` reads them and closes the game.
 
+### Try the windows
+
+```bash
+python3 tools/try_windows.py
+```
+
+A window can crash the game because it looks up something the mod left out. Nothing shows that until somebody opens the window. This opens them one after another and names each one that crashes. Name windows to try only those, as in `try_windows.py title_view`.
+
+Some windows need something to show, such as an accolade, and may crash without it even in the unmodified game. Before you fix one, check that a player can open it that way.
+
 ### When the game does not load
 
 If the game crashes or freezes while loading, a vanilla folder that we removed may be the cause. `python3 tools/find_folder.py` puts folders back and tries again until it can name the ones the game needs. One folder takes about ten tries, and each try loads the game.

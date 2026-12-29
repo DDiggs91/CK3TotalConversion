@@ -40,6 +40,15 @@ GetProvinceConcept = {
 	type = character
 	text = { localization_key = PROVINCE_CONCEPT }
 }
+# In this file because a parent must be loaded first
+GetProvinceConceptNoTooltip = {
+	parent = GetProvinceConcept
+	suffix = "_NO_TOOLTIP"
+}
+GetProvincePluralConceptNoTooltip = {
+	parent = GetProvinceConcept
+	suffix = "_PLURAL_NO_TOOLTIP"
+}
 GetRealmOrDomicileConcept = {
 	type = character
 	text = { localization_key = activity_filter_realm }

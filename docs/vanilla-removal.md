@@ -103,6 +103,9 @@ We found each of these by loading the game. Most give no useful error.
 | Missing | What happens |
 |---|---|
 | A type in `common/spiritual_fulfillment` with no `religions` list | Crash as soon as play starts, once a character has a trait their faith calls a virtue or a sin |
+| The title `k_papal_state` | Crash when a title's window opens, because the window looks up who holds this title. Ours is empty, in `common/landed_titles/tct_code_needs.txt`. |
+| `appointment_title_value` as a block | Crash when a title's window opens. The window shows how this script value is worked out, and a plain `appointment_title_value = 0` has nothing to show. Write `{ value = 0 }`. The interface does the same with about a dozen others, listed at the end of `common/script_values/tct_unused_values.txt`. |
+| Any dynasty legacy | Crash when the window of a dynasty, a house or the legacies opens |
 | Any epidemic type | The graphics card reports "Failed creating buffer" |
 | A main district for each holding | Errors for every holding |
 | Your government's name in the define `NGovernment.GOVERNMENT_TYPES` | The game does not accept the government |

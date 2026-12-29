@@ -2552,7 +2552,90 @@ character_view_bg = {
 		reference = "environment_mpo_tent_interior_mongol_spouse"
 	}
 	texture = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_in_prison_type = house_arrest
+				}
+				imprisoner = {
+					has_graphical_western_region_trigger = yes
+				}
+			}
+			trigger_else = {
+				has_graphical_western_region_trigger = yes
+			}
+		}
 		reference = "character_view/west.dds"
+	}
+	texture = {
+		reference = "character_view/west.dds"
+	}
+	environment = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_in_prison_type = house_arrest
+				}
+				imprisoner = {
+					has_graphical_western_region_trigger = yes
+				}
+			}
+			trigger_else = {
+				has_graphical_western_region_trigger = yes
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_cw_west"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				primary_spouse ?= {
+					trigger_if = {
+						limit = {
+							is_in_prison_type = house_arrest
+						}
+						imprisoner = {
+							has_graphical_western_region_trigger = yes
+						}
+					}
+					trigger_else = {
+						has_graphical_western_region_trigger = yes
+					}
+				}
+				betrothed ?= {
+					trigger_if = {
+						limit = {
+							is_in_prison_type = house_arrest
+						}
+						imprisoner = {
+							has_graphical_western_region_trigger = yes
+						}
+					}
+					trigger_else = {
+						has_graphical_western_region_trigger = yes
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						trigger_if = {
+							limit = {
+								is_in_prison_type = house_arrest
+							}
+							imprisoner = {
+								has_graphical_western_region_trigger = yes
+							}
+						}
+						trigger_else = {
+							has_graphical_western_region_trigger = yes
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_cw_west_spouse"
 	}
 	environment = {
 		reference = "environment_event_temple"
@@ -2640,6 +2723,12 @@ character_location_exterior = {
 		}
 		reference = "event_scenes/market_east.dds"
 	}
+	texture = {
+		trigger = {
+			has_graphical_western_region_trigger = yes
+		}
+		reference = "event_scenes/market_west.dds"
+	}
 }
 character_religion_interior = {
 	texture = {
@@ -2726,6 +2815,19 @@ character_private = {
 			is_alive = no
 		}
 		reference = "event_scenes/temple.dds"
+	}
+	texture = {
+		trigger = {
+			is_landed = yes
+			has_graphical_western_region_trigger = yes
+		}
+		reference = "event_scenes/bp1_relaxing_room_western.dds"
+	}
+	texture = {
+		trigger = {
+			has_graphical_western_region_trigger = yes
+		}
+		reference = "event_scenes/study.dds"
 	}
 	texture = {
 		reference = "interior/temple.dds"

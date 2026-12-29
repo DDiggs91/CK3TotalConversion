@@ -25,6 +25,18 @@ main_menu_background = {
 		reference = "environment_ep3_frontend_adventurer_main"
 	}
 	texture = {
+		trigger = {
+			has_graphical_western_region_trigger = yes
+		}
+		reference = "main_menu/frontend_west.dds"
+	}
+	environment = {
+		trigger = {
+			has_graphical_western_region_trigger = yes
+		}
+		reference = "environment_frontend_west_main"
+	}
+	texture = {
 		reference = "main_menu/frontend_west.dds"
 	}
 	environment = {

@@ -1,0 +1,4 @@
+# Lets time run while tools/try_windows.py's script opens one window after another.
+key 4
+key space
+wait 5

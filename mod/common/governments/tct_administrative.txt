@@ -15,6 +15,8 @@ tct_administrative_government = {
 		use_as_base_on_rank_up = yes
 		allow_as_base_for_baronies = no
 		legitimacy = no
+		# With "no", a governor who gets a second office must give one up
+		admin_allows_holding_multiple_primary_tier_titles = yes
 	}
 
 	# Only one government of each mechanic type may be the default

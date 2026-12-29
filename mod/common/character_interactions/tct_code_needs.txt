@@ -92,3 +92,102 @@ merchant_sponsor_construction_interaction = {
 	is_shown = { always = no }
 	auto_accept = yes
 }
+
+# Vanilla's windows ask whether each of these can be used, many times a second. The game logs
+# an error every time it can't find one.
+
+bestow_civic_liberties_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+buy_claim_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+demand_church_succession_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+demand_church_succession_religious_head_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+ecclesiastical_bestow_title_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+feudalize_holding_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+request_unformed_title_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+revoke_civic_liberties_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+start_generate_claim_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+tribalize_holding_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+find_elder_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+expand_ecclesiastical_title_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+grant_ecclesiastical_title_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+request_ecclesiastical_title_expansion_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+request_elevation_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+influence_clerical_candidacy_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}

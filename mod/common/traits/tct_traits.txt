@@ -56,13 +56,16 @@ tct_traveler = {
 
 	diplomacy = 1
 
-	track = {
-		50 = {
-			diplomacy = 1
-		}
-		100 = {
-			diplomacy = 2
-			movement_speed = 0.1
+	# The game finds a track's icon by its name, and vanilla has one for "travel".
+	tracks = {
+		travel = {
+			50 = {
+				diplomacy = 1
+			}
+			100 = {
+				diplomacy = 2
+				movement_speed = 0.1
+			}
 		}
 	}
 

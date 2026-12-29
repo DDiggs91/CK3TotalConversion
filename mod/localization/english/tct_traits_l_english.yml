@@ -7,8 +7,6 @@
  trait_tct_strong_desc: "This character was born strong, and may pass it on to their children."
  trait_tct_traveler: "Example Traveler"
  trait_tct_traveler_desc: "This character learns from being on the road."
- trait_track_tct_traveler: "Travel Experience"
- trait_track_tct_traveler_desc: "Grows as this character travels."
  tct_education_craft: "Crafts"
  tct_education_craft_desc: "This child is learning about crafts."
  tct_education_craft_effect_desc: "A new adult gets a trait for what they learned."

@@ -51,6 +51,12 @@ tct_characters_family_is_linked = {
 	}
 }
 
+tct_dynasties_legacy_can_be_bought = {
+	character_target = tct0001
+	effect = { dynasty = { add_dynasty_perk = tct_roads_legacy_1 } }
+	expect = { dynasty = { has_dynasty_perk = tct_roads_legacy_1 } }
+}
+
 tct_dynasties_child_shares_dynasty = {
 	character_target = tct0003
 	assert = {
