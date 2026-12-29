@@ -59,4 +59,3 @@ gfx/court_scene/character_roles/00_event_roles.txt
 gfx/map/flat_map_styles/flat_map_styles.txt
 gfx/map/table_styles/table_styles.txt
 common/playable_difficulty_infos/00_playable_difficulty_infos.txt
-never k_papal_state
