@@ -27,6 +27,11 @@ class RenameTest(unittest.TestCase):
         self.assertIsNone(rename_mod.rename_text(b"\xff\xfe" + OLD.encode() + b"_a", "abc"))
         self.assertIsNone(rename_mod.rename_text(b"\0" + OLD.encode() + b"_a", "abc"))
 
+    def test_of_the_bridge_only_the_readme_is_changed(self):
+        repo = Path(__file__).resolve().parents[2]
+        bridge = [p for p in rename_mod.files_to_change(repo) if p.is_relative_to(repo / "bridge")]
+        self.assertEqual(bridge, [repo / "bridge/README.md"])
+
 
 if __name__ == "__main__":
     unittest.main()

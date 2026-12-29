@@ -20,15 +20,15 @@ Buildings stand in districts, and districts stand in holdings. The example is a 
 
 - The holding must list the district in `districts`, or nobody can build it.
 - The district must list the first level of each building in `buildings`.
-- The district's main building must give enough room: `building_slots_for_host_district` in `tct_craft_hall_1` is 2, one for each building we list. A building's levels share one slot.
+- The district's main building says how many buildings fit: `building_slots_for_host_district` in `tct_craft_hall_1` is 2, one for each building we list. A district may list more than fit, and the player then has to choose.
 - `next_building` links a level to the one above it.
 - Older guides leave out districts, and put buildings straight into holdings.
 
 ## Make your own
 
 1. Add the building, with one entry for each level.
-2. List its first level in a district, either ours or a new one. The checker does not notice if you forget.
-3. Raise `building_slots_for_host_district` in the district's main building.
+2. List its first level in a district, either ours or a new one. The checker tells you if you forget.
+3. If all its buildings should fit at once, raise `building_slots_for_host_district` in the district's main building.
 4. List a new district in `00_holdings.txt`.
 5. Add the text: `<id>` and `<id>_desc` for each level, and `building_type_<id>` and `building_type_<id>_desc` for the first level only. The checker does not ask for the `_desc` texts.
 

@@ -17,7 +17,7 @@ python3 tools/rename_mod.py abc "My Mod"            # shows what would change
 python3 tools/rename_mod.py abc "My Mod" --apply    # does it
 ```
 
-Use 2 to 6 small letters. Then run the checks and commit. If you use the bridge, its file `tct_template.mod` keeps its name. The tool does not change `bridge/`, so the examples in its README still say `tct`.
+Use 2 to 6 small letters. Then run the checks and commit. If you use the bridge, its file `tct_template.mod` keeps its name.
 
 ## 3. Replace the content
 
