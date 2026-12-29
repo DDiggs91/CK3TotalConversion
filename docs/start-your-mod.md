@@ -17,7 +17,7 @@ python3 tools/rename_mod.py abc "My Mod"            # shows what would change
 python3 tools/rename_mod.py abc "My Mod" --apply    # does it
 ```
 
-Use 2 to 6 small letters. Then run the checks and commit. If you use the bridge, its file `tct_template.mod` keeps its name.
+Use 2 to 6 small letters. Then run the checks and commit. If you use the bridge, its file `tct_template.mod` keeps its name. The tool does not change `bridge/`, so the examples in its README still say `tct`.
 
 ## 3. Replace the content
 
@@ -30,11 +30,19 @@ Work in this order, because each step uses the ones before it. Every feature has
 5. **Governments, laws, buildings and soldiers.**
 6. **Events, decisions, schemes and lifestyles.** These depend on the rest, and little depends on them.
 
-Keep each example until yours works, then delete it. The checker lists anything that still refers to it.
+Keep each example until yours works, then delete it. The checker lists any script that still refers to it, but not leftover text entries.
+
+**To rename one example,** such as `tct_spearmen`:
+
+1. Find every use with `grep -rn tct_spearmen mod docs`. This also finds longer names that contain it, such as `tct_spearmen_flavor`.
+2. Change them all: the definition, script, text entries and tests. Rename its pictures too, if they are named after it.
+3. Change the name players see, in `mod/localization/english/`.
+4. Search for the plain word, here `spearmen`, to find test names and comments.
+5. Run the checks. They list uses you missed and missing text.
 
 ## 4. Check often
 
-- Run `python3 tools/check.py` after every change. When you add something, it lists every text and picture that is still missing, by name. Copy the wording of the example's entry for each.
+- Run `python3 tools/check.py` after every change. When you add something, it lists most texts and pictures that are still missing, by name. It leaves out optional ones, such as the descriptions of buildings. Copy the wording of the example's entry for each.
 - Start the game after every step above. The checker cannot tell whether the game accepts a file.
 - Read the error log with `python3 tools/errors.py`. It puts errors from your files first.
 

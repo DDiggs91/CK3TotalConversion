@@ -22,6 +22,12 @@ Actions a ruler can take from the decisions list. The example costs gold and giv
 1. Copy the decision and change its conditions, cost and effect.
 2. Add four text entries: the ID, `_desc`, `_tooltip` and `_confirm`.
 
+To offer it only to rulers who own a building, add this to `is_shown`. It also accepts higher levels of the building:
+
+```
+any_directly_owned_province = { has_building_or_higher = tct_workshop_1 }
+```
+
 ## Test
 
 These are in `mod/tests/tct_tests.txt`.

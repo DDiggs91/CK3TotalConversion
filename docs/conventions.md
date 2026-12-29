@@ -28,7 +28,7 @@
 
 ## Encoding
 
-- **Script and localization files (`.txt`, `.yml`, `.gui`, `.map`) are UTF-8 with a byte order mark (BOM).** Vanilla's are too. **(checked)** Many editors and most scripts leave the BOM out, so watch for this.
+- **Script and localization files (`.txt`, `.yml`, `.gui`, `.map`) are UTF-8 with a byte order mark (BOM).** Vanilla's are too. **(checked)** Many editors and most scripts leave the BOM out, so watch for this. It also comes before the first word of the file, so a `sed` pattern that starts with `^` does not match there.
 - `descriptor.mod` and `.csv` files have no BOM.
 - Line endings are LF.
 
