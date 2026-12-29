@@ -2,7 +2,7 @@
 
 A nomad ruler lives from a herd instead of taxes. The herd is kept in a yurt, which stands in the realm capital and moves with it. The example lets a ruler become a nomad, sell animals and settle down again.
 
-**Status: drafted. Passes the offline checks, but has not been run in the game yet.**
+**Status: loads, and its tests passed in the game (1.21.2). The yurt window, herd growth and inheritance have not been tried by hand.**
 
 No realm starts with this government. Take the decision "Example: Become a Nomad" as an independent ruler to see it. It needs the Khans of the Steppe DLC.
 

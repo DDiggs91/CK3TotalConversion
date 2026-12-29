@@ -2,7 +2,7 @@
 
 Counties become offices that a ruler hands out, instead of land that families inherit. The example lets a ruler switch their realm to this system. Governors are replaced by the best candidate, and families earn influence and spend it to support their own people.
 
-**Status: drafted. Passes the offline checks, but has not been run in the game yet.**
+**Status: loads, and its tests passed in the game (1.21.2). An appointment after a governor's death, and the estate and administration windows, have not been tried by hand.**
 
 No realm starts with this government. Take the decision "Example: Adopt Administration" as an independent duke, king or emperor to see it.
 

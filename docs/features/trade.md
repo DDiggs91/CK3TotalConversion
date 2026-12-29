@@ -2,7 +2,7 @@
 
 Goods made in one market can meet needs in another. The example has two goods, and two buildings that each need what the other makes. When a trade route joins their markets, both pay more tax.
 
-**Status: drafted. It passes the file checks, but it has not been loaded in the game and its tests have not been run.**
+**Status: loads, and its tests passed in the game (1.21.2). Nobody has yet seen goods move between the markets.**
 
 ## How trade works
 

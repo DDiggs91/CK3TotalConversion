@@ -2,7 +2,7 @@
 
 A ruler without land leads a travelling camp instead of a realm. The example lets a ruler give up their land, move the camp, do paid work for other rulers and buy a county to settle down again.
 
-**Status: drafted. Passes the offline checks, but has not been run in the game yet.**
+**Status: loads, and its tests passed in the game (1.21.2). Moving a camp, buying land and the camp window have not been tried by hand.**
 
 ## Files
 

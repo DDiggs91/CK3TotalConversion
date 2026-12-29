@@ -34,8 +34,8 @@ The results below are from 1.21.2 on 28 and 29 December 2026. The tests check ea
 | Realm | [Council positions](features/council-positions.md) | Loads, and its tests passed in the game |
 | Realm | [Royal court](features/royal-court.md) | Loads, and its tests passed in the game |
 | Realm | [Court positions](features/court-positions.md) | Loads, and its tests passed in the game |
-| Realm | [Administrative government](features/administrative.md) | Drafted, not run in the game yet |
-| Realm | [Trade](features/trade.md) | Drafted, not run in the game yet |
+| Realm | [Administrative government](features/administrative.md) | Loads, and its tests passed in the game |
+| Realm | [Trade](features/trade.md) | Loads, and its tests passed in the game |
 | Realm | [Laws and vassal contracts](features/laws.md) | Loads, and its tests passed in the game |
 | Realm | [Wars](features/wars.md) | Loads, and its tests passed in the game |
 | Realm | [Factions](features/factions.md) | Loads, and its tests passed in the game |
@@ -48,6 +48,6 @@ The results below are from 1.21.2 on 28 and 29 December 2026. The tests check ea
 | Gameplay | [Schemes](features/schemes.md) | Loads, and its tests passed in the game |
 | Gameplay | [Activities](features/activities.md) | Loads, and its tests passed in the game |
 | Gameplay | [Travel](features/travel.md) | Loads, and its tests passed in the game |
-| Gameplay | [Landless adventurers](features/landless.md) | Drafted, not run in the game yet |
-| Gameplay | [Nomads](features/nomads.md) | Drafted, not run in the game yet |
+| Gameplay | [Landless adventurers](features/landless.md) | Loads, and its tests passed in the game |
+| Gameplay | [Nomads](features/nomads.md) | Loads, and its tests passed in the game |
 | Gameplay | [Lifestyles](features/lifestyles.md) | Loads, and its tests passed in the game |

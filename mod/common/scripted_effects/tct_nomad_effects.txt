@@ -29,6 +29,8 @@ tct_become_nomad_effect = {
 
 # The way back. tct_stopped_being_nomad removes the nomad title afterwards.
 tct_settle_down_effect = {
+	change_government = tct_council_government
+	# Whatever the game did not turn into a castle by itself
 	every_held_title = {
 		limit = {
 			tier = tier_county
@@ -36,7 +38,6 @@ tct_settle_down_effect = {
 		}
 		title_province = { set_holding_type = castle_holding }
 	}
-	change_government = tct_council_government
 }
 
 tct_end_nomad_title_effect = {
