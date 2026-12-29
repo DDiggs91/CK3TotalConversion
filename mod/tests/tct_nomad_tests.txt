@@ -14,7 +14,7 @@ tct_nomad_choice_changes_ruler_and_land = {
 	expect = {
 		has_government = nomad_government
 		government_has_mechanic = nomad
-		has_realm_law = tct_eldest_child_law
+		has_realm_law = single_heir_succession_kurultai_law
 		any_held_title = { is_nomad_title = yes }
 	}
 	expect = {

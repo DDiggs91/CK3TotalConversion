@@ -1,13 +1,16 @@
-﻿# Governors don't choose who follows them: the office goes to the best candidate.
-# The two ways to inherit in tct_laws.txt are closed to governors, so that they
-# always end up with this law. An independent ruler still inherits as before.
+﻿# Nobody in an administrative realm chooses who follows them: the office goes to the best
+# candidate. The two ways to inherit in tct_laws.txt are closed to these rulers, so that
+# they always end up with this law.
+#
+# The ruler at the top needs it too. When only governors had it, the game crashed within
+# about 200 years, often after a governor inherited the throne.
 tct_appointment_law = {
 	law_group_type = succession_order_laws
 	index = 5
 
-	can_keep = { tct_is_governor = yes }
-	can_have = { tct_is_governor = yes }
-	should_start_with = { tct_is_governor = yes }
+	can_keep = { government_has_mechanic = administrative }
+	can_have = { government_has_mechanic = administrative }
+	should_start_with = { government_has_mechanic = administrative }
 
 	succession = {
 		order_of_succession = appointment

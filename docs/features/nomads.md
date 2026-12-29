@@ -2,7 +2,7 @@
 
 A nomad ruler lives from a herd instead of taxes. The herd is kept in a yurt, which stands in the realm capital and moves with it. The example lets a ruler become a nomad, sell animals and settle down again.
 
-**Status: loads, and its tests passed in the game (1.21.2). The yurt window, herd growth and inheritance have not been tried by hand.**
+**Status: known crash. It loads, its tests passed in the game (1.21.2) and the windows open, but long games can crash when a nomad ruler dies.** Herd growth has not been tried by hand.
 
 No realm starts with this government. Take the decision "Example: Become a Nomad" as an independent ruler to see it. It needs the Khans of the Steppe DLC.
 
@@ -27,7 +27,7 @@ No realm starts with this government. Take the decision "Example: Become a Nomad
 - `uses_county_fertility` makes land feed the herd. The starting fertility is `county_fertility` in each [terrain type](terrain.md), and `tct_nomad_1` makes it grow.
 - **The herd is a currency.** `herd` works in any cost, as in `tct_sell_animals_decision` and `tct_yurt_herders`. In an effect, use `domicile = { change_herd = 100 }`.
 - Each nomad has a nomad title, which stands for the people and not for land. `tct_stopped_being_nomad` destroys it when its holder changes government.
-- Nomads keep the normal [succession laws](laws.md). `required_heir_government_types` in the holding limits who can inherit a camp, and `use_as_base_on_landed` gives an heir without land the same government.
+- Nomads have their own [succession law](laws.md), `single_heir_succession_kurultai_law` in `common/laws/tct_nomad_laws.txt`. The game's code looks it up by that name. `required_heir_government_types` in the holding limits who can inherit a camp, and `use_as_base_on_landed` gives an heir without land the same government.
 - Only the ruler changes. Vassals stay settled, and so do counties that a nomad conquers later.
 - A nomad can't become an adventurer by decision, and has to settle down first. A player who loses all land still gets a camp, as described in [Landless adventurers](landless.md).
 
@@ -46,7 +46,7 @@ The yurt's pictures, icons and sounds are vanilla's too.
 
 ## Known problem
 
-A realm that started as nomads ran for 244 years without a crash. When a nomad's heir took over, the game sometimes logged "unhandled succession order [invalid]" for the new nomad title. We haven't found out why yet.
+**Long games can crash when a nomad ruler dies.** One realm that started as nomads ran for 244 years without a crash. With all three realms as nomads, three runs out of three crashed after 31 to 124 years, at the moment a nomad ruler died. We have not found out why yet.
 
 ## What we left out
 
