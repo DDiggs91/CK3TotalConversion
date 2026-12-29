@@ -1,0 +1,4 @@
+﻿NTrade = {
+	# Vanilla starts markets on its fourth toll level, and we have only one
+	DEFAULT_TOLL_LEVEL = 0
+}

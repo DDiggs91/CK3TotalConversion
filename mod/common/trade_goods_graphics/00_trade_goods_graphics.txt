@@ -1,1 +1,14 @@
-﻿# Overrides vanilla: these are pictures on the map for trade goods, which we have none of.
+﻿# Overrides vanilla: its models are for vanilla's trade goods, which are gone.
+# What stands near a holding that produces enough of a good. The models are vanilla's.
+# The game's code looks up "default" by name.
+default = {
+	trade_good_type = trade_good_wood
+	minimum_produced = 1
+	asset = "logging_camp_mesh"
+}
+
+tct_textiles = {
+	trade_good_type = trade_good_textiles
+	minimum_produced = 1
+	asset = "resource_cotton_mesh"
+}

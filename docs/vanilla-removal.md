@@ -60,7 +60,7 @@ With all of `common` except its settings removed, the interface files have about
 - [tools/vanilla-keep.txt](../tools/vanilla-keep.txt) lists the folders we keep. It is the current list, and differs a little from the research above.
 - `python3 tools/clear_vanilla.py` writes a `replace_path` line to `mod/descriptor.mod` for every other folder in `common`, `events` and `history`. Run it after changing the list, and after every game update.
 - Files named `tct_code_needs.txt` hold empty versions of things the game's code looks up by name.
-- Some named items have no stub yet: `migration_cb`, `task_accept_culture`, `find_follower_of_faith`, `mandala_capital_01`, the voting threshold law, the wood price modifier, and the contracts named in the table below. Add them if the game asks for them.
+- Some named items have no stub yet: `migration_cb`, `task_accept_culture`, `find_follower_of_faith`, `mandala_capital_01`, the voting threshold law, and the contracts named in the table below. Add them if the game asks for them.
 - `common/scripted_rules/tct_rules.txt` answers the 70 yes-or-no questions in vanilla's `00_rules.txt`, such as who can be a knight. Clearing the folder removes the answers.
 - Clearing also removes ordinary actions, such as declaring war, marrying and granting titles. The template has small versions of [the most common ones](features/interactions.md). Any others are gone until someone adds them.
 - Vanilla's scripts also did quiet work that is easy to miss, such as moving guests between courts and choosing which people to create. The template [does this itself](features/guests.md).

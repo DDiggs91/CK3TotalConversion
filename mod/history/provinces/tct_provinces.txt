@@ -33,7 +33,13 @@
 	culture = tct_northern
 	faith = tct_sun_faith
 	holding = castle_holding
-	990.1.1 = { province_size = 3 }
+	# Makes wood and needs textiles, for the trade example
+	990.1.1 = {
+		province_size = 3
+		districts = {
+			district = { type = tct_wood_district }
+		}
+	}
 }
 5 = {
 	holding = city_holding
@@ -49,7 +55,13 @@
 	culture = tct_northern
 	faith = tct_sun_faith
 	holding = castle_holding
-	990.1.1 = { province_size = 3 }
+	# Makes textiles and needs wood, for the trade example
+	990.1.1 = {
+		province_size = 3
+		districts = {
+			district = { type = tct_textile_district }
+		}
+	}
 }
 8 = {
 	holding = city_holding

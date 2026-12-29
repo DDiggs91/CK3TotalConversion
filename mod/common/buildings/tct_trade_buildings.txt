@@ -1,0 +1,47 @@
+﻿# Each building makes one good and needs the other. Neither market makes both, so
+# both needs stay unmet until a route joins the two markets.
+tct_wood_yard_1 = {
+	type_icon = "resource_buildings/carpenter.dds"
+	construction_time = 365
+	cost = { gold = 100 }
+
+	province_modifier = {
+		trade_good_wood_production_add = 60
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = 30
+		# Only while the need is met. This is what the ruler gains from the route.
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = 1
+			}
+		}
+	}
+
+	ai_value = { base = 10 }
+}
+
+tct_weaving_house_1 = {
+	type_icon = "resource_buildings/cotton_buildings.dds"
+	construction_time = 365
+	cost = { gold = 100 }
+
+	province_modifier = {
+		trade_good_textiles_production_add = 60
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 30
+		# Only while the need is met. This is what the ruler gains from the route.
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = 1
+			}
+		}
+	}
+
+	ai_value = { base = 10 }
+}

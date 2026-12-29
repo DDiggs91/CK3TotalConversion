@@ -1,0 +1,10 @@
+﻿# Which counties can produce each good. The districts check this before they can be built.
+# The two counties are in different duchies, because each duchy is one market and
+# goods only need a route when they go from one market to another.
+trade_good_wood = {
+	counties = { c_tct_pine }
+}
+
+trade_good_textiles = {
+	counties = { c_tct_harbour }
+}

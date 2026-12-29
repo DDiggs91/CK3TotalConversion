@@ -1,0 +1,12 @@
+﻿# A trade route needs a road between its two markets. This one joins the capitals of
+# the Highlands and the North Coast. Each province must touch the next one.
+tct_frost_to_harbour_road = {
+	# The game does not draw a road of tier 0 at the start. Ours has no shape to draw yet.
+	tier = 0
+	provinces = {
+		1 # Frost 1
+		4 # Pine 1
+		8 # Harbour 2
+		7 # Harbour 1
+	}
+}
