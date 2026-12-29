@@ -13,8 +13,10 @@ from trim_vanilla import Node, parse
 SHOWN_VALUES = {
     "appointment_investment_cap",
     "appointment_title_value",
+    "character_difficulty_value",
     "child_examination_success_chance_value",
     "debate_outcome_value",
+    "destiny_score_interest",
     "disciples_limit_value",
     "hunt_success_chance_value",
     "inspection_success_chance_value",

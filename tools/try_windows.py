@@ -41,7 +41,7 @@ WINDOWS = {
     for name in """activity_list_window activity_log build_queue character character_finder character_focus
     council_window court_window decisions designate_heir diarchy dynasty_tree_view epidemics
     factions_window find_title geographical_regions government_administration hud_ruler_objective
-    intrigue_window inventory kill_list knights ledger legends lifestyle lineage_view
+    intrigue_window inventory kill_list knights ledger legends lineage_view
     manage_tax_slots memories message_settings military my_realm organization outliner raid situations
     trade_window travel_planner treasury_budget_change""".split()
 }
@@ -56,7 +56,6 @@ WINDOWS |= {
     "add_culture_tradition": in_scope("culture", "add_culture_tradition"),
     "dynasty_house_view": in_scope("house", "dynasty_house_view"),
     "dynasty_house_view foreign": in_scope("title:k_tct_east.holder.house", "dynasty_house_view"),
-    "dynasty_legacy_window": in_scope("dynasty", "dynasty_legacy_window"),
     "character foreign": in_scope("title:k_tct_east.holder", "character"),
     "holding_view": in_scope("capital_province", "holding_view"),
     "holding_view foreign": in_scope("title:k_tct_east.holder.capital_province", "holding_view"),
@@ -74,7 +73,10 @@ for path in sorted((ck3.REPO / "mod/common").glob("*/tct_*.txt")) + sorted((ck3.
         for name in re.findall(r"^(tct_\w+) = \{", path.read_text(encoding="utf-8-sig"), re.MULTILINE):
             WINDOWS[f"{view} {name}"] = f"open_view_data = {{ view = {view} data = {kind}:{name} player = this }}"
 # These pause the game, so each needs a start of its own. They come last.
-WINDOWS |= {name: f"open_view_data = {{ view = {name} player = this }}" for name in ("royal_court", "barbershop")}
+WINDOWS |= {name: f"open_view_data = {{ view = {name} player = this }}" for name in ("lifestyle", "royal_court", "barbershop")}
+WINDOWS["dynasty_legacy_window"] = in_scope("dynasty", "dynasty_legacy_window")
+# Last, because the player goes on as their heir and nothing is left to open windows for the old ruler.
+WINDOWS["player_death"] = "death = natural"
 
 
 def script(windows: dict[str, str], setup: str) -> str:
