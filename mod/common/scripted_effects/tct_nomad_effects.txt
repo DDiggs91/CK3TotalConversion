@@ -1,0 +1,49 @@
+﻿# Used on a ruler with land. The land changes first, because a nomad needs a camp to live in.
+tct_become_nomad_effect = {
+	save_scope_as = tct_nomad
+	every_held_title = {
+		limit = {
+			tier = tier_county
+			exists = title_province
+		}
+		title_province = { set_holding_type = nomad_holding }
+	}
+	change_government = nomad_government
+	# The game's code may have made this title already. It belongs to the nomads
+	# themselves, not to any land.
+	if = {
+		limit = {
+			NOT = {
+				any_held_title = { is_nomad_title = yes }
+			}
+		}
+		create_nomad_title = {
+			name = tct_nomad_title_name
+			holder = scope:tct_nomad
+			government = nomad_government
+			save_scope_as = tct_nomad_title
+		}
+	}
+	domicile ?= { change_herd = 500 }
+}
+
+# The way back. tct_stopped_being_nomad removes the nomad title afterwards.
+tct_settle_down_effect = {
+	every_held_title = {
+		limit = {
+			tier = tier_county
+			title_province ?= { has_holding_type = nomad_holding }
+		}
+		title_province = { set_holding_type = castle_holding }
+	}
+	change_government = tct_council_government
+}
+
+tct_end_nomad_title_effect = {
+	save_scope_as = tct_old_nomad
+	every_held_title = {
+		limit = { is_nomad_title = yes }
+		save_scope_as = tct_old_nomad_title
+		scope:tct_old_nomad = { destroy_title = scope:tct_old_nomad_title }
+	}
+}

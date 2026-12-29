@@ -49,4 +49,5 @@ The results below are from 1.21.2 on 28 and 29 December 2026. The tests check ea
 | Gameplay | [Activities](features/activities.md) | Loads, and its tests passed in the game |
 | Gameplay | [Travel](features/travel.md) | Loads, and its tests passed in the game |
 | Gameplay | [Landless adventurers](features/landless.md) | Drafted, not run in the game yet |
+| Gameplay | [Nomads](features/nomads.md) | Drafted, not run in the game yet |
 | Gameplay | [Lifestyles](features/lifestyles.md) | Loads, and its tests passed in the game |

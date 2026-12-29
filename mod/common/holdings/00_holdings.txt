@@ -17,13 +17,24 @@ church_holding = {
 	can_be_inherited = yes
 }
 
-# No province has these four, but vanilla's code and windows look them up by name.
-tribal_holding = { primary_district = tribal_holding_district }
-temple_citadel_holding = { primary_district = temple_citadel_holding_district }
+# For nomads. No province has one at the start: tct_become_nomad_effect creates them.
 nomad_holding = {
 	primary_district = nomad_holding_district
+	counts_toward_domain_limit_if_disabled = no
+	can_be_inherited = yes
 	required_heir_government_types = { nomad_government }
+	# Vanilla's names. The game's code may read them.
+	parameters = {
+		no_sprawl
+		no_buildings
+		no_levies
+		county_fertility
+	}
 }
+
+# No province has these three, but vanilla's code and windows look them up by name.
+tribal_holding = { primary_district = tribal_holding_district }
+temple_citadel_holding = { primary_district = temple_citadel_holding_district }
 herder_holding = {
 	primary_district = herder_holding_district
 	required_heir_government_types = { nomad_government herder_government }

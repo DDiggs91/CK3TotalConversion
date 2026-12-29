@@ -1,0 +1,35 @@
+﻿# A main building with no previous_building is built for free when the yurt is made.
+tct_yurt_main = {
+	slot_type = main
+	construction_time = 1
+	allowed_domicile_types = { tct_yurt }
+
+	character_modifier = { domicile_monthly_prestige_add = 0.5 }
+	ai_value = { value = 1000 }
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_yurt_main.dds"
+		texture = "gfx/interface/window_domiciles/main_yurt_01.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/main_yurt_01_mask.png"
+		soundeffect = "event:/DLC/CE2/UI/camp_buildings/ce2_ui_domicile_buildings_mainYurt"
+	}
+}
+
+# Paid for with animals
+tct_yurt_herders = {
+	construction_time = 180
+	allowed_domicile_types = { tct_yurt }
+
+	cost = { herd = 200 }
+	refund = { herd = 100 }
+
+	character_modifier = { herd_capacity_add = 500 }
+	ai_value = { value = 100 }
+
+	asset = {
+		icon = "gfx/interface/icons/domicile_building/domicile_herd_capacity_yurt.dds"
+		texture = "gfx/interface/window_domiciles/herd_welfare_yurt.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/herd_welfare_yurt_mask.png"
+		soundeffect = "event:/DLC/CE2/UI/camp_buildings/ce2_ui_domicile_buildings_herdWelfareYurt"
+	}
+}

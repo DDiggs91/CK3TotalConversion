@@ -79,13 +79,30 @@ tct_temple_1 = {
 	}
 }
 
+# The camp of a nomad ruler. See docs/features/nomads.md.
+tct_nomad_1 = {
+	type_icon = "holding_buildings/nomadic_settlement.dds"
+	construction_time = 365
+
+	asset = {
+		type = pdxmesh
+		name = "mpo_mongol_01_mesh"
+		illustration = "gfx/interface/illustrations/holding_types/mpo_nomad_holding.dds"
+		soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mongolian_city"
+	}
+
+	province_modifier = {
+		# Pasture recovers under nomads. More fertile land feeds more animals.
+		county_fertility_growth_add = 1
+		# See county_control_level_0 in common/modifiers/tct_basic_modifiers.txt
+		control_baseline_add = 100
+		province_size_baseline_add = 50
+	}
+}
+
 # For holdings that no province has. Each district needs its own.
 tct_tribal_1 = {
 	type_icon = "holding_buildings/tribe.dds"
-	construction_time = 365
-}
-tct_nomad_1 = {
-	type_icon = "holding_buildings/nomadic_settlement.dds"
 	construction_time = 365
 }
 tct_herder_1 = {

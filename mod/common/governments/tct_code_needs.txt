@@ -24,14 +24,6 @@ holy_order_government = {
 	color = { 120 120 120 }
 }
 
-nomad_government = {
-	mechanic_type = nomad
-	is_mechanic_type_default = yes
-	primary_holding = castle_holding
-	can_get_government = { always = no }
-	color = { 120 120 120 }
-}
-
 herder_government = {
 	mechanic_type = herder
 	is_mechanic_type_default = yes
