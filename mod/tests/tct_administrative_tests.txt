@@ -25,14 +25,17 @@ tct_administrative_realm_changes_together = {
 	}
 }
 
-# A king's title is inherited, a governor's office is not.
-tct_administrative_only_governors_are_appointed = {
+# The game crashes after some years if the king keeps the normal inheritance.
+tct_administrative_everyone_is_appointed = {
 	character_target = tct0011
 	target = {
 		flag = governor
 		character_target = tct0014
 	}
-	expect = { has_realm_law = tct_eldest_child_law }
+	expect = {
+		has_realm_law = tct_appointment_law
+		NOT = { has_realm_law = tct_eldest_child_law }
+	}
 	expect = {
 		scope:governor = { has_realm_law = tct_appointment_law }
 		title:c_tct_dune = { has_order_of_succession = appointment }

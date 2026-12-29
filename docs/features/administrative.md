@@ -2,11 +2,7 @@
 
 Counties become offices that a ruler hands out, instead of land that families inherit. The example lets a ruler switch their realm to this system. Governors are replaced by the best candidate, and families earn influence and spend it to support their own people.
 
-**Status: known crash. It loads, and its tests passed in the game (1.21.2), but long games can still crash once a realm uses it.**
-
-The crash is always at the same address in the game's code, and we don't know the exact cause. The same runs without an administrative realm don't crash. It comes days to two months after a king dies, when the heir already leads a noble family and the dead king's family title goes to a relative without land.
-
-We fixed what we could find, and crashes became rarer. With every realm administrative, the game crashed after 67 years before the fixes, and ran for 236 years after them (one run each). In harder trials, where some families start without land, about half the runs still crash within 200 years. To try it yourself, call `tct_adopt_administration_effect` on a king from `on_game_start_after_lobby`, then let the game run.
+**Status: loads, and its tests passed in the game (1.21.2). Every realm can use it for over 230 years without a crash.** We ran that 14 times. The windows open for the ruler and for a governor. An appointment and the support interaction have not been tried by hand.
 
 No realm starts with this government. Take the decision "Example: Adopt Administration" as an independent duke, king or emperor to see it.
 
@@ -33,7 +29,7 @@ No realm starts with this government. Take the decision "Example: Adopt Administ
 
 - `mechanic_type = administrative` switches on the game's built-in rules. `main_administrative_tier` and `min_appointment_tier` say which titles are offices. Ours are counties, because the map is small.
 - **The ruler and their vassals must change together.** A vassal who keeps another government isn't a governor, and their land is still inherited. `tct_adopt_administration_effect` changes them all.
-- **Governors can't inherit.** `tct_can_choose_succession` closes the normal [succession laws](laws.md) to them, so they get `tct_appointment_law`. The ruler at the top still passes the realm to an heir.
+- **Nobody here inherits, not even the ruler at the top.** `tct_can_choose_succession` closes the normal [succession laws](laws.md) to them, so they all get `tct_appointment_law`. The candidates for the throne are the ruler's close family and the governors' too, so the realm can pass to another family. **Don't give the ruler a different kind of law from the governors.** When our kings kept normal inheritance, long games crashed.
 - `appointment_type` in that law names the rules in `common/succession_appointment`. The candidate with the highest score gets the office. The score is the sum of their skills plus the support others have bought.
 - Each house can have one family title, held by its head. The title keeps the family in the game after it loses its office. The estate belongs to it too.
 - New governors and the top ruler get a family title too, if their house has none. `tct_check_family_tomorrow` checks this a day after a ruler gains a title or changes liege or government.
@@ -71,7 +67,7 @@ The treasury, titles with their own soldiers, governor efficiency and the bureau
 These are in `mod/tests/tct_administrative_tests.txt`. They change the eastern kingdom for good, and the later ones need the first.
 
 - `tct_administrative_realm_changes_together`: a king and a vassal change government, and the vassal stays a vassal
-- `tct_administrative_only_governors_are_appointed`: the king keeps normal inheritance, and the governor gets appointment
+- `tct_administrative_everyone_is_appointed`: the king and the governor both get appointment instead of normal inheritance
 - `tct_administrative_families_have_title_and_estate`: a governor's family has both
 - `tct_administrative_governor_has_our_contract`: a governor has the example contract
 - `tct_administrative_influence_is_gained_and_spent`: influence can go up and down

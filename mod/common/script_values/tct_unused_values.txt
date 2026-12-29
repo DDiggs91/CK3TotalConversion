@@ -86,3 +86,5 @@ movement_power_character_individual_value = { value = 0 }
 # How hard and how interesting an heir would be to play. The window after a player's death asks.
 character_difficulty_value = { value = 0 }
 destiny_score_interest = { value = 0 }
+governor_efficiency_presented = { value = 0 }
+pam_knows_rite_level = { value = 0 }

@@ -3,8 +3,7 @@ tct_eldest_child_law = {
 	law_group_type = succession_order_laws
 	index = 0
 
-	# Camps and governors have their own laws. See tct_landless_laws.txt and
-	# tct_administrative_laws.txt.
+	# Camps, nomads and administrative rulers have their own laws, in the other files here.
 	can_keep = { tct_can_choose_succession = yes }
 	can_have = { tct_can_choose_succession = yes }
 	can_title_have = { always = yes }

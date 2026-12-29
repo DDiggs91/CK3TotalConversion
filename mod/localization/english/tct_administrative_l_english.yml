@@ -6,7 +6,7 @@
  tct_administrative_government_vassals_label: "Governors owe [obligations|E] based on the type of their province"
 
  tct_appointment_law: "Appointment"
- tct_appointment_law_effects: "The office goes to the candidate with the highest score."
+ tct_appointment_law_effects: "The office or realm goes to the candidate with the highest score."
  tct_candidate_skills: "Sum of all skills"
 
  tct_governor: "Governor's Contract"
@@ -34,7 +34,7 @@
  tct_estate_house_domicile_building_desc: "The main house of the family. It earns influence."
 
  tct_adopt_administration_decision: "Example: Adopt Administration"
- tct_adopt_administration_decision_desc: "Turn the counties of your vassals into offices. When a governor dies, the best candidate takes over."
+ tct_adopt_administration_decision_desc: "Turn the counties of your vassals into offices. When you or a governor dies, the best candidate takes over."
  tct_adopt_administration_decision_tooltip: "You and your vassals become administrative"
  tct_adopt_administration_decision_confirm: "Appoint the governors"
  tct_adopt_administration_decision_effect_tt: "You and your vassals change to the Example Administration. Each ruling family gets a family title, an estate and 100 influence."
@@ -42,3 +42,9 @@
  tct_influence_candidacy_desc: "Spend influence to raise this person's score for an office."
  tct_support_limit_reached_tt: "You can still give this candidate more support"
  tct_change_province_desc: "Choose what this governor's province is for."
+ tct_unused_province: "Unused"
+ tct_unused_province_short: "Unused"
+ tct_unused_guarantee: "Unused"
+ tct_unused_guarantee_short: "Unused"
+ tct_unused_obligation: "Unused"
+ tct_unused_obligation_short: "Unused"

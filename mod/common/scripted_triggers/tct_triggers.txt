@@ -10,10 +10,14 @@ tct_is_available_adult = {
 	}
 }
 
-# Rulers with a camp or an appointed office have a fixed succession law. The rest can choose.
+# Nomads, landless adventurers and administrative rulers have a fixed succession law. The
+# rest can choose.
 tct_can_choose_succession = {
-	NOT = { government_has_flag = government_is_landless_adventurer }
-	tct_is_governor = no
+	NOR = {
+		government_has_flag = government_is_landless_adventurer
+		government_has_flag = government_is_nomadic
+	}
+	NOT = { government_has_mechanic = administrative }
 }
 
 # Free to marry someone. The faith and the law decide how many spouses are allowed.
