@@ -187,10 +187,6 @@ headgear_religious = {
 		}
 		weight = {
 			base = 0
-			modifier = {
-				add = 120
-				has_title = title:k_papal_state
-			}
 		}
 	}
 	catholic_archbishop = {

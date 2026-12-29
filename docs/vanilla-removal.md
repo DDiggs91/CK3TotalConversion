@@ -103,7 +103,6 @@ We found each of these by loading the game. Most give no useful error.
 | Missing | What happens |
 |---|---|
 | A type in `common/spiritual_fulfillment` with no `religions` list | Crash as soon as play starts, once a character has a trait their faith calls a virtue or a sin |
-| The title `k_papal_state` (suspected, not confirmed) | Crash when a title's window opens. The window looks up the holder of this title. Ours is empty, in `common/landed_titles/tct_code_needs.txt`. |
 | Any epidemic type | The graphics card reports "Failed creating buffer" |
 | A main district for each holding | Errors for every holding |
 | Your government's name in the define `NGovernment.GOVERNMENT_TYPES` | The game does not accept the government |

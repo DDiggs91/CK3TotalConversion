@@ -1,9 +1,0 @@
-﻿# Vanilla's title window compares the holder of every inherited title with the holder of
-# this one. Nobody can create or hold it here.
-k_papal_state = {
-	color = { 200 200 200 }
-	capital = c_tct_harbour
-	landless = yes
-	can_create = { always = no }
-	ai_primary_priority = { add = -1000 }
-}
