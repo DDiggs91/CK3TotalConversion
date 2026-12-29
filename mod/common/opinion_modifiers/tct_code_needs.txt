@@ -1,2 +1,12 @@
 ﻿# The game's code looks this up by name, so it must exist. It does nothing here.
 scheming_against_me = { opinion = -50 }
+
+# The game's code looks these up by name. They change nothing here.
+destroyed_title = { opinion = 0 }
+opinion_of_predecessor = { opinion = 0 }
+pressed_my_claim = { opinion = 0 }
+revoked_title = { opinion = 0 }
+schemed_against_me = { opinion = 0 }
+usurped_title = { opinion = 0 }
+voting_for_me_opinion = { opinion = 0 }
+voting_for_my_candidate_opinion = { opinion = 0 }

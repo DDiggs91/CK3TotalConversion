@@ -245,3 +245,27 @@ refill_maa_interaction = {
 	is_shown = { always = no }
 	auto_accept = yes
 }
+
+harm_candidacy_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+blackmail_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+offer_tributary_status_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+select_ghw_beneficiary_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}

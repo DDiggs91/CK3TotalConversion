@@ -1,0 +1,9 @@
+﻿# The game's code looks these up by name, so they must exist. No law uses them.
+celestial_civic_governor = {
+	default_candidates = { holder_close_family }
+	candidate_score = { value = 0 }
+}
+celestial_military_governor = {
+	default_candidates = { holder_close_family }
+	candidate_score = { value = 0 }
+}

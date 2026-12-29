@@ -1,0 +1,22 @@
+﻿# The game's code looks these up by name, so they must exist. No contract group uses them.
+celestial_provinces = {
+	display_mode = hidden
+	is_shown = { always = no }
+	obligation_levels = {
+		tct_unused_province = { default = yes }
+	}
+}
+suzerain_war_participation_guarantee = {
+	display_mode = hidden
+	is_shown = { always = no }
+	obligation_levels = {
+		tct_unused_guarantee = { default = yes }
+	}
+}
+tributary_war_participation_obligation = {
+	display_mode = hidden
+	is_shown = { always = no }
+	obligation_levels = {
+		tct_unused_obligation = { default = yes }
+	}
+}
