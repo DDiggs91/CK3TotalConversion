@@ -27,9 +27,10 @@ tct_become_nomad_effect = {
 	domicile ?= { change_herd = 500 }
 }
 
-# The way back. tct_stopped_being_nomad removes the nomad title afterwards.
+# The way back
 tct_settle_down_effect = {
 	change_government = tct_council_government
+	tct_end_nomad_title_effect = yes
 	# Whatever the game did not turn into a castle by itself
 	every_held_title = {
 		limit = {
