@@ -139,6 +139,10 @@ cloaks_situational = {
 		outfit_tags = { travel_cloak }
 		weight = {
 			base = 0
+			modifier = {
+				factor = 0
+				government_has_flag = government_is_landless_adventurer
+			}
 		}
 	}
 	ep2_mena_travel_cloak = {
@@ -153,6 +157,10 @@ cloaks_situational = {
 		outfit_tags = { travel_cloak }
 		weight = {
 			base = 0
+			modifier = {
+				factor = 0
+				government_has_flag = government_is_landless_adventurer
+			}
 		}
 	}
 	ep1_adventurer_cloak = {

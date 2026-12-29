@@ -6,7 +6,10 @@ paper_map_style_western = {
 paper_map_style_newsletter = {
 	is_shown = {
 		exists = culture
-		government_has_flag = government_is_republic
+		OR = {
+			government_has_flag = government_is_republic
+			government_has_flag = government_is_landless_adventurer
+		}
 	}
 	texture = "titus_flatmap_newsletter.dds"
 	requires_newsletter = yes

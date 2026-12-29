@@ -1,0 +1,67 @@
+﻿# Give up land and take to the road.
+tct_become_adventurer_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
+	}
+	decision_group_type = major
+	desc = tct_become_adventurer_decision_desc
+	selection_tooltip = tct_become_adventurer_decision_tooltip
+
+	# The computer never chooses this
+	ai_check_interval = 0
+
+	is_shown = {
+		is_landed = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = tct_become_adventurer_needs_receiver_tt
+			OR = {
+				primary_heir ?= { this != root }
+				liege != root
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		tct_is_available_adult = yes
+		is_at_war = no
+	}
+
+	effect = {
+		custom_tooltip = tct_become_adventurer_effect_tt
+		hidden_effect = { tct_choose_adventure_effect = yes }
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# The simple way to fill up again. Without provisions, moving the camp goes badly.
+tct_buy_provisions_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	desc = tct_buy_provisions_decision_desc
+	selection_tooltip = tct_buy_provisions_decision_tooltip
+
+	ai_check_interval = 0
+
+	is_shown = {
+		government_has_flag = government_is_landless_adventurer
+	}
+
+	is_valid_showing_failures_only = {
+		tct_is_available_adult = yes
+	}
+
+	cost = { gold = 25 }
+
+	effect = {
+		domicile ?= { change_provisions = 500 }
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

@@ -22,6 +22,12 @@ martial = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_martial"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = army_camp
+	}
+	background = {
 		reference = armory
 	}
 }
@@ -48,6 +54,12 @@ intrigue = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intrigue"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = corridor_night
@@ -106,6 +118,12 @@ love = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_love"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = terrain
+	}
+	background = {
 		reference = garden
 	}
 }
@@ -120,6 +138,12 @@ marriage = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_marriage"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = ep3_relaxing_tent
+	}
+	background = {
 		reference = sitting_room
 	}
 }
@@ -132,6 +156,12 @@ friendly = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_relation_friendly"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = ep3_relaxing_tent
 	}
 	background = {
 		trigger = {
@@ -152,6 +182,12 @@ unfriendly = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_relation_unfriendly"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = ep3_relaxing_tent
 	}
 	background = {
 		trigger = {
@@ -370,6 +406,12 @@ plague = {
 		reference = "event:/DLC/FP4/SFX/Events/Themes/sfx_event_theme_type_epidemic_lvl_05"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = ep3_relaxing_tent
+	}
+	background = {
 		reference = ce1_condemned_village
 	}
 }
@@ -384,6 +426,12 @@ faith = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_faith"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = terrain
+	}
+	background = {
 		reference = temple
 	}
 }
@@ -396,6 +444,12 @@ christian = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_faith"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = terrain
 	}
 	background = {
 		reference = temple
@@ -686,6 +740,12 @@ memory_formative = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_medicine"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = terrain
+	}
+	background = {
 		reference = bp2_nursery
 	}
 }
@@ -706,6 +766,12 @@ generic_intrigue_scheme = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intrigue"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
+	}
+	background = {
 		reference = corridor_night
 	}
 }
@@ -718,6 +784,12 @@ murder_scheme = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intrigue"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = corridor_night
@@ -734,6 +806,12 @@ abduct_scheme = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intrigue"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
+	}
+	background = {
 		reference = corridor_night
 	}
 }
@@ -746,6 +824,12 @@ fabricate_hook_scheme = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intrigue"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = corridor_night
@@ -762,6 +846,12 @@ claim_throne_scheme = {
 		reference = event:/SFX/Events/Themes/sfx_event_theme_type_corruption
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = ep3_relaxing_tent
+	}
+	background = {
 		reference = throne_room
 	}
 }
@@ -774,6 +864,12 @@ seduce_scheme = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_seduction"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = sitting_room
@@ -790,6 +886,12 @@ romance_scheme = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_love"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = terrain
+	}
+	background = {
 		reference = garden
 	}
 }
@@ -802,6 +904,12 @@ befriend_scheme = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_relation_friendly"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = sitting_room
@@ -831,6 +939,12 @@ republic_intrigue_scheme = {
 			scope:scheme = {}
 		}
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intrigue"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = ep3_medi_study
@@ -875,6 +989,12 @@ diplomacy_family_focus = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_dynasty"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
+	}
+	background = {
 		reference = sitting_room
 	}
 }
@@ -901,6 +1021,12 @@ martial_authority_focus = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_martial"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = army_camp
 	}
 	background = {
 		reference = throne_room
@@ -973,6 +1099,12 @@ intrigue_skulduggery_focus = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intrigue"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
+	}
+	background = {
 		reference = corridor_night
 	}
 }
@@ -987,6 +1119,12 @@ intrigue_temptation_focus = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_seduction"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
+	}
+	background = {
 		reference = relaxing_room
 	}
 }
@@ -999,6 +1137,12 @@ intrigue_intimidation_focus = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intimidation"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = dungeon
@@ -1041,6 +1185,12 @@ learning_theology_focus = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_faith"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = terrain
 	}
 	background = {
 		reference = temple
@@ -1088,6 +1238,12 @@ study_faith = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_faith"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = terrain
 	}
 	background = {
 		reference = study
@@ -1331,6 +1487,12 @@ prison = {
 	}
 	background = {
 		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = dungeon
+	}
+	background = {
+		trigger = {
 			OR = {
 				is_in_prison_type = house_arrest
 				AND = {
@@ -1468,6 +1630,12 @@ pet = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_dynasty"
 	}
 	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = terrain
+	}
+	background = {
 		reference = garden
 	}
 }
@@ -1480,6 +1648,12 @@ secret = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intrigue"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = corridor_night
@@ -1534,6 +1708,12 @@ death = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_health_bad"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = sitting_room
@@ -2017,6 +2197,12 @@ harrying = {
 	}
 	sound = {
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_intimidation"
+	}
+	background = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = bp1_bonfire
 	}
 	background = {
 		reference = throne_room

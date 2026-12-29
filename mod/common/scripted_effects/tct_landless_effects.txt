@@ -1,0 +1,106 @@
+﻿# Makes someone an adventurer with a new camp. They should have no land left. The order
+# matters: the government needs the title, and the camp comes with the government.
+tct_become_adventurer_effect = {
+	save_scope_as = tct_adventurer
+	create_adventurer_title = {
+		name = tct_camp_title_name
+		holder = scope:tct_adventurer
+		save_scope_as = tct_camp_title
+	}
+	# How the rest of our script recognises a camp title
+	scope:tct_camp_title = { set_variable = tct_is_camp }
+	change_government = landless_adventurer_government
+	if = {
+		limit = {
+			NOT = { has_realm_law = tct_camp_law }
+		}
+		add_realm_law = tct_camp_law
+	}
+	domicile ?= { change_provisions = 1000 }
+	tct_find_contracts_effect = yes
+}
+
+# Gives all land away first: to the heir, or to the liege if there is no heir.
+tct_choose_adventure_effect = {
+	save_scope_as = tct_adventurer
+	# Stops tct_lost_all_land from doing the same work again
+	add_character_flag = {
+		flag = tct_giving_up_land
+		days = 1
+	}
+	if = {
+		limit = { exists = primary_heir }
+		primary_heir = { save_scope_as = tct_land_receiver }
+	}
+	else = {
+		liege = { save_scope_as = tct_land_receiver }
+	}
+	every_held_title = {
+		limit = {
+			tier >= tier_county
+			is_landless_type_title = no
+		}
+		add_to_list = tct_given_titles
+	}
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	every_in_list = {
+		list = tct_given_titles
+		change_title_holder_include_vassals = {
+			holder = scope:tct_land_receiver
+			change = scope:change
+		}
+	}
+	resolve_title_and_vassal_change = scope:change
+	tct_become_adventurer_effect = yes
+}
+
+# Destroys the camp title. The camp goes with it.
+tct_end_camp_effect = {
+	save_scope_as = tct_adventurer
+	every_held_title = {
+		limit = { has_variable = tct_is_camp }
+		save_scope_as = tct_old_camp
+		scope:tct_adventurer = { destroy_title = scope:tct_old_camp }
+	}
+}
+
+# Looks for work near the camp. The contract type decides who can offer it.
+tct_find_contracts_effect = {
+	if = {
+		limit = {
+			exists = domicile.domicile_location
+			NOT = { any_character_task_contract = { count >= 3 } }
+		}
+		populate_task_contracts_for_area = {
+			location = domicile.domicile_location
+			amount = 1
+			group = { tct_work_contracts }
+		}
+	}
+}
+
+# Hands COUNTY to ADVENTURER, who becomes a vassal of LIEGE.
+tct_settle_effect = {
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	$COUNTY$ = {
+		change_title_holder = {
+			holder = $ADVENTURER$
+			change = scope:change
+		}
+	}
+	$ADVENTURER$ = {
+		change_liege = {
+			liege = $LIEGE$
+			change = scope:change
+		}
+	}
+	resolve_title_and_vassal_change = scope:change
+}

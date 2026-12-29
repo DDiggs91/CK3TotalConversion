@@ -1,0 +1,2 @@
+﻿# What an adventurer pays for a county
+tct_land_price = 200

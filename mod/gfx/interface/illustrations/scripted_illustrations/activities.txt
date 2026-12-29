@@ -3,5 +3,15 @@ activity_guest_list = {
 	texture = "activity_backgrounds/garden.dds"
 }
 activity_intent_selection = {
+	texture = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+			NOR = {
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "event_scenes/genericcamp.dds"
+	}
 	texture = "council/bg_council_steward.dds"
 }

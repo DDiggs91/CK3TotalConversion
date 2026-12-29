@@ -257,8 +257,13 @@ can_hire_hireable_ruler_trigger = {
 	always = no
 }
 
+# Asked in the province to move to. scope:owner is the ruler who wants to move.
 can_move_domicile = {
-	always = no
+	exists = county
+	scope:owner = {
+		government_has_flag = government_is_landless_adventurer
+		tct_is_available_adult = yes
+	}
 }
 
 is_kurultai_succession_chaotic = {

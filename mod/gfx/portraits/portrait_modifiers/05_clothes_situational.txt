@@ -114,6 +114,10 @@ clothes_situational = {
 		}
 		weight = {
 			base = 0
+			modifier = {
+				factor = 0
+				government_has_flag = government_is_landless_adventurer
+			}
 		}
 	}
 	ep1_jester = {

@@ -1,0 +1,108 @@
+﻿# These change who holds land, so they only use people no other test needs.
+
+tct_landless_ruler_can_choose_the_life = {
+	character_target = tct0010
+	assert = { can_execute_decision = tct_become_adventurer_decision }
+}
+
+# The decision itself cannot be run from a test, so this runs its effect. She has no
+# children, so her liege gets the land.
+tct_landless_choice_makes_an_adventurer = {
+	character_target = tct0010
+	effect = { tct_choose_adventure_effect = yes }
+	expect = {
+		is_landed = no
+		has_government = landless_adventurer_government
+		has_realm_law = tct_camp_law
+		title:c_tct_vale.holder != root
+		domicile = {
+			is_domicile_type = tct_camp
+			has_domicile_building = tct_camp_main_tent
+			provisions >= 500
+		}
+	}
+}
+
+tct_landless_contract_can_succeed = {
+	character_target = tct0007
+	target = {
+		flag = employer
+		character_target = tct0006
+	}
+	effect = {
+		tct_become_adventurer_effect = yes
+		create_task_contract = {
+			task_contract_type = tct_repair_work
+			task_contract_tier = 1
+			location = scope:employer.capital_province
+			task_contract_employer = scope:employer
+			save_scope_as = contract
+		}
+		accept_task_contract = scope:contract
+		save_scope_value_as = {
+			name = gold_before
+			value = gold
+		}
+		scope:contract = { complete_task_contract = success }
+	}
+	expect = {
+		gold > scope:gold_before
+		scope:employer = {
+			has_opinion_modifier = {
+				target = root
+				modifier = tct_did_good_work_opinion
+			}
+		}
+	}
+}
+
+tct_landless_contract_can_fail = {
+	character_target = tct0012
+	target = {
+		flag = employer
+		character_target = tct0011
+	}
+	effect = {
+		tct_become_adventurer_effect = yes
+		create_task_contract = {
+			task_contract_type = tct_repair_work
+			task_contract_tier = 1
+			location = scope:employer.capital_province
+			task_contract_employer = scope:employer
+			save_scope_as = contract
+		}
+		accept_task_contract = scope:contract
+		scope:contract = { complete_task_contract = failure }
+	}
+	expect = {
+		scope:employer = {
+			has_opinion_modifier = {
+				target = root
+				modifier = tct_did_bad_work_opinion
+			}
+		}
+	}
+}
+
+# Gives up the county, then gets it back from the liege.
+tct_landless_adventurer_can_settle = {
+	character_target = tct0015
+	target = {
+		flag = liege
+		character_target = tct0011
+	}
+	effect = {
+		tct_choose_adventure_effect = yes
+		tct_settle_effect = {
+			ADVENTURER = root
+			LIEGE = scope:liege
+			COUNTY = title:c_tct_coast
+		}
+	}
+	expect = {
+		has_title = title:c_tct_coast
+		is_vassal_of = scope:liege
+		has_government = tct_council_government
+		NOT = { any_held_title = { has_variable = tct_is_camp } }
+	}
+}

@@ -3,12 +3,17 @@ tct_eldest_child_law = {
 	law_group_type = succession_order_laws
 	index = 0
 
+	# Camps have their own law, in tct_landless_laws.txt
+	can_have = {
+		NOT = { government_has_flag = government_is_landless_adventurer }
+	}
 	can_title_have = { always = yes }
-	# Cities and temples have their own laws, in tct_baron_laws.txt
+	# So do cities and temples, in tct_baron_laws.txt
 	should_start_with = {
 		NOR = {
 			government_has_flag = government_is_republic
 			government_has_flag = government_is_theocracy
+			government_has_flag = government_is_landless_adventurer
 		}
 	}
 
@@ -28,6 +33,10 @@ tct_shared_law = {
 	law_group_type = succession_order_laws
 	index = 1
 
+	# Camps have their own law, in tct_landless_laws.txt
+	can_have = {
+		NOT = { government_has_flag = government_is_landless_adventurer }
+	}
 	should_start_with = { always = no }
 
 	succession = {

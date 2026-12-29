@@ -1,0 +1,84 @@
+﻿# Work for a ruler near the camp. Accepting it leads to an event, and the choice there
+# ends the contract with one of the rewards below.
+tct_repair_work = {
+	group = tct_work_contracts
+	icon = "gfx/interface/icons/scheme_types/diplomacy.dds"
+
+	travel = no
+	use_diplomatic_range = no
+
+	weight = { value = 100 }
+
+	valid_to_create = {
+		government_has_flag = government_is_landless_adventurer
+		scope:employer ?= {
+			is_landed = yes
+			is_adult = yes
+			this != root
+		}
+	}
+	valid_to_accept = {
+		tct_is_available_adult = yes
+		# One job at a time
+		NOT = {
+			any_character_active_contract = { task_contract_type = tct_repair_work }
+		}
+	}
+	# Once accepted
+	valid_to_continue = {
+		task_contract_taker ?= {
+			is_alive = yes
+			government_has_flag = government_is_landless_adventurer
+		}
+		task_contract_employer ?= { is_landed = yes }
+	}
+	# While still on offer
+	valid_to_keep = {
+		task_contract_taker ?= {
+			government_has_flag = government_is_landless_adventurer
+		}
+		task_contract_employer ?= { is_landed = yes }
+	}
+
+	on_accepted = {
+		save_scope_as = tct_contract
+		task_contract_taker = {
+			trigger_event = {
+				id = tct_landless.2
+				days = 14
+			}
+		}
+	}
+
+	# complete_task_contract picks one of these by name
+	task_contract_reward = {
+		success = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = {
+					add_gold = 60
+					add_prestige = 100
+				}
+				task_contract_employer = {
+					add_opinion = {
+						target = root.task_contract_taker
+						modifier = tct_did_good_work_opinion
+					}
+				}
+			}
+		}
+		failure = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { add_prestige = -50 }
+				task_contract_employer = {
+					add_opinion = {
+						target = root.task_contract_taker
+						modifier = tct_did_bad_work_opinion
+					}
+				}
+			}
+		}
+	}
+}

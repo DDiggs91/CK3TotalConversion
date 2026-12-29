@@ -22,6 +22,7 @@ cloaks = {
 						is_ruler = yes
 						government_has_flag = government_is_theocracy
 					}
+					government_has_flag = government_is_landless_adventurer
 				}
 			}
 		}
@@ -219,6 +220,10 @@ cloaks = {
 		}
 		weight = {
 			base = 0
+			modifier = {
+				factor = 0
+				government_has_flag = government_is_landless_adventurer
+			}
 		}
 	}
 	fp4_western_era3_nobility_02_a = {
@@ -232,6 +237,10 @@ cloaks = {
 		}
 		weight = {
 			base = 0
+			modifier = {
+				factor = 0
+				government_has_flag = government_is_landless_adventurer
+			}
 			modifier = {
 				factor = 0
 				portrait_royalty_trigger = {
@@ -251,6 +260,10 @@ cloaks = {
 		}
 		weight = {
 			base = 0
+			modifier = {
+				factor = 0
+				government_has_flag = government_is_landless_adventurer
+			}
 			modifier = {
 				factor = 0
 				portrait_royalty_trigger = {

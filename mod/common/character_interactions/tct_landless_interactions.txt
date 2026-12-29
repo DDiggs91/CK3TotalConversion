@@ -1,0 +1,69 @@
+﻿# The way back to owning land: buy a county and become its seller's vassal.
+tct_buy_land_interaction = {
+	category = interaction_category_laamp
+	icon = purchase_land_interaction
+	desc = tct_buy_land_interaction_desc
+	target_type = title
+	target_source = recipient
+	target_filter = domain_titles
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	is_available = {
+		government_has_flag = government_is_landless_adventurer
+	}
+	# Vassals must rank below their liege, and the buyer will be a count
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = {
+			is_landed = yes
+			highest_held_title_tier >= tier_duchy
+		}
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			gold >= tct_land_price
+			is_at_war = no
+		}
+		scope:recipient = {
+			is_at_war = no
+			is_imprisoned = no
+		}
+	}
+	can_be_picked_title = {
+		scope:target = {
+			tier = tier_county
+			this != scope:recipient.capital_county
+		}
+	}
+
+	# tct_adventurer_settles ends the camp when the land changes hands
+	on_accept = {
+		scope:actor = {
+			pay_short_term_gold = {
+				target = scope:recipient
+				gold = tct_land_price
+			}
+		}
+		tct_settle_effect = {
+			ADVENTURER = scope:actor
+			LIEGE = scope:recipient
+			COUNTY = scope:target
+		}
+	}
+
+	ai_accept = {
+		base = -10
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = domicile_location_top_ruler
+	}
+	ai_frequency = 24
+	ai_will_do = { base = 100 }
+}

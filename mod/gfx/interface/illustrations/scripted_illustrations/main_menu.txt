@@ -1,6 +1,18 @@
 ﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
 main_menu_background = {
 	texture = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = "main_menu/ep3_frontend_adventurer.dds"
+	}
+	environment = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		reference = "environment_ep3_frontend_adventurer_main"
+	}
+	texture = {
 		reference = "main_menu/frontend_west.dds"
 	}
 	environment = {

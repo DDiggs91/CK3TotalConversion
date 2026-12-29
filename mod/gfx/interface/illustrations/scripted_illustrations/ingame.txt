@@ -1471,6 +1471,70 @@ character_view_bg = {
 		}
 		reference = "environment_event_genericcamp"
 	}
+	texture = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+			NOR = {
+				is_imprisoned = yes
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "event_scenes/ep3_camp_arid_terrain.dds"
+	}
+	environment = {
+		trigger = {
+			government_has_flag = government_is_landless_adventurer
+			NOR = {
+				is_imprisoned = yes
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_genericcamp"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						government_has_flag = government_is_landless_adventurer
+						NOR = {
+							is_imprisoned = yes
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						government_has_flag = government_is_landless_adventurer
+						NOR = {
+							is_imprisoned = yes
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						government_has_flag = government_is_landless_adventurer
+						NOR = {
+							is_imprisoned = yes
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_genericcamp"
+	}
 	environment = {
 		trigger = {
 			OR = {
