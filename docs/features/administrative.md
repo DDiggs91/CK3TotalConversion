@@ -2,7 +2,9 @@
 
 Counties become offices that a ruler hands out, instead of land that families inherit. The example lets a ruler switch their realm to this system. Governors are replaced by the best candidate, and families earn influence and spend it to support their own people.
 
-**Status: loads, and its tests passed in the game (1.21.2). An appointment after a governor's death, and the estate and administration windows, have not been tried by hand.**
+**Status: known crash. It loads, and its tests passed in the game (1.21.2), but long games crash once a realm uses it.**
+
+In two unattended runs where the eastern kingdom started as administrative, the game crashed after 98 and 252 years, at the same address in the game's code. The same runs without an administrative realm don't crash. We don't know the cause yet. Just before both crashes, the log shows governors giving up titles (`ResignInvalidTierNonDejure`). To try it yourself, call `tct_adopt_administration_effect` on a king from `on_game_start_after_lobby`, then let the game run.
 
 No realm starts with this government. Take the decision "Example: Adopt Administration" as an independent duke, king or emperor to see it.
 

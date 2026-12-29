@@ -44,6 +44,10 @@ No realm starts with this government. Take the decision "Example: Become a Nomad
 
 The yurt's pictures, icons and sounds are vanilla's too.
 
+## Known problem
+
+A realm that started as nomads ran for 244 years without a crash. When a nomad's heir took over, the game sometimes logged "unhandled succession order [invalid]" for the new nomad title. We haven't found out why yet.
+
 ## What we left out
 
 - Migration to another ruler's land. It needs its own war type, and `ai_wants_to_migrate` in `common/scripted_rules/tct_rules.txt` stays off.

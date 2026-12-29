@@ -144,7 +144,7 @@ ai_wants_matrilineal_marriage = {
 		is_female = yes
 		OR = {
 			is_ruler = yes
-			this = root.primary_heir
+			root.primary_heir ?= this
 		}
 	}
 }
