@@ -1,0 +1,4 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+pam_reincarnation_personality_animation = {
+	animation = personality_rational
+}

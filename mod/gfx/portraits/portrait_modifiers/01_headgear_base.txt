@@ -1,0 +1,3074 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+headgear_base = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1
+	sp5_western_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp5_western_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sp5_western_high_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp5_western_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sp5_byzantine_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp5_byzantine_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+	sp4_mena_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp4_mena_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sp4_rus_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp4_rus_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sp4_western_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp4_western_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sp3_western_royalty_era3 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp3_western_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era3_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 90
+				has_dlc_feature = couture_of_the_capets
+				portrait_royalty_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	sp3_western_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp3_western_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				is_female = no
+				has_dlc_feature = couture_of_the_capets
+				portrait_high_nobles_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	sp3_western_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp3_western_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				is_female = yes
+				has_dlc_feature = couture_of_the_capets
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	sp2_western_imperial_era1 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp2_western_imperial
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era1_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 90
+				has_dlc_feature = elegance_of_the_empire
+				portrait_royalty_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+				is_female = yes
+			}
+		}
+	}
+	sp2_western_imperial_era2 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp2_western_imperial
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era2_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 90
+				has_dlc_feature = elegance_of_the_empire
+				portrait_royalty_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+				is_female = yes
+			}
+		}
+	}
+	sp2_western_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp2_western_high_nobility
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era2_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				has_dlc_feature = elegance_of_the_empire
+				portrait_high_nobles_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	dde_hre_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_hre_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_hre_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_hre_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_hre_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_hre_high_nobility
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era3_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_hre_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_hre_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era3_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_hre_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_hre_imperial
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era2_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	western_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	ep2_western_era1_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep2_western_era1_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era2_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era3_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep2_western_era3_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp4_western_era3_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp4_western_era3_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	western_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	ep2_western_era1_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep2_western_era1_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era2_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era3_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep2_western_era3_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp4_western_era3_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp4_western_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	western_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_high_nobility
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = western_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_high_nobles_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	ep2_western_era1_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep2_western_era1_high_nobility
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era1_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era2_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_high_nobility
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era2_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era3_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_high_nobility
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era3_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	western_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = western_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_royalty_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	ep1_western_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_western_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = western_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_royalty_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+	ep1_western_era1_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_western_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era1_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_royalty_headgear_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+	ep2_western_era1_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep2_western_era1_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era1_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era2_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era2_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era3_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_era3_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era3_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep1_italian_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_italian_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = western_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp4_western_era2_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp4_western_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era2_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	western_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_imperial
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = western_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era1_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep2_western_era1_imperial
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era1_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era2_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_imperial
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era2_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era4_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_imperial
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = ep2_western_era3_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	monarchs_journey_late_unlock = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = monarchs_journey_unleashed
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 10
+				current_date >= 1300.1.1
+				portrait_western_clothing_trigger = yes
+				OR = {
+					AND = {
+						is_lowborn = no
+						is_female = yes
+					}
+					AND = {
+						government_has_flag = government_is_republic
+						highest_held_title_tier <= tier_barony
+					}
+				}
+				trigger_if = {
+					limit = {
+						is_ruler = yes
+					}
+					primary_title.tier <= tier_duchy
+				}
+			}
+		}
+	}
+	byzantine_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = byzantine_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = byzantine
+				}
+			}
+		}
+	}
+	ep3_byzantine_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era1_commoner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	byzantine_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = byzantine_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = byzantine
+				}
+			}
+		}
+	}
+	ep3_byzantine_era1_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era1_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era1_bare_headed_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era2_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	byzantine_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = byzantine_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_high_nobles_headgear_trigger = {
+					CULTURE_INPUT = byzantine
+				}
+			}
+		}
+	}
+	ep3_byzantine_era1_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era1_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era2_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	byzantine_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = byzantine_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_royalty_headgear_trigger = {
+					CULTURE_INPUT = byzantine
+				}
+			}
+		}
+	}
+	ep3_byzantine_era1_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era1_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era2_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	byzantine_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = byzantine_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep1_byzantine_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_byzantine_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				factor = 0
+			}
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+	ep3_byzantine_era1_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era1_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era2_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	indian_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = indian_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	indian_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = indian_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	indian_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = indian_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	indian_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = indian_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep1_indian_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_indian_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000
+				has_character_flag = wear_makuta
+			}
+		}
+	}
+	indian_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = indian_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep1_indian_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_indian_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_mayors = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep1_mena_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_mena_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep1_persian_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_persian_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_abbasid_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_abbasid_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_abbasid_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_abbasid_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_abbasid_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_abbasid_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_abbasid_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_abbasid_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	steppe_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = steppe_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mpo_mongol_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mpo_mongol_commoner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	steppe_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = steppe_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mpo_mongol_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mpo_mongol_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	steppe_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = steppe_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	steppe_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = steppe_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep1_steppe_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_steppe_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+	mpo_mongol_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mpo_mongol_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mpo_mongol_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mpo_mongol_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	northern_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = northern_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	northern_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = northern_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	northern_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = northern_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	northern_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = northern_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	afr_berber_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = afr_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	afr_berber_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = afr_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	afr_berber_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = afr_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	afr_berber_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = afr_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	afr_berber_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = afr_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = pol_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = pol_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = pol_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = pol_royalty
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = western_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = pol_imperial
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = western_veils
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_sami_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp4_sami_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_sami_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp4_sami_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_sami_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp4_sami_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_ugro_permian_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp4_khanty_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_ugro_permian_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp4_khanty_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_ugro_permian_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp4_khanty_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp3_iranian_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp3_iranian_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp3_iranian_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp3_iranian_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp3_iranian_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp3_iranian_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp3_iranian_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp3_iranian_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp3_turkic_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp3_turkic_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp3_turkic_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp3_turkic_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_muslim_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp2_muslim_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_muslim_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp2_muslim_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_muslim_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp2_muslim_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_muslim_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp2_muslim_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_christian_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp2_christian_common
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { iberian_christian_shrimp_wrap }
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_christian_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp2_christian_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_christian_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp2_christian_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_christian_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp2_christian_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp1_norse_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp1_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp1_norse_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp1_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp1_norse_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp1_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp1_norse_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp1_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp1_norse_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = fp1_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	african_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sub_saharan_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sub_saharan_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sub_saharan_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sub_saharan_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sub_saharan_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep1_sub_saharan_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_sub_saharan_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+	sub_saharan_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sub_saharan_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sub_saharan_war = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_war
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { military_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	jester_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_jester
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { jester_outfit }
+		weight = {
+			base = -100
+			modifier = {
+				factor = 0
+				is_adult = no
+			}
+		}
+	}
+	master_assassin_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_stealth
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = -100
+			modifier = {
+				factor = 0
+				is_adult = no
+			}
+		}
+	}
+	monarchs_journey_late_unlock = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = monarchs_journey_unleashed
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = -100
+			modifier = {
+				add = 110
+				current_date >= 1300.1.1
+				portrait_western_clothing_trigger = yes
+				OR = {
+					AND = {
+						is_lowborn = no
+						is_female = yes
+					}
+					AND = {
+						government_has_flag = government_is_republic
+						highest_held_title_tier <= tier_barony
+					}
+				}
+			}
+		}
+	}
+	hajj_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	wedding_western_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_wedding
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { spouse_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	wedding_mena_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_wedding
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { spouse_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	wedding_byz_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = byzantine_wedding
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { spouse_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	chinese_commoner_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_commoner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_era1_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_family_head_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_era2_nobility
+				accessory = m_headgear_sec_tgp_chinese_nob_01
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_nobility_headgear_no_dlc = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_era1_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_high_nobility_headgear_tang = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_era1_nobility
+				accessory = m_headgear_sec_tgp_chinese_hi_nob_01
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_high_nobility_headgear_song = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_era2_nobility
+				accessory = m_headgear_sec_tgp_chinese_nob_02
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_royalty_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_adjacent_royalty_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_royalty
+				accessory = m_headgear_sec_tgp_chinese_roy_01
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_adjacent_royalty_headgear_era_2 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_imperial
+				accessory = m_headgear_sec_tgp_chinese_imp_02
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_adjacent_imperial_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_imperial
+				accessory = m_headgear_sec_tgp_chinese_imp_02
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_imperial_headgear_tang = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_imperial
+				accessory = m_headgear_sec_tgp_chinese_imp_02
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_imperial_headgear_song = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_chinese_era2_imperial
+				accessory = m_headgear_sec_tgp_chinese_imp_01
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_japanese_commoner_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_japanese_commoner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_japanese_low_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_japanese_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_japanese_high_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_japanese_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_royalty_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_japanese_royalty
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_shogun_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_japanese_shogun
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_imperial_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_japanese_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_korean_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_korean_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	korean_imperial_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_korean_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_khmer_low_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_southeast_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_khmer_high_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_southeast_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_khmer_royal_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_southeast_royal
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_khmer_imperial_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_southeast_imperial
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_ainu_commoner_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_ainu_commoner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_emishi_commoner_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp7_emishi_com
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_emishi_low_noble_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp7_emishi_lo_nob
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_emishi_high_noble_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp7_emishi_hi_nob
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_emishi_ruler_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp7_ainu_sapanpe
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_nivkh_commoner_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp7_nivkh_com
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_nivkh_noble_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp7_nivkh_lo_nob
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_liao_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_high_nobility_headgear
+				accessory = m_headgear_ccp9_lia_hi_01
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_high_nobility_headgear
+				accessory = f_headgear_ccp9_lia_hi_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_liao_commoner_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_commoner_headgear
+				accessory = f_headgear_ccp9_lia_lo_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_dali_low_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_low_nobility_headgear
+				accessory = m_headgear_ccp9_dal_lo_01
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_dali_high_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_high_nobility_headgear
+				accessory = m_headgear_ccp9_dal_hi_01
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_silla_royalty_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_royalty_headgear
+				accessory = m_headgear_ccp9_sil_roy_01
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_royalty_headgear
+				accessory = f_headgear_ccp9_sil_roy_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_uyghur_low_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_low_nobility_headgear
+				accessory = f_headgear_ccp9_uyg_nob_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_uyghur_royalty_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_royalty_headgear
+				accessory = m_headgear_ccp9_uyg_roy_01
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_royalty_headgear
+				accessory = f_headgear_ccp9_uyg_roy_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_uyghur_high_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_high_nobility_headgear
+				accessory = m_headgear_ccp9_uyg_hi_01
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_high_nobility_headgear
+				accessory = f_headgear_ccp9_uyg_nob_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_tangut_high_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_high_nobility_headgear
+				accessory = f_headgear_ccp9_tan_nob_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_tangut_royalty_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_royalty_headgear
+				accessory = f_headgear_ccp9_tan_roy_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_jurchen_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_low_nobility_headgear
+				accessory = m_headgear_ccp9_jur_nob_01
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_low_nobility_headgear
+				accessory = f_headgear_ccp9_jur_nob_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_ming_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp9_low_nobility_headgear
+				accessory = f_headgear_ccp9_min_nob_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era1_commoner = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era1_commoner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era2_commoner = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era2_commoner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era2_high_republic_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era2_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_commoner_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_commoner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_low_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_low_nobility
+				accessory = m_headgear_sec_gdp_western_era4_nob_01_lo
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_low_nobility_commoner_chaperon_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_low_nobility
+				accessory = m_headgear_sec_gdp_western_era4_com_06
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_nobility_braids_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_high_nobility
+				accessory = f_headgear_sec_gdp_western_era4_nob_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_high_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_high_nobility
+				accessory = m_headgear_sec_gdp_western_era4_nob_01_hi
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_high_nobility_venetian_hat_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_high_nobility
+				accessory = m_headgear_sec_gdp_western_era4_nob_05_hi
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_merchants_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_wealthy_merchants_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era3_high_republic_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era3_high_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_high_republic_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_republic
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_doge_crown = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_royalty_doge
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_low_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_mena_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_central_asian_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_uyghur_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_chinese_nobility_no_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_commoner_era1_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_commoner_era1_headgear
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_republican_era1_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_commoner_era1_headgear
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_commoner_era2_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_commoner_era2_headgear
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_low_nobility_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_era4_low_nobility_headgear
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_barony_republicans = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_mena_republic
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mayor_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_wealthy_merchants = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_mena_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_merchants = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_mena_low_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+}

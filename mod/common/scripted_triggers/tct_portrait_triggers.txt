@@ -1,0 +1,165 @@
+﻿# Vanilla's art files ask these questions to choose clothes, armour and
+# backgrounds. tools/trim_vanilla.py leaves out every rule that asks something
+# nobody answers, so adding an answer here and running it again brings that art
+# back.
+#
+# To add a clothing style, such as mena: give a culture mena_clothing_gfx, add
+# portrait_mena_clothing_trigger below, and run tools/trim_vanilla.py.
+
+### Clothing styles, one for each style our cultures use
+
+portrait_western_clothing_trigger = {
+	scope:culture = { has_clothing_gfx = western_clothing_gfx }
+}
+
+portrait_byzantine_clothing_trigger = {
+	scope:culture = { has_clothing_gfx = byzantine_clothing_gfx }
+}
+
+### Ranks. CULTURE_INPUT is one of the styles above.
+
+# These use the scope instead of the character, because some previews show
+# clothes with nobody wearing them.
+portrait_royalty_trigger = {
+	scope:highest_held_title_tier >= tier_kingdom
+	portrait_$CULTURE_INPUT$_clothing_trigger = yes
+}
+
+portrait_high_nobles_trigger = {
+	portrait_$CULTURE_INPUT$_clothing_trigger = yes
+	trigger_if = {
+		limit = { exists = this }
+		OR = {
+			highest_held_title_tier >= tier_duchy
+			primary_spouse ?= { highest_held_title_tier >= tier_duchy }
+		}
+	}
+	trigger_else = { scope:highest_held_title_tier >= tier_duchy }
+}
+
+portrait_low_nobles_trigger = {
+	portrait_$CULTURE_INPUT$_clothing_trigger = yes
+	NOT = { portrait_high_nobles_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ } }
+	trigger_if = {
+		limit = { exists = this }
+		OR = {
+			is_lowborn = no
+			highest_held_title_tier >= tier_barony
+			primary_spouse ?= { highest_held_title_tier >= tier_barony }
+		}
+	}
+	trigger_else = { scope:highest_held_title_tier = tier_county }
+}
+
+portrait_commoner_trigger = {
+	portrait_$CULTURE_INPUT$_clothing_trigger = yes
+	NOR = {
+		portrait_high_nobles_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+		portrait_low_nobles_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	}
+}
+
+### Armour, worn in an army
+
+portrait_wear_armor_currently_in_army_trigger = {
+	exists = this
+	OR = {
+		is_commanding_army = yes
+		exists = knight_army
+	}
+}
+
+portrait_wear_armor_trigger = {
+	portrait_wear_armor_currently_in_army_trigger = yes
+}
+
+portrait_wear_no_armor_trigger = {
+	portrait_wear_armor_currently_in_army_trigger = no
+}
+
+portrait_armor_generic_trigger = {
+	portrait_wear_armor_trigger = yes
+}
+
+portrait_commoner_armor_trigger = {
+	portrait_commoner_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	portrait_wear_armor_trigger = yes
+}
+
+portrait_low_nobles_armor_trigger = {
+	portrait_low_nobles_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	portrait_wear_armor_trigger = yes
+}
+
+portrait_high_nobles_armor_trigger = {
+	portrait_high_nobles_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	portrait_wear_armor_trigger = yes
+}
+
+portrait_war_nobles_helmet_trigger = {
+	portrait_$CULTURE_INPUT$_clothing_trigger = yes
+	portrait_wear_armor_trigger = yes
+}
+
+### Clothes, worn the rest of the time
+
+portrait_commoner_clothing_trigger = {
+	portrait_commoner_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	portrait_wear_no_armor_trigger = yes
+}
+
+portrait_low_nobles_clothing_trigger = {
+	portrait_low_nobles_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	portrait_wear_no_armor_trigger = yes
+}
+
+portrait_high_nobles_clothing_trigger = {
+	portrait_high_nobles_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	portrait_wear_no_armor_trigger = yes
+}
+
+portrait_royalty_clothing_trigger = {
+	portrait_royalty_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	portrait_wear_no_armor_trigger = yes
+}
+
+# Kings wear crowns, so this is only for dukes.
+portrait_high_nobles_headgear_trigger = {
+	portrait_high_nobles_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	NOT = { portrait_royalty_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ } }
+}
+
+portrait_royalty_headgear_trigger = {
+	portrait_royalty_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+}
+
+portrait_prisoner_trigger = {
+	exists = this
+	is_imprisoned = yes
+	is_in_prison_type = dungeon
+}
+
+### Buildings and land, for event backgrounds
+
+has_graphical_western_culture_group_trigger = {
+	has_building_gfx = western_building_gfx
+}
+
+has_graphical_mediterranean_culture_group_trigger = {
+	has_building_gfx = mediterranean_building_gfx
+}
+
+graphical_plains_trigger = { terrain = plains }
+
+graphical_hills_trigger = {
+	OR = {
+		terrain = hills
+		terrain = tct_moor
+	}
+}
+
+graphical_wilderness_forest_trigger = { terrain = forest }
+
+graphical_wilderness_mountains_trigger = { terrain = mountains }
+
+graphical_wilderness_desert_trigger = { terrain = desert }

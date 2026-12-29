@@ -1,0 +1,2212 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+clothes_effect = {
+	usage = game
+	selection_behavior = max
+	fallback = unclothed_body
+	priority = 1
+	clothed_body = {
+		dna_modifiers = {
+			morph = {
+				mode = modify_multiply
+				gene = gene_bs_bust
+				value = 0.8
+				template = bust_clothes
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+			}
+		}
+	}
+	unclothed_body = {
+		dna_modifiers = {}
+		weight = {
+			base = 10
+		}
+	}
+	unclothed_body_event = {
+		dna_modifiers = {}
+		outfit_tags = { no_clothes }
+		require_outfit_tags = yes
+		weight = {
+			base = 1000
+		}
+	}
+}
+clothes = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 20
+	ruler_designer_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_bedchamber
+				range = { 0 1 }
+			}
+			morph = {
+				mode = modify_multiply
+				gene = gene_bs_bust
+				value = 0.8
+				template = bust_clothes
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+}
+clothes_base = {
+	usage = game
+	selection_behavior = weighted_random
+	fallback = default_clothes
+	priority = 1
+	default_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_bedchamber
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { no_clothes }
+		weight = {
+			base = -100
+		}
+	}
+	dde_hre_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = dde_hre_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_hre_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = dde_hre_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_hre_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = dde_hre_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	western_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { western_commoner_outfit }
+		weight = {
+			base = 0
+			modifier = {
+				add = 20
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	ep2_western_era1_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep2_western_era1_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era2_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era3_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp4_western_era3_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp4_western_era3_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	western_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	ep2_western_era1_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep2_western_era1_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era2_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp4_western_era2_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp4_western_era2_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era3_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep2_western_era3_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp4_western_era3_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp4_western_era3_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	western_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_high_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	ep2_western_era1_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep2_western_era1_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era2_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp4_western_era2_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp4_western_era2_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep2_western_era3_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep2_western_era3_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp4_western_era3_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp4_western_era3_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -50
+				portrait_royalty_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	byzantine_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = byzantine_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = byzantine
+				}
+			}
+		}
+	}
+	ep3_byzantine_era1_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era1_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era1_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	byzantine_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = byzantine_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = byzantine
+				}
+			}
+		}
+	}
+	ep3_byzantine_era1_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era1_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era2_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	byzantine_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = byzantine_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_high_nobles_clothing_trigger = {
+					CULTURE_INPUT = byzantine
+				}
+			}
+		}
+	}
+	ep3_byzantine_era1_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era1_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era2_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era2_royalty_clothes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = ep3_byzantine_era2_roy_01_loros
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era1_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era1_imperial_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_byzantine_era2_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep3_byzantine_era2_imperial_clothes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = ep3_byzantine_era2_imp_01_loros
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	indian_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = indian_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	indian_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = indian_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	indian_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = indian_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_abbasid_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = dde_abbasid_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_abbasid_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = dde_abbasid_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	dde_abbasid_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = dde_abbasid_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mena_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mena_commoner_clothes }
+		weight = {
+			base = 0
+		}
+	}
+	mena_mayors = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mena_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mena_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mena_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mena_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	steppe_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = steppe_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mpo_mongol_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mpo_mongol_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	steppe_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = steppe_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mpo_mongol_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mpo_mongol_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	steppe_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = steppe_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mpo_mongol_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mpo_mongol_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mpo_mongol_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mpo_mongol_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	mpo_mongol_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mpo_mongol_imperial_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	northern_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = northern_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	northern_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = northern_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	northern_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = northern_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	afr_berber_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = afr_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	afr_berber_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = afr_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	afr_berber_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = afr_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = pol_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = pol_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = pol_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pol_west_slavic_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = pol_imperial_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_sami_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp4_sami_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_sami_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp4_sami_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_sami_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp4_sami_high_nobility_clothes
+				range = { 0 0.5 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_sami_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp4_sami_high_nobility_clothes
+				range = { 0.5 1.0 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_ugro_permian_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp4_khanty_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_ugro_permian_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp4_khanty_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp4_ugro_permian_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp4_khanty_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp3_iranian_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp3_iranian_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp3_iranian_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp3_iranian_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_christian_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp2_christian_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_muslim_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp2_muslim_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_christian_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp2_christian_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_muslim_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp2_muslim_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_christian_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp2_christian_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp2_iberian_muslim_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp2_muslim_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp1_norse_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp1_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp1_norse_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp1_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	fp1_norse_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp1_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sub_saharan_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = sub_saharan_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sub_saharan_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = sub_saharan_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sub_saharan_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = sub_saharan_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { sub_saharan_high_nobility_clothes }
+		weight = {
+			base = 0
+		}
+	}
+	sp2_western_imperial = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = sp2_western_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 40
+				has_dlc_feature = elegance_of_the_empire
+				portrait_royalty_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	sp3_western_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = sp3_western_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 40
+				has_dlc_feature = couture_of_the_capets
+				portrait_royalty_trigger = {
+					CULTURE_INPUT = western
+				}
+			}
+		}
+	}
+	chinese_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_era1_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_nobility_clothes_no_dlc = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_era1_nobility_clothes
+				range = { 0 0.1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_high_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_lower_blue_tang = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_01_m2
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_mid_green_tang = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_01_m3
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_upper_red_tang = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_01_m4
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_top_purple_tang = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_01_m5
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_lower_blue_song = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_roy_01_m2
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_mid_green_song = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_roy_01_m3
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_upper_red_song = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_roy_01_m4
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_top_purple_song = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_roy_01_m5
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_lower_blue_ming = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_02_m2
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_mid_green_ming = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_02_m3
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_upper_red_ming = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_02_m4
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_merit_rank_top_purple_ming = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_02_m5
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_royalty_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_imperial_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_imperial_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_imperial_clothes_tang = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_imperial_clothes
+				accessory = m_clothes_sec_tgp_chinese_imp_02
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_imperial_clothes_song = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_imperial_clothes
+				accessory = m_clothes_sec_tgp_chinese_imp_01
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_imperial_clothes_tang_informal = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_nob_01_m6
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_japanese_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_low_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_japanese_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_high_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_japanese_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_royalty_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_japanese_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_imperial_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_japanese_imperial_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	korean_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	korean_low_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_era1_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	korean_high_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	korean_imperial_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_imperial_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	khmer_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_southeast_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	khmer_low_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_southeast_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	khmer_high_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_southeast_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	khmer_royalty_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_southeast_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ainu_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_ainu_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ainu_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_ainu_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_emishi_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp7_emishi_com_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_emishi_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp7_emishi_low_nob_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_emishi_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp7_emishi_hi_nob_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_emishi_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp7_emishi_roy_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_nivkh_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp7_nivkh_com_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp7_nivkh_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp7_nivkh_low_nob_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_liao_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp9_lia_nob_01_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_dali_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp9_dal_nob_01_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_uyghur_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp9_uyg_nob_01_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_uyghur_royalty_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp9_uyg_roy_01_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_tangut_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp9_tan_nob_01_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_tangut_royalty_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp9_tan_roy_01_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ccp9_ming_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ccp9_min_nob_01_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era1_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era1_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_early_era_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_early_era_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_early_era_barony_republicans = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_early_era_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_late_era_low_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_late_era_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_late_era_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_late_era_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_low_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era4_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_high_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era4_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_royalty_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_mena_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_chinese_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_chinese_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era1_doge = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era1_republic_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mayor_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era1_county_republicans = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era1_republic_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mayor_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era1_barony_republicans = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era1_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_doge = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mayor_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_county_republicans = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era4_republic_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mayor_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_barony_mayors = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era4_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_wealthy_merchants = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era4_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_era4_merchants = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era4_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_chinese_barony_republicans = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_royalty_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mayor_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_chinese_wealthy_merchants = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_nobility_clothes
+				range = { 0.51 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_chinese_merchants = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_nobility_clothes
+				range = { 0.0 0.49 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_barony_republicans = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_mena_republic_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mayor_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_wealthy_merchants = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_mena_high_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_merchants = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_mena_low_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+}

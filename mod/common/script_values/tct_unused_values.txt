@@ -1,0 +1,70 @@
+﻿# More numbers looked up by name.
+
+# What a ruler has at the start of the game
+starting_gold = 100
+starting_prestige = 100
+starting_piety = 100
+
+# Multipliers, so 1 changes nothing
+faith_conversion_cost_mult = 1
+rite_creation_cost_mult = 1
+
+# These belong to rules the template leaves out, or only appear in vanilla texts
+accolade_prowess_requirement_value = 0
+accolade_squires_quality_value = 0
+appointment_investment_cap = 0
+appointment_title_value = 0
+artifact_ai_will_equip_score = 0
+artifact_ai_will_reforge_score = 0
+base_legitimacy_value = 0
+bg_round_cap_value = 0
+character_weight_target_value = 0
+child_exam_min_age = 6
+co_emperor_scale_years_in_job_value = 0
+culture_acceptance_baseline = 0
+culture_divergence_cooldown = 100
+culture_hybrid_cooldown = 50
+disciples_limit_base_value = 0
+dominant_family_threshold_value = 0.25
+extremely_high_movement_power_value = 0
+gg_involvement_modifier_cap = 0
+hegemon_favored_stability_phase_value = 0
+holy_order_yearly_worldliness_value = 0
+hostage_piety_income_value = 0
+hostage_prestige_income_value = 0
+hostage_renown_income_value = 0
+hostage_value = 0
+initial_nomad_herd_title_max = 0
+initial_nomad_herd_title_min = 0
+language_learning_divide_value = 0
+major_cultural_acceptance_gain = 0
+major_cultural_acceptance_loss = 0
+medium_cultural_acceptance_gain = 0
+medium_cultural_acceptance_loss = 0
+medium_discontent_loss = 0
+metropolitan_exam_final_entrants_loc = 0
+miniscule_cultural_acceptance_gain = 0
+miniscule_cultural_acceptance_loss = 0
+minor_cultural_acceptance_gain = 0
+minor_cultural_acceptance_loss = 0
+minor_discontent_loss = 0
+movement_power_value = 0
+overweight_threshold = 0
+pam_tenet_popularity_ai_override_threshold = 0
+ruler_designer_diplomacy_skill_value_cost = 0
+ruler_designer_intrigue_skill_value_cost = 0
+ruler_designer_learning_skill_value_cost = 0
+ruler_designer_martial_skill_value_cost = 0
+ruler_designer_prowess_skill_value_cost = 0
+ruler_designer_stewardship_skill_value_cost = 0
+secrecy_grace_period_value = 0
+starting_culture_acceptance = 0
+starting_influence = 0
+starting_merit = 0
+starting_treasury = 0
+succession_legitimacy_value = 0
+underweight_threshold = 0
+varangian_adventurers_max_bonus_troops_value = 0
+vassalize_default_size = 4
+vassalize_growth_per_innovation = 0
+years_to_gain_court_type_trait = 0

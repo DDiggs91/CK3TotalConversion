@@ -1,0 +1,4 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+props = {
+	usage = game
+}

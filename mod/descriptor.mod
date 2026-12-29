@@ -5,6 +5,7 @@ tags={
 name="Total Conversion Template"
 supported_version="1.21.*"
 replace_path="map_data/geographical_regions"
+replace_path="tests"
 replace_path="common/accolade_names"
 replace_path="common/accolade_types"
 replace_path="common/achievements"

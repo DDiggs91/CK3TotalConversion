@@ -1,0 +1,2653 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+character_view_bg = {
+	texture = {
+		trigger = {
+			is_alive = no
+		}
+		reference = "event_scenes/temple.dds"
+	}
+	environment = {
+		trigger = {
+			is_alive = no
+		}
+		reference = "environment_event_temple"
+	}
+	texture = {
+		trigger = {
+			is_in_prison_type = dungeon
+			imprisoner = {}
+		}
+		reference = "event_scenes/dungeon.dds"
+	}
+	environment = {
+		trigger = {
+			is_in_prison_type = dungeon
+			imprisoner = {}
+		}
+		reference = "environment_event_dungeon"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				primary_spouse ?= {
+					is_in_prison_type = dungeon
+					imprisoner = {}
+				}
+				betrothed ?= {
+					is_in_prison_type = dungeon
+					imprisoner = {}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						is_in_prison_type = dungeon
+						imprisoner = {}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_dungeon"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location ?= {
+				is_sea_province = yes
+			}
+		}
+		reference = "event_scenes/fp1_ocean.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location ?= {
+				is_sea_province = yes
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_fp1_ocean"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							is_sea_province = yes
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location ?= {
+							is_sea_province = yes
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location ?= {
+							is_sea_province = yes
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_fp1_ocean"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_forest_trigger = yes
+			}
+		}
+		reference = "event_scenes/forest.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_forest_trigger = yes
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_forest"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_forest_trigger = yes
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_forest_trigger = yes
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_forest_trigger = yes
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_forest"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				is_riverside_province = yes
+				geographical_region = world_europe
+				OR = {
+					terrain = plains
+					terrain = mountains
+					terrain = hills
+				}
+			}
+		}
+		reference = "event_scenes/ep2_travel_bridge.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				is_riverside_province = yes
+				OR = {
+					terrain = plains
+					terrain = mountains
+					terrain = hills
+				}
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_hills"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							is_riverside_province = yes
+							OR = {
+								terrain = plains
+								terrain = mountains
+								terrain = hills
+							}
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							is_riverside_province = yes
+							OR = {
+								terrain = plains
+								terrain = mountains
+								terrain = hills
+							}
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							is_riverside_province = yes
+							OR = {
+								terrain = plains
+								terrain = mountains
+								terrain = hills
+							}
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_hills"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_hills_trigger = yes
+				NOT = {
+					exists = province_owner
+				}
+			}
+		}
+		reference = "event_scenes/bp1_hills.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_hills_trigger = yes
+				NOT = {
+					exists = province_owner
+				}
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_hills"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_hills_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_hills_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_hills_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_hills"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_hills_trigger = yes
+				exists = province_owner
+			}
+		}
+		reference = "event_scenes/ep2_travel_hills.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_hills_trigger = yes
+				exists = province_owner
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_hills"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_hills_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_hills_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_hills_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_hills"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_plains_trigger = yes
+				NOT = {
+					exists = province_owner
+				}
+			}
+		}
+		reference = "event_scenes/bp1_plains.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_plains_trigger = yes
+				NOT = {
+					exists = province_owner
+				}
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_plains"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_plains_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_plains_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_plains_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_plains"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_plains_trigger = yes
+				exists = province_owner
+			}
+		}
+		reference = "event_scenes/ep2_travel_hills.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_plains_trigger = yes
+				exists = province_owner
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_plains"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_plains_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_plains_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_plains_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_plains"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_mountains_trigger = yes
+				NOT = {
+					exists = province_owner
+				}
+			}
+		}
+		reference = "event_scenes/mountains.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_mountains_trigger = yes
+				NOT = {
+					exists = province_owner
+				}
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_mountains"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_mountains_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_mountains_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_mountains_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_mountains"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_mountains_trigger = yes
+				exists = province_owner
+			}
+		}
+		reference = "event_scenes/ep2_travel_mountains.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_mountains_trigger = yes
+				exists = province_owner
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_mountains"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_mountains_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_mountains_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_mountains_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_mountains"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_desert_trigger = yes
+				NOT = {
+					exists = province_owner
+				}
+			}
+		}
+		reference = "event_scenes/desert.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_desert_trigger = yes
+				NOT = {
+					exists = province_owner
+				}
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_desert"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_desert_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_desert_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_desert_trigger = yes
+							NOT = {
+								exists = province_owner
+							}
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_desert"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_desert_trigger = yes
+				exists = province_owner
+			}
+		}
+		reference = "event_scenes/ep2_travel_desert.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			OR = {
+				is_travelling = yes
+				is_in_army = yes
+			}
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					location = involved_activity.activity_location
+				}
+			}
+			location = {
+				graphical_wilderness_desert_trigger = yes
+				exists = province_owner
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_desert"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_desert_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_desert_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							is_travelling = yes
+							is_in_army = yes
+						}
+						trigger_if = {
+							limit = {
+								exists = involved_activity
+							}
+							NOT = {
+								location = involved_activity.activity_location
+							}
+						}
+						location = {
+							graphical_wilderness_desert_trigger = yes
+							exists = province_owner
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_desert"
+	}
+	texture = {
+		trigger = {
+			OR = {
+				primary_title ?= {
+					is_mercenary_company = yes
+				}
+				employer.primary_title ?= {
+					is_mercenary_company = yes
+				}
+			}
+			NOR = {
+				is_imprisoned = yes
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "event_scenes/genericcamp.dds"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				primary_title ?= {
+					is_mercenary_company = yes
+				}
+				employer.primary_title ?= {
+					is_mercenary_company = yes
+				}
+			}
+			NOR = {
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_genericcamp"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						OR = {
+							primary_title ?= {
+								is_mercenary_company = yes
+							}
+							employer.primary_title ?= {
+								is_mercenary_company = yes
+							}
+						}
+						NOR = {
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						OR = {
+							primary_title ?= {
+								is_mercenary_company = yes
+							}
+							employer.primary_title ?= {
+								is_mercenary_company = yes
+							}
+						}
+						NOR = {
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						OR = {
+							primary_title ?= {
+								is_mercenary_company = yes
+							}
+							employer.primary_title ?= {
+								is_mercenary_company = yes
+							}
+						}
+						NOR = {
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_genericcamp"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = betrothed
+					betrothed = {
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_cw_tavern_spouse"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			location = {
+				is_coastal = yes
+				OR = {
+					geographical_region = world_europe
+					geographical_region = world_steppe_west
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "character_view/docks.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				is_coastal = yes
+				OR = {
+					geographical_region = world_europe
+					geographical_region = world_steppe_west
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_docks"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = location
+						location = {
+							is_coastal = yes
+							OR = {
+								geographical_region = world_europe
+								geographical_region = world_steppe_west
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = location
+						location = {
+							is_coastal = yes
+							OR = {
+								geographical_region = world_europe
+								geographical_region = world_steppe_west
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						exists = location
+						location = {
+							is_coastal = yes
+							OR = {
+								geographical_region = world_europe
+								geographical_region = world_steppe_west
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_docks"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = mediteranean_coast
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_ep3_medi_market"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = mediteranean_coast
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_ep3_medi_market"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = world_europe
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "character_view/crossroads_inn.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = world_europe
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_crossroads_inn"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = location
+						location = {
+							geographical_region = world_europe
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = location
+						location = {
+							geographical_region = world_europe
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						exists = location
+						location = {
+							geographical_region = world_europe
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_crossroads_inn"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			location = {
+				OR = {
+					geographical_region = world_middle_east
+					geographical_region = world_middle_east_persia
+					geographical_region = world_steppe_tarim
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "character_view/courtyard_mena.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				OR = {
+					geographical_region = world_middle_east
+					geographical_region = world_middle_east_persia
+					geographical_region = world_steppe_tarim
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_courtyard_mena"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = location
+						location = {
+							OR = {
+								geographical_region = world_middle_east
+								geographical_region = world_middle_east_persia
+								geographical_region = world_steppe_tarim
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = location
+						location = {
+							OR = {
+								geographical_region = world_middle_east
+								geographical_region = world_middle_east_persia
+								geographical_region = world_steppe_tarim
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						exists = location
+						location = {
+							OR = {
+								geographical_region = world_middle_east
+								geographical_region = world_middle_east_persia
+								geographical_region = world_steppe_tarim
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_courtyard_mena"
+	}
+	texture = {
+		trigger = {
+			location ?= {
+				geographical_region = graphical_india
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "character_view/courtyard_indian.dds"
+	}
+	environment = {
+		trigger = {
+			location ?= {
+				geographical_region = graphical_india
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_courtyard_indian"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						location ?= {
+							geographical_region = graphical_india
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						location ?= {
+							geographical_region = graphical_india
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						location ?= {
+							geographical_region = graphical_india
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_courtyard_indian"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			location = {
+				OR = {
+					geographical_region = world_asia_china
+					geographical_region = world_asia_japan
+					geographical_region = world_asia_korea
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "event_scenes/tgp_crossroad_inn_asia.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				OR = {
+					geographical_region = world_asia_china
+					geographical_region = world_asia_japan
+					geographical_region = world_asia_korea
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_tgp_crossroad_inn_asia"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = location
+						location = {
+							OR = {
+								geographical_region = world_asia_china
+								geographical_region = world_asia_japan
+								geographical_region = world_asia_korea
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = location
+						location = {
+							OR = {
+								geographical_region = world_asia_china
+								geographical_region = world_asia_japan
+								geographical_region = world_asia_korea
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						exists = location
+						location = {
+							OR = {
+								geographical_region = world_asia_china
+								geographical_region = world_asia_japan
+								geographical_region = world_asia_korea
+							}
+						}
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_tgp_crossroad_inn_asia"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = world_steppe
+				OR = {
+					has_holding_type = nomad_holding
+					has_holding_type = herder_holding
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "event_scenes/mpo_camp_steppe.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = world_steppe
+				OR = {
+					has_holding_type = nomad_holding
+					has_holding_type = herder_holding
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_mpo_camp_steppe"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				primary_spouse ?= {
+					exists = location
+					location = {
+						geographical_region = world_steppe
+						OR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+				betrothed ?= {
+					exists = location
+					location = {
+						geographical_region = world_steppe
+						OR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+				AND = {
+					exists = location
+					location = {
+						geographical_region = world_steppe
+						OR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_mpo_camp_steppe"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = world_tibet
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "event_scenes/mpo_rural_village_asian.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = world_tibet
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_mpo_rural_village_asian"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				primary_spouse ?= {
+					exists = location
+					location = {
+						geographical_region = world_tibet
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+				betrothed ?= {
+					exists = location
+					location = {
+						geographical_region = world_tibet
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+				AND = {
+					exists = location
+					location = {
+						geographical_region = world_tibet
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_mpo_rural_village_asian"
+	}
+	texture = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = world_africa
+				OR = {
+					has_holding_type = castle_holding
+					has_holding_type = city_holding
+					has_holding_type = church_holding
+					has_holding_type = temple_citadel_holding
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "event_scenes/market_east.dds"
+	}
+	environment = {
+		trigger = {
+			exists = location
+			location = {
+				geographical_region = world_africa
+				OR = {
+					has_holding_type = castle_holding
+					has_holding_type = city_holding
+					has_holding_type = church_holding
+					has_holding_type = temple_citadel_holding
+				}
+			}
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_market_east"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				primary_spouse ?= {
+					exists = location
+					location = {
+						geographical_region = world_africa
+						OR = {
+							has_holding_type = castle_holding
+							has_holding_type = city_holding
+							has_holding_type = church_holding
+							has_holding_type = temple_citadel_holding
+						}
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+				betrothed ?= {
+					exists = location
+					location = {
+						geographical_region = world_africa
+						OR = {
+							has_holding_type = castle_holding
+							has_holding_type = city_holding
+							has_holding_type = church_holding
+							has_holding_type = temple_citadel_holding
+						}
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+				AND = {
+					exists = location
+					location = {
+						geographical_region = world_africa
+						OR = {
+							has_holding_type = castle_holding
+							has_holding_type = city_holding
+							has_holding_type = church_holding
+							has_holding_type = temple_citadel_holding
+						}
+					}
+					NOR = {
+						exists = liege
+						exists = host
+						is_travelling = yes
+						exists = involved_activity
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_market_east"
+	}
+	texture = {
+		trigger = {
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+		}
+		reference = "character_view/bonfire.dds"
+	}
+	environment = {
+		trigger = {
+			NOR = {
+				exists = liege
+				exists = host
+				is_travelling = yes
+				exists = involved_activity
+			}
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_bp1_bonfire"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+				AND = {
+					liege.diarch ?= this
+					liege ?= {
+						NOR = {
+							exists = liege
+							exists = host
+							is_travelling = yes
+							exists = involved_activity
+						}
+					}
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_bp1_bonfire"
+	}
+	texture = {
+		trigger = {
+			has_court_position = court_physician_court_position
+		}
+		reference = "event_scenes/study_physician.dds"
+	}
+	environment = {
+		trigger = {
+			has_court_position = court_physician_court_position
+			is_character_window_main_character = yes
+		}
+		reference = "environment_event_study_physician"
+	}
+	environment = {
+		trigger = {
+			OR = {
+				primary_spouse ?= {
+					has_court_position = court_physician_court_position
+					is_character_window_main_character = yes
+				}
+				betrothed ?= {
+					has_court_position = court_physician_court_position
+					is_character_window_main_character = yes
+				}
+			}
+			is_character_window_main_character = no
+		}
+		reference = "environment_event_study_physician"
+	}
+	texture = {
+		reference = "character_view/west.dds"
+	}
+	environment = {
+		reference = "environment_event_temple"
+	}
+}
+character_location_exterior = {
+	texture = {
+		trigger = {
+			NOT = {
+				exists = liege
+			}
+			exists = location
+			location = {
+				terrain = plains
+			}
+		}
+		reference = "event_scenes/bp1_plains.dds"
+	}
+	texture = {
+		trigger = {
+			NOT = {
+				exists = liege
+			}
+			exists = location
+			location = {
+				terrain = hills
+			}
+		}
+		reference = "terrain_types/hills.dds"
+	}
+	texture = {
+		trigger = {
+			NOT = {
+				exists = liege
+			}
+			exists = location
+			location = {
+				terrain = desert
+			}
+		}
+		reference = "event_scenes/bp1_desert.dds"
+	}
+	texture = {
+		trigger = {
+			NOT = {
+				exists = liege
+			}
+			exists = location
+			location = {
+				terrain = forest
+			}
+		}
+		reference = "event_scenes/forest.dds"
+	}
+	texture = {
+		trigger = {
+			NOT = {
+				exists = liege
+			}
+			exists = location
+			location = {
+				terrain = mountains
+			}
+		}
+		reference = "terrain_types/mountains.dds"
+	}
+	texture = {
+		trigger = {
+			capital_province ?= {
+				geographical_region = world_siberia
+			}
+		}
+		reference = "event_scenes/market_tribal.dds"
+	}
+	texture = {
+		trigger = {
+			OR = {
+				capital_province ?= {
+					geographical_region = world_steppe
+				}
+				capital_province ?= {
+					geographical_region = world_asia_north_east
+				}
+			}
+		}
+		reference = "event_scenes/market_east.dds"
+	}
+}
+character_religion_interior = {
+	texture = {
+		reference = "event_scenes/temple.dds"
+	}
+	environment = {
+		reference = "environment_event_temple"
+	}
+	texture = {
+		reference = "blank.dds"
+	}
+	environment = {
+		trigger = {
+			is_character_window_main_character = yes
+		}
+		reference = "character_view_main"
+	}
+	environment = {
+		reference = "character_view_spouse"
+	}
+}
+religion_interior = {
+	texture = {
+		reference = "event_scenes/temple.dds"
+	}
+	environment = {
+		reference = "environment_event_temple"
+	}
+	texture = {
+		reference = "blank.dds"
+	}
+	environment = {
+		trigger = {
+			is_character_window_main_character = yes
+		}
+		reference = "character_view_main"
+	}
+	environment = {
+		reference = "character_view_spouse"
+	}
+}
+religion_holding = {
+	texture = {
+		reference = "holding_types/temple_generic_grass.dds"
+	}
+	texture = {
+		reference = "blank.dds"
+	}
+}
+title_holding = {
+	texture = {
+		trigger = {
+			OR = {
+				is_holy_order = yes
+				is_mercenary_company = yes
+			}
+		}
+		reference = "holding_types/castle_western.dds"
+	}
+	texture = {
+		reference = "terrain_types/plains.dds"
+	}
+}
+artifact_regional_pattern = {
+	texture = {
+		trigger = {
+			has_graphical_mediterranean_culture_group_trigger = yes
+		}
+		reference = "regional_patterns/mask_pattern_medi.dds"
+	}
+	texture = {
+		trigger = {
+			has_graphical_western_culture_group_trigger = yes
+		}
+		reference = "regional_patterns/mask_pattern_western.dds"
+	}
+	texture = {
+		reference = "regional_patterns/mask_pattern_western.dds"
+	}
+}
+character_private = {
+	texture = {
+		trigger = {
+			is_alive = no
+		}
+		reference = "event_scenes/temple.dds"
+	}
+	texture = {
+		reference = "interior/temple.dds"
+	}
+	environment = {
+		reference = "environment_event_temple"
+	}
+}
+holding_district_icon = {
+	folder = "gfx/interface/icons/building_types/holding_type"
+	texture = {
+		trigger = {
+			has_holding_type = castle_holding
+		}
+		reference = "castle.dds"
+	}
+	texture = {
+		trigger = {
+			has_holding_type = city_holding
+		}
+		reference = "city.dds"
+	}
+	texture = {
+		trigger = {
+			has_holding_type = church_holding
+		}
+		reference = "temple.dds"
+	}
+	texture = {
+		trigger = {
+			has_holding_type = temple_citadel_holding
+		}
+		reference = "temple_citadel.dds"
+	}
+	texture = {
+		trigger = {
+			has_holding_type = tribal_holding
+		}
+		reference = "tribes.dds"
+	}
+	texture = {
+		trigger = {
+			has_holding_type = nomad_holding
+		}
+		reference = "nomad.dds"
+	}
+	texture = {
+		trigger = {
+			has_holding_type = herder_holding
+		}
+		reference = "herder.dds"
+	}
+}
+county_terrain_background = {
+	texture = {
+		trigger = {
+			terrain = plains
+		}
+		reference = "terrain_types/plains.dds"
+	}
+	texture = {
+		trigger = {
+			terrain = hills
+		}
+		reference = "terrain_types/hills.dds"
+	}
+	texture = {
+		trigger = {
+			terrain = mountains
+		}
+		reference = "terrain_types/mountains.dds"
+	}
+	texture = {
+		trigger = {
+			terrain = forest
+		}
+		reference = "terrain_types/forest.dds"
+	}
+	texture = {
+		trigger = {
+			terrain = desert
+		}
+		reference = "terrain_types/desert.dds"
+	}
+	texture = {
+		trigger = {
+			terrain = sea
+		}
+		reference = "terrain_types/sea.dds"
+	}
+	texture = {
+		trigger = {
+			terrain = coastal_sea
+		}
+		reference = "terrain_types/coastal_sea.dds"
+	}
+	texture = {
+		reference = "terrain_types/plains.dds"
+	}
+}

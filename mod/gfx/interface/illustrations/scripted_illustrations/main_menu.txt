@@ -1,0 +1,9 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+main_menu_background = {
+	texture = {
+		reference = "main_menu/frontend_west.dds"
+	}
+	environment = {
+		reference = "environment_frontend_west_main"
+	}
+}

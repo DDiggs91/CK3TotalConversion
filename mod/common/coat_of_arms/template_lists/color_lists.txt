@@ -1,0 +1,23 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+color_lists = {
+	all_color_list = {
+		30 = "red"
+		12 = "blue"
+		1 = "green"
+		14 = "black"
+		0 = "purple"
+		24 = "yellow"
+		26 = "white"
+	}
+	normal_colors = {
+		30 = "red"
+		12 = "blue"
+		1 = "green"
+		14 = "black"
+		0 = "purple"
+	}
+	metal_colors = {
+		24 = "yellow"
+		26 = "white"
+	}
+}

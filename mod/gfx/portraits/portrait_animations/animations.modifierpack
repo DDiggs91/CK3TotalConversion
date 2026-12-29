@@ -1,0 +1,720 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+one_handed_axe = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_axe_mediterranean_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = artisan_axe_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+one_handed_mace = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_mace_byzantine_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = artisan_mace_western_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+one_handed_mace_no_additives = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_mace_byzantine_prop
+		animations = council_marshal_decal
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = artisan_mace_western_prop
+		animations = council_marshal_decal
+		animations = female_prop_fix_additive
+	}
+}
+one_handed_sword = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_sword_byzantine_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = marshal_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+one_handed_dagger = {
+	portrait_modifier = {
+		animations_props = spymaster_prop
+		animations = AI_vengeful_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+two_handed_spear = {
+	portrait_modifier = {
+		animations_props = artisan_spear_prop_right_hand
+		animations = AI_vengeful_decal
+	}
+}
+two_handed_hammer = {
+	portrait_modifier = {
+		animations_props = artisan_hammer_prop
+		animations = AI_vengeful_decal
+	}
+}
+lefthanded_one_handed_sword = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_sword_byzantine_prop_left
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = marshal_prop_left
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+horse_sword_shield = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = ep2_horse_01_cgallop
+		animations_props = artisan_sword_byzantine_prop
+		animations_props = ep1_mediterranean_shield
+		animations = council_marshal_decal
+		animations = no_cloak
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = ep2_horse_01_cgallop
+		animations_props = marshal_prop
+		animations_props = ep1_western_shield
+		animations = council_marshal_decal
+		animations = no_cloak
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+long_swords = {
+	portrait_modifier = {
+		animations_props = ep2_western_long_sword_right_attachment
+		animations = council_marshal_decal
+		animations = female_prop_fix_additive
+	}
+}
+council_spymaster = {
+	portrait_modifier = {
+		animations_props = spymaster_prop
+		animations = AI_vengeful_decal
+		animations = female_prop_fix_additive
+	}
+}
+council_marshal = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_sword_byzantine_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = marshal_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+council_steward = {
+	portrait_modifier = {
+		trigger = {
+			static_group_filter = {
+				group = alternative_purse
+				match = 0.5
+			}
+		}
+		animations_props = steward_fp2_prop
+		animations = council_steward_decal
+	}
+	portrait_modifier = {
+		animations_props = steward_prop
+		animations = council_steward_decal
+	}
+}
+council_chancellor = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				NOR = {
+					has_unit_gfx = western_unit_gfx
+				}
+			}
+		}
+		animations_props = chancellor_fp2_prop
+		animations = council_chancellor_decal
+	}
+	portrait_modifier = {
+		animations_props = chancellor_prop
+		animations = council_chancellor_decal
+	}
+}
+council_marshal_shield = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_sword_byzantine_prop
+		animations_props = ep1_mediterranean_shield
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+	}
+	portrait_modifier = {
+		animations_props = marshal_prop
+		animations_props = ep1_western_shield
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+	}
+}
+throneRoom_one_handed_passive_1 = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_sword_byzantine_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = marshal_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+throneRoom_one_handed_passive_2 = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artisan_axe_mediterranean_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = artisan_axe_prop
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+throneRoom_two_handed_passive_1 = {
+	portrait_modifier = {
+		animations_props = artisan_spear_prop_left_hand
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+	}
+}
+throneRoom_two_handed_passive_shield = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = artifact_spear_equipped_prop_left
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations_props = ep1_mediterranean_shield_right
+	}
+	portrait_modifier = {
+		animations_props = artisan_spear_prop_left_hand
+		animations = council_marshal_decal
+		animations = fat_additive
+		animations = dwarf_additive
+		animations = female_prop_fix_additive
+		animations_props = ep1_western_shield_right
+	}
+}
+hunting_shortbow_rest_bluntarrow = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = ep2_mediterranean_bowBlunt_01_a_left_attachment
+		animations = council_marshal_decal
+	}
+	portrait_modifier = {
+		animations_props = ep2_short_bowBlunt_01_left_attachment
+		animations = council_marshal_decal
+	}
+}
+hunting_shortbow_rest_arrow = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = ep2_mediterranean_bow_01_a_left_attachment
+		animations = council_marshal_decal
+	}
+	portrait_modifier = {
+		animations_props = ep2_short_bow_01_left_attachment
+		animations = council_marshal_decal
+	}
+}
+hunting_shortbow_aim_arrow = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = ep2_mediterranean_bow_01_a_drawn_left_attachment
+		animations = council_marshal_decal
+	}
+	portrait_modifier = {
+		animations_props = ep2_short_bow_01_drawn_left_attachment
+		animations = council_marshal_decal
+	}
+}
+hunting_shortbow_aim_bluntarrow = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = ep2_mediterranean_bow_01_a_aimBlunt_left_attachment
+		animations = council_marshal_decal
+	}
+	portrait_modifier = {
+		animations_props = ep2_short_bow_01_aimBlunt_left_attachment
+		animations = council_marshal_decal
+	}
+}
+hunting_longbow_rest_bluntarrow = {
+	portrait_modifier = {
+		animations_props = ep2_long_bowBlunt_01_a_left_attachment
+		animations = council_marshal_decal
+	}
+}
+hunting_longbow_rest_arrow = {
+	portrait_modifier = {
+		animations_props = ep2_long_bow_01_a_left_attachment
+		animations = council_marshal_decal
+	}
+}
+hunting_longbow_aim_arrow = {
+	portrait_modifier = {
+		animations_props = ep2_long_bow_01_a_drawn_left_attachment
+		animations = council_marshal_decal
+	}
+}
+hunting_longbow_aim_bluntarrow = {
+	portrait_modifier = {
+		animations_props = ep2_long_bow_01_a_aimBlunt_left_attachment
+		animations = council_marshal_decal
+	}
+}
+horse_archer_short_bow_with_arrow = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = mediterranean_bow
+		animations = council_marshal_decal
+		animations = no_cloak
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = short_bow
+		animations = council_marshal_decal
+		animations = no_cloak
+		animations = female_prop_fix_additive
+	}
+}
+horse_archer_short_bow_without_arrow = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = mediterranean_bow_no_arrow
+		animations = council_marshal_decal
+		animations = no_cloak
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = short_bow_no_arrow
+		animations = council_marshal_decal
+		animations = no_cloak
+		animations = female_prop_fix_additive
+	}
+}
+cultural_goblets = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = ep1_mediterranean_goblet_basic
+	}
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = western_clothing_gfx
+			}
+		}
+		animations_props = ep1_western_goblet_basic
+	}
+	portrait_modifier = {
+		animations_props = goblet
+	}
+}
+cultural_boxes = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = mediterranean_box_01
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = western_clothing_gfx
+			}
+		}
+		animations_props = western_box_01
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = western_box_01
+		animations = female_prop_fix_additive
+	}
+}
+coronation_crowns = {
+	portrait_modifier = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+					is_female = yes
+					culture = {
+						has_clothing_gfx = western_clothing_gfx
+					}
+				}
+			}
+			trigger_else = {
+				is_female = yes
+				culture = {
+					has_clothing_gfx = western_clothing_gfx
+				}
+			}
+		}
+		animations_props = f_headgear_sec_sp2_western_imperial
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+					is_female = yes
+					culture = {
+						has_clothing_gfx = byzantine_clothing_gfx
+					}
+				}
+			}
+			trigger_else = {
+				is_female = yes
+				culture = {
+					has_clothing_gfx = byzantine_clothing_gfx
+				}
+			}
+		}
+		animations_props = f_headgear_sec_ep3_byzantine_era1_roy
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+					culture = {
+						has_clothing_gfx = western_clothing_gfx
+					}
+				}
+			}
+			trigger_else = {
+				culture = {
+					has_clothing_gfx = western_clothing_gfx
+				}
+			}
+		}
+		animations_props = m_headgear_sec_ep2_western_era1_roy
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+					highest_held_title_tier = tier_kingdom
+					culture = {
+						has_clothing_gfx = byzantine_clothing_gfx
+					}
+				}
+			}
+			trigger_else = {
+				highest_held_title_tier = tier_kingdom
+				culture = {
+					has_clothing_gfx = byzantine_clothing_gfx
+				}
+			}
+		}
+		animations_props = male_headgear_secular_byzantine_royalty
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+					culture = {
+						has_clothing_gfx = byzantine_clothing_gfx
+					}
+				}
+			}
+			trigger_else = {
+				culture = {
+					has_clothing_gfx = byzantine_clothing_gfx
+				}
+			}
+		}
+		animations_props = male_headgear_secular_byzantine_imperial
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+					highest_held_title_tier >= tier_empire
+					culture = {
+						has_clothing_gfx = western_clothing_gfx
+					}
+				}
+			}
+			trigger_else = {
+				highest_held_title_tier >= tier_empire
+				culture = {
+					has_clothing_gfx = western_clothing_gfx
+				}
+			}
+		}
+		animations_props = m_headgear_sec_ep2_western_era1_imp
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+					culture = {
+						has_clothing_gfx = western_clothing_gfx
+					}
+				}
+			}
+			trigger_else = {
+				culture = {
+					has_clothing_gfx = western_clothing_gfx
+				}
+			}
+		}
+		animations_props = male_headgear_secular_dde_hre_imperial
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = male_headgear_secular_steppe_royalty
+		animations = female_prop_fix_additive
+	}
+}
+hu = {
+	portrait_modifier = {
+		trigger = {
+			merit_level < 5
+		}
+		animations = female_prop_fix_additive
+		animations_props = tgp_hu_01_a
+	}
+	portrait_modifier = {
+		trigger = {
+			merit_level >= 5
+		}
+		animations = female_prop_fix_additive
+		animations_props = tgp_hu_01_b
+	}
+}
+open_book = {
+	portrait_modifier = {
+		animations_props = bp2_reading_book_prop
+	}
+}
+open_book_w_writing_tool_left = {
+	portrait_modifier = {
+		animations_props = open_book_left_writing
+	}
+}
+open_book_w_writing_tool_right = {
+	portrait_modifier = {
+		animations_props = open_book_right_writing
+	}
+}
+paged_book = {
+	portrait_modifier = {
+		animations_props = fp4_paged_book_prop
+		animations = female_prop_fix_additive
+	}
+}
+closed_book = {
+	portrait_modifier = {
+		animations_props = ep1_western_book
+		animations = female_prop_fix_additive
+	}
+}
+closed_book_left = {
+	portrait_modifier = {
+		animations_props = ep1_western_book_big_left
+		animations = female_prop_fix_additive
+	}
+}
+closed_book_w_writing_tool = {
+	portrait_modifier = {
+		trigger = {
+			culture = {
+				has_clothing_gfx = byzantine_clothing_gfx
+			}
+		}
+		animations_props = ep1_mediterranean_book_writing
+		animations = female_prop_fix_additive
+	}
+	portrait_modifier = {
+		animations_props = ep1_western_book_writing
+		animations = female_prop_fix_additive
+	}
+}
+crozier = {
+	portrait_modifier = {
+		animations_props = bp3_walking_stick
+	}
+}
+crozier_right = {
+	portrait_modifier = {
+		animations_props = bp3_walking_stick_right
+	}
+}
+crozier_w_bible = {
+	portrait_modifier = {
+		animations_props = bp3_walking_stick_right
+		animations_props = pam_bible_ornate_01
+	}
+}

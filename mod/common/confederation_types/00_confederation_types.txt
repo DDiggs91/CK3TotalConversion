@@ -1,0 +1,1 @@
+﻿# Overrides vanilla: replace_path does not work for this folder, so an empty file replaces it.

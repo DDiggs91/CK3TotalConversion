@@ -1,0 +1,336 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+duel_wield_weapon = {
+	animation = aggressive_sword
+}
+duel_celebrate = {
+	animation = celebrate_sword
+}
+idle = {
+	animation = idle
+}
+bow_drawn = {
+	animation = hunting_shortbow_aim_arrow_default
+}
+bow_closed = {
+	animation = hunting_shortbow_rest_arrow_default
+}
+bow_drawn_blunt = {
+	animation = hunting_shortbow_aim_bluntarrow_default
+}
+bow_closed_blunt = {
+	animation = hunting_shortbow_rest_bluntarrow_default
+}
+scheme_prep_pick_best_stance = {
+	triggered_animation = {
+		trigger = {
+			this = root
+			scope:scheme = {
+				is_hostile = yes
+			}
+		}
+		animation = scheme
+	}
+	triggered_animation = {
+		trigger = {
+			this = root
+			scope:scheme = {
+				scheme_skill = diplomacy
+			}
+		}
+		animation = chancellor
+	}
+	triggered_animation = {
+		trigger = {
+			this = root
+			scope:scheme = {
+				scheme_skill = martial
+			}
+		}
+		animation = marshal
+	}
+	triggered_animation = {
+		trigger = {
+			this = root
+			scope:scheme = {
+				scheme_skill = stewardship
+			}
+		}
+		animation = steward
+	}
+	triggered_animation = {
+		trigger = {
+			this = root
+			scope:scheme = {
+				scheme_skill = intrigue
+			}
+		}
+		animation = spymaster
+	}
+	triggered_animation = {
+		trigger = {
+			this = root
+			scope:scheme = {
+				scheme_skill = learning
+			}
+		}
+		animation = page_flipping
+	}
+	triggered_animation = {
+		trigger = {
+			this = root
+			scope:scheme = {
+				scheme_skill = prowess
+			}
+		}
+		animation = marshal
+	}
+	triggered_animation = {
+		trigger = {
+			NOT = {
+				this = root
+			}
+			scope:scheme = {
+				NOT = {
+					is_scheme_target_type = character
+				}
+			}
+		}
+		animation = personality_bold
+	}
+	triggered_animation = {
+		trigger = {
+			this = scope:target
+			scope:scheme = {
+				is_hostile = yes
+			}
+		}
+		animation = stress
+	}
+	triggered_animation = {
+		trigger = {
+			this = scope:target
+			opinion = {
+				target = root
+				value >= 50
+			}
+		}
+		animation = happiness
+	}
+	triggered_animation = {
+		trigger = {
+			this = scope:target
+			opinion = {
+				target = root
+				value <= -50
+			}
+		}
+		animation = dismissal
+	}
+	triggered_animation = {
+		trigger = {
+			this = scope:target
+		}
+		animation = personality_rational
+	}
+	animation = personality_bold
+}
+coronation_guest_animation = {
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				"opinion(scope:host)" >= 50
+			}
+			scope:character.involved_activity ?= {}
+		}
+		animation = { admiration ecstasy beg wedding_happy_cry toast_goblet throne_room_cheer_2 throne_room_cheer_1 celebrate_sword }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				"opinion(scope:host)" >= 5
+			}
+			scope:character.involved_activity ?= {}
+		}
+		animation = { laugh happiness interested_left storyteller throne_room_applaud_1 personality_compassionate }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				"opinion(scope:host)" < 5
+			}
+			scope:character.involved_activity ?= {}
+		}
+		animation = { boredom interested stress thinking war_defender personality_cynical personality_rational personality_dishonorable war_over_win }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				"opinion(scope:host)" <= -50
+			}
+			scope:character.involved_activity ?= {}
+		}
+		animation = { stunned disapproval eyeroll dismissal spymaster disappointed dismissal war_attacker bribing personality_vengeful inspect_weapon }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				OR = {
+					government_has_flag = government_is_feudal
+					government_has_mechanic = administrative
+				}
+			}
+			scope:character.involved_activity ?= {}
+		}
+		animation = { chancellor }
+	}
+}
+coronation_host_animation = {
+	triggered_animation = {
+		trigger = {
+			scope:character.involved_activity ?= {}
+		}
+		animation = { prayer personality_honorable chaplain }
+	}
+}
+ecumenical_council_host_animation = {
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				spiritual_fulfillment <= -20
+			}
+		}
+		animation = { stress }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				always = yes
+			}
+		}
+		animation = { acknowledging_crozier preaching holding_crozier chaplain chancellor }
+	}
+}
+ecumenical_council_clergy_guest_animation = {
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				spiritual_fulfillment <= -20
+			}
+		}
+		animation = { crying mental_anguish }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				always = yes
+			}
+		}
+		animation = { debating storyteller preaching preaching_no_book chaplain pointing }
+	}
+}
+ecumenical_council_clergy_guest_animation_alt = {
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				spiritual_fulfillment <= -20
+			}
+		}
+		animation = { worry }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				always = yes
+			}
+		}
+		animation = { prayer prayer_standing prayer_crossing divine_gesture_3 thurible }
+	}
+}
+ecumenical_council_lay_guest_animation = {
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				spiritual_fulfillment <= -20
+			}
+		}
+		animation = { nervous }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				always = yes
+			}
+		}
+		animation = { thinking contemplating pondering deliberation interested storyteller }
+	}
+}
+ecumenical_council_lay_guest_animation_alt = {
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				spiritual_fulfillment <= -20
+			}
+		}
+		animation = { wailing }
+	}
+	triggered_animation = {
+		trigger = {
+			scope:character = {
+				always = yes
+			}
+		}
+		animation = { reading page_flipping contemplating pondering thinking holding_scrolls }
+	}
+}
+gdp_visit_holding_animation_1320 = {
+	triggered_animation = {
+		trigger = {
+			has_character_flag = is_charlatan_recruit
+		}
+		animation = debating
+	}
+	triggered_animation = {
+		trigger = {
+			has_character_flag = is_numerate_recruit
+		}
+		animation = writing
+	}
+	triggered_animation = {
+		trigger = {
+			has_character_flag = is_hired_muscle_recruit
+		}
+		animation = hunting_knife_start
+	}
+	triggered_animation = {
+		trigger = {
+			has_character_flag = is_traveler_recruit
+		}
+		animation = biting_coin
+	}
+	triggered_animation = {
+		trigger = {
+			has_character_flag = is_urchin_recruit
+		}
+		animation = newborn
+	}
+	triggered_animation = {
+		trigger = {
+			has_character_flag = is_herbalist_recruit
+		}
+		animation = physician
+	}
+}
+horse_camel_animation = {
+	animation = jockey_walk
+}
+horse_camel_activity_travel_animation = {
+	triggered_animation = {
+		trigger = {
+			scope:character.location = {
+				is_sea_province = yes
+			}
+		}
+		animation = { idle }
+	}
+	animation = jockey_walk
+}

@@ -1,0 +1,45 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+hair_religious = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+	pam_religious_orthodox = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = pam_orthodox_hairstyles
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	catholic_tonsure_basegame = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = catholic_devoted_hairstyles
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	catholic_tonsure_pam = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = pam_catholic_hairstyles
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+}

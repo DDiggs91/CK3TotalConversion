@@ -1,0 +1,762 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+headgear_religious = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+	pam_hildegard_crown = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = pam_nun_crown_01
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	pam_female_ruler_clergy_crown = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = pam_nun_crown_01
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	christian_monastic_bare_headed = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { no_headgear }
+		weight = {
+			base = 0
+		}
+	}
+	religious_orthodox_high = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_orthodox_high
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	orthodox_female_clergy_veil = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = clergy_veils_orthodox
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_orthodox_bare_headed = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit no_headgear }
+		weight = {
+			base = 0
+		}
+	}
+	religious_orthodox_head = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_orthodox_head
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	catholic_cardinal = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_cardinal_hat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	catholic_devoted = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_catholic_devoted
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { monk_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	catholic_head = {
+		outfit_tags = { rank_headgear }
+		usage = game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_head
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	catholic_archbishop = {
+		outfit_tags = { rank_headgear }
+		usage = game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_archbishop_mitre
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	catholic_prince_bishop = {
+		outfit_tags = { rank_headgear }
+		usage = game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_bishop_mitre
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	catholic_female_clergy_veil = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = clergy_veils_western
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	ep2_catholic_female_clergy_veil_era1 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = clergy_veils_ep2_western_era1
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	ep2_catholic_female_clergy_veil_era3 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = clergy_veils_ep2_western_era3
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	catholic_clergy_with_mitre = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_bishop_mitre
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	pam_catholic_archbishop_mitre_early = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_archbishop_mitre_pam_early
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	pam_catholic_archbishop_mitre_late = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_archbishop_mitre_pam_late
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	pam_catholic_prince_bishop_mitre_early = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_bishop_mitre_pam_early
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	pam_catholic_prince_bishop_mitre_late = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_bishop_mitre_pam_late
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	catholic_clergy_bare_headed = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit bishop_outfit no_headgear }
+		weight = {
+			base = 0
+		}
+	}
+	popes = {
+		outfit_tags = { rank_headgear }
+		usage = game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_head
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	christian_military_order_bare_headed = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { no_headgear }
+		weight = {
+			base = 0
+		}
+	}
+	religious_jewish_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_jewish_high
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_jewish_head = {
+		outfit_tags = { rank_headgear }
+		usage = game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_jewish_head
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	religious_muslim_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_muslim_high
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_northern_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_northern_high
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_siberian_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp4_religious_siberian_commoner
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_sami_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp4_sami_low_nobility
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_kamuyist_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp7_ainu_sapanpe
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_shamanist_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_steppe_high
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_nivkh_shamanist_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ccp7_nivkh_shaman
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_steppe_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_steppe_high
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_japanese_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = tgp_shinto_priest
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { monk_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_buddhist_devoted_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { monk_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_buddhist_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_buddhist_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_hindu_devoted_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { monk_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_hindu_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_zoroastrian_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_zoroastrian_high
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_jain_devoted_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { monk_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_jain_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	religious_african_high_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = religious_african_high
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { priest_outfit }
+		weight = {
+			base = 0
+		}
+	}
+}

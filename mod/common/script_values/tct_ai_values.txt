@@ -1,0 +1,37 @@
+﻿# How likely the AI is to do things the game's code decides. The code looks these
+# up by name. Without them the AI never builds, and never creates titles.
+
+# For a ruler with an empty building slot
+fill_building_slot_chance = 60
+# Higher than the above: improving a building comes before starting a new one
+upgrade_building_chance = 850
+fill_district_slot_chance = 15
+
+# For each title a ruler could create. scope:title_tier_rank runs from 3 for a
+# duchy to 6 for a hegemony.
+ai_title_creation_weight = {
+	value = scope:title_tier_rank
+	multiply = 10
+}
+
+# Chance to buy soldiers while already spending more than planned on them
+ai_men_at_arms_chance_expense_below_ideal = 0.1
+ai_men_at_arms_chance_expense_below_min = 0.4
+ai_men_at_arms_chance_landless_ruler = 0.5
+
+# How much an overlord's strength puts off attackers of their vassals
+ai_overlord_defensive_power_impact = 0.5
+
+# Steps for comparing AI personalities, such as ai_boldness >= high_positive_ai_value
+very_low_positive_ai_value = 10
+low_positive_ai_value = 20
+medium_positive_ai_value = 35
+high_positive_ai_value = 50
+very_high_positive_ai_value = 75
+dominant_positive_ai_value = 200
+very_low_negative_ai_value = -10
+low_negative_ai_value = -20
+medium_negative_ai_value = -35
+high_negative_ai_value = -50
+very_high_negative_ai_value = -75
+dominant_negative_ai_value = -200

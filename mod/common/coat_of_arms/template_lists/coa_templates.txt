@@ -1,0 +1,16 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+coat_of_arms_template_lists = {
+	all = {
+		3 = basic_charge_01
+		3 = basic_charge_01b
+		3 = basic_ordinary_01
+		3 = basic_ordinary_01_inverted
+	}
+	religious_title = {
+		100 = religious_icon_01
+		100 = religious_icon_01_metal
+	}
+	factions = {
+		100 = faction_01
+	}
+}

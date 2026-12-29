@@ -1,0 +1,942 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+beards = {
+	usage = game
+	selection_behavior = weighted_random
+	no_beard_for_children = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:age < 18
+			}
+		}
+	}
+	has_no_beard = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 30
+			modifier = {
+				add = -50
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+			modifier = {
+				add = 1000
+				exists = this
+				has_character_flag = no_beard
+			}
+		}
+	}
+	western_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = western_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 70
+				OR = {
+					NOT = {
+						exists = this
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
+				portrait_western_clothing_trigger = yes
+			}
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	western_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = western_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 70
+				OR = {
+					NOT = {
+						exists = this
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
+				portrait_western_clothing_trigger = yes
+			}
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	mena_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = mena_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	mena_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = mena_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	byzantine_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = byzantine_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 80
+				OR = {
+					NOT = {
+						exists = this
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
+				portrait_byzantine_clothing_trigger = yes
+			}
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	byzantine_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = byzantine_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 80
+				OR = {
+					NOT = {
+						exists = this
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
+				portrait_byzantine_clothing_trigger = yes
+			}
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	indian_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = indian_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	indian_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = indian_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	thin_beards = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = thin_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 70
+				exists = this
+				has_gene = {
+					category = gene_hair_type
+					template = hair_straight_thin_beard
+				}
+			}
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	steppe_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = steppe_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	mpo_mongol_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = mpo_mongol_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	steppe_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = steppe_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	northern_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = northern_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	northern_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = northern_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	african = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = sub_saharan_beards_afro
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 70
+				exists = this
+				has_gene = {
+					category = gene_hair_type
+					template = hair_afro
+				}
+			}
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	sp2_beards_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = sp2_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	fp3_iranian_beards_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = fp3_iranian_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	fp3_iranian_beards_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = fp3_iranian_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	fp3_turkic_beards_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = fp3_turkic_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	fp3_turkic_beards_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = fp3_turkic_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	fp2_beards_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = fp2_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	fp2_beards_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = fp2_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	fp1_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = fp1_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	fp1_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = fp1_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+	orthodox_beards_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = orthodox_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	orthodox_beards_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = orthodox_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ultimate_beards = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = rtt_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 2000
+				exists = this
+				has_character_flag = mystic_beard_var
+			}
+		}
+	}
+	ep2_beards_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = ep2_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				factor = 0
+				portrait_western_clothing_trigger = no
+			}
+		}
+	}
+	pam_beards_western = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = pam_western_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_beards_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = ep3_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ep3_beards_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = ep3_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sp4_beards_mena = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = sp4_mena_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				factor = 0
+				NOR = {
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight_thin_beard
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
+			}
+		}
+	}
+	sp4_beards_rus = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = sp4_rus_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				factor = 0
+				NOR = {
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight_thin_beard
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
+			}
+		}
+	}
+	tgp_beards_chinese = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = tgp_chinese_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_beards_japanese = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = tgp_japanese_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_beards_sea = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = tgp_sea_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	tgp_beards_ainu = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = tgp_ainu_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	cp7_beards_emishi_straight = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = cp7_emishi_ainu_beards_straight
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	cp7_beards_emishi_wavy = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = cp7_emishi_ainu_beards_wavy
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	cp7_beards_emishi_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = cp7_emishi_ainu_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	cp7_beards_emishi_straight_thin = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = tgp_chinese_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	sp5_western_beards = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = sp5_western_beards
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				factor = 0
+				portrait_western_clothing_trigger = no
+			}
+		}
+	}
+	east_asian_curly_fallback = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = mena_beards_curly
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
+}

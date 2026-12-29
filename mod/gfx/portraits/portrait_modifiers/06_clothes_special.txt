@@ -1,0 +1,144 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+clothes_special = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 6
+	no_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = no_clothes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { no_clothes }
+		weight = {
+			base = 0
+			modifier = {
+				add = -1000
+				should_show_nudity = no
+			}
+		}
+	}
+	nightgown_western = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_sickness
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { no_clothes nightgown }
+		weight = {
+			base = 0
+			modifier = {
+				add = -1000
+				should_show_nudity = yes
+			}
+			modifier = {
+				add = -50
+				portrait_byzantine_clothing_trigger = no
+				portrait_western_clothing_trigger = no
+			}
+		}
+	}
+	nightgown_mena = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mena_sickness
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { no_clothes nightgown }
+		weight = {
+			base = 0
+			modifier = {
+				add = -1000
+				should_show_nudity = yes
+			}
+			modifier = {
+				add = -50
+			}
+		}
+	}
+	western_children = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_children_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:age < 4
+			}
+		}
+	}
+	imaginary_friend_child = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_sickness
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = face_mask
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { imaginary_friend_child }
+		weight = {
+			base = 0
+		}
+	}
+	imaginary_friend_adult = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_sickness
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = face_mask
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { imaginary_friend_adult }
+		weight = {
+			base = 0
+		}
+	}
+	baudouin = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = face_mask
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+}

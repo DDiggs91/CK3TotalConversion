@@ -1,0 +1,41 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+height_genetic_conditions = {}
+beauty = {}
+albino = {}
+illness = {}
+bubonic_plague = {}
+great_pox = {}
+measles = {}
+leprosy = {}
+lovers_pox = {}
+scaly = {}
+scarred = {}
+smallpox = {}
+tuberculosis = {}
+typhus = {}
+wounded = {}
+maimed = {}
+one_legged = {}
+hunchbacked = {}
+clubfooted = {}
+disfigured = {}
+blind = {
+	temporarily_blind = {
+		trigger = {
+			exists = root
+			has_character_flag = temporarily_blinded
+		}
+		base = blind
+	}
+	temporarily_one_eyed = {
+		trigger = {
+			exists = root
+			has_character_flag = wears_fake_eye_patch
+		}
+		base = one_eyed
+	}
+}
+spindly = {}
+drunkard = {}
+clouded_eyes = {}
+saint = {}

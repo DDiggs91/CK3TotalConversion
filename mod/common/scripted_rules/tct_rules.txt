@@ -309,3 +309,26 @@ can_hire_mercenaries = {
 can_hire_holy_orders = {
 	always = no
 }
+
+# An empty rule is always true.
+allowed_to_be_granted_titles_by = {}
+
+is_grant_government_shown = {
+	always = no
+}
+
+is_grant_government_valid = {
+	always = no
+}
+
+can_enshrine_artifact = {
+	always = no
+}
+
+can_remove_enshrined_artifact = {
+	always = no
+}
+
+can_create_dynamic_holy_site = {
+	always = no
+}

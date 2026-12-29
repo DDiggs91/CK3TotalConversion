@@ -1,0 +1,41 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+cloak_special = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 6
+	pam_prelate_cope = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = pam_cloak_catholic_hi_01
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	no_cloak = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { no_clothes nightgown no_cloak beggar_rags }
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				OR = {
+					government_has_flag = government_is_theocracy
+					is_theocratic_lessee = yes
+					is_clergy = yes
+				}
+			}
+		}
+	}
+}

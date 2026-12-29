@@ -1,0 +1,281 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+headgear_situational = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 5
+	western_stealth = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_stealth
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { western_stealth western_stealth_hood }
+		weight = {
+			base = 0
+		}
+	}
+	mena_stealth = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_stealth
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mena_stealth mena_stealth_hood }
+		weight = {
+			base = 0
+		}
+	}
+	jester_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep1_jester
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { jester_outfit }
+		weight = {
+			base = -100
+			modifier = {
+				factor = 0
+				is_adult = no
+			}
+		}
+	}
+	hajj_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_common
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	wedding_western_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_wedding
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { spouse_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	wedding_mena_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = mena_wedding
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { spouse_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	wedding_byz_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = byzantine_wedding
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { spouse_outfit }
+		weight = {
+			base = 0
+		}
+	}
+	university_teacher_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = special_headgear_spectacles
+				template = spectacles
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { spectacles_outfit }
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				OR = {
+					has_character_flag = teacher_1
+					has_character_flag = teacher_2
+					has_character_flag = imperial_examiner
+					has_character_flag = has_reading_glasses
+				}
+			}
+		}
+	}
+	gdp_reading_stones_spectacles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = special_headgear_spectacles
+				template = spectacles
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { spectacles_outfit }
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				any_equipped_character_artifact = {
+					has_variable = tgf_reading_stones
+				}
+			}
+		}
+	}
+	gdp_carnival_masks = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = gdp_western_face_mask
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { carnival_mask }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_carnival_masks_gold = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = gdp_western_face_mask_gold
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { carnival_mask_gold }
+		weight = {
+			base = 0
+		}
+	}
+	gdp_chinese_travellers = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_chinese_nobility
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_chinese_official_travellers = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_chinese_nobility
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_central_asian_travellers = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_uyghur_nobility
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_nobility_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_mena_travellers = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_mena_low_nobility
+				range = { 0.51 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_royalty_hunting_bycocket = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_royalty_bycocket
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_low_nobility_hunting_bycocket = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_low_nobility_bycocket
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	gdp_western_high_nobility_hunting_bycocket = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = gdp_western_high_nobility_bycocket
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+}

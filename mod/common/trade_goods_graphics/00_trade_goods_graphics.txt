@@ -1,0 +1,1 @@
+﻿# Overrides vanilla: these are pictures on the map for trade goods, which we have none of.

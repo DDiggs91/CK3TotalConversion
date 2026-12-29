@@ -1,0 +1,31 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+custom_cloaks = {
+	usage = customization
+	interface_position = 3
+	add_accessory_modifiers = {
+		gene = cloaks
+		template = no_cloak
+	}
+	add_accessory_modifiers = {
+		gene = cloaks
+		template = gdp_western_early_era1_commoner
+	}
+	add_accessory_modifiers = {
+		is_valid_custom = {
+			has_dlc_feature = couture_of_the_capets
+		}
+		gene = cloaks
+		template = sp3_cloak
+	}
+	add_accessory_modifiers = {
+		is_valid_custom = {
+			has_dlc_feature = elegance_of_the_empire
+		}
+		gene = cloaks
+		template = sp2_cloak_imperial
+	}
+	add_accessory_modifiers = {
+		gene = cloaks
+		template = western_royalty
+	}
+}

@@ -1,0 +1,7 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+activity_guest_list = {
+	texture = "activity_backgrounds/garden.dds"
+}
+activity_intent_selection = {
+	texture = "council/bg_council_steward.dds"
+}

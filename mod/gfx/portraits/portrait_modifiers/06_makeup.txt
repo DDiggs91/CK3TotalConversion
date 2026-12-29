@@ -1,0 +1,176 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+special_makeup = {
+	priority = 6
+	no_makeup = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = no_makeup
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { no_clothes nightgown }
+		skip_if_overridden = yes
+		weight = {
+			base = 0
+		}
+	}
+	chinese_makeup_01 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = chinese_01
+				range = { 0.4 0.7 }
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_shape
+				template = no_eyebrows
+				value = 0
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_fullness
+				template = no_eyebrows
+				value = 0
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	chinese_makeup_02 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = chinese_02
+				range = { 0.4 0.7 }
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_shape
+				template = no_eyebrows
+				value = 0
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_fullness
+				template = no_eyebrows
+				value = 0
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	japanese_makeup = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = japanese_01
+				range = { 0.4 0.7 }
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_shape
+				template = no_eyebrows
+				value = 0
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_fullness
+				template = no_eyebrows
+				value = 0
+			}
+			accessory = {
+				mode = modify
+				gene = teeth_accessory
+				template = ohaguro_teeth
+				value = 1
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = -75
+			}
+			modifier = {
+				add = -250
+				age > 60
+				is_male = yes
+			}
+			modifier = {
+				add = 250
+				has_character_flag = murasaki
+			}
+		}
+	}
+	southeast_asian_makeup = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = malay_01
+				range = { 0.2 0.8 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	southeast_asian_blackened_teeth = {
+		dna_modifiers = {
+			accessory = {
+				mode = modify
+				gene = teeth_accessory
+				template = ohaguro_teeth
+				value = 1
+			}
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = malay_01
+				range = { 0.2 0.8 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ainu_lip_paint_01 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = ainu_01
+				range = { 0.9 1.0 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	ainu_lip_paint_02 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = ainu_02
+				range = { 0.9 1.0 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+}

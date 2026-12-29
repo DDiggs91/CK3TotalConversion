@@ -1,0 +1,17 @@
+﻿# Prices the game's code looks up by name, for things the template does not have.
+# They cost nothing.
+hybridize_culture = {}
+diverge_culture = {}
+reforge_artifact = {}
+repair_artifact = {}
+adopt_court_language = {}
+reform_culture_ethos = {}
+reform_culture_language = {}
+reform_culture_martial = {}
+travel_leader = {}
+create_accolade = {}
+reassign_title_troops = {}
+enact_treasury_budget = {}
+create_holy_site = {}
+edit_trade_route = {}
+create_trade_route = {}

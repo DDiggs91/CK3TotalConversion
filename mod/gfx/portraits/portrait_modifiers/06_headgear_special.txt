@@ -1,0 +1,59 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+headgear_special = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 6
+	no_hat = {
+		usage = game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+			}
+		}
+		outfit_tags = { no_clothes nightgown no_headgear beggar_rags }
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = primary_title
+				primary_title.tier <= tier_duchy
+				has_character_flag = random_haircut
+			}
+		}
+	}
+	papal_tiara = {
+		usage = game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_head
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+	papal_tiara_cosplay = {
+		usage = game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = catholic_head_costume_prop_female
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000
+				has_character_flag = pope_hat
+			}
+		}
+	}
+}

@@ -1,0 +1,55 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+legend_chronicle_frame = {
+	folder = "gfx/interface/window_legend_chronicle"
+	texture = {
+		reference = "legend_chronicle_frame.dds"
+	}
+}
+legend_chronicle_divider = {
+	folder = "gfx/interface/window_legend_chronicle"
+	texture = {
+		reference = "marginalia_divider.dds"
+	}
+}
+legend_chronicle_illustration = {
+	folder = "gfx/interface/window_legend_chronicle"
+	texture = {
+		reference = "marginalia_illustration.dds"
+	}
+}
+legend_chronicle_portrait_frame = {
+	folder = "gfx/interface/window_legend_chronicle"
+	texture = {
+		trigger = {
+			legend_quality = mythical
+		}
+		reference = "marginalia_portrait_frame_legendary.dds"
+	}
+	texture = {
+		trigger = {
+			legend_quality = illustrious
+		}
+		reference = "marginalia_portrait_frame_illustrious.dds"
+	}
+	texture = {
+		reference = "marginalia_portrait_frame_famed.dds"
+	}
+}
+legend_chronicle_portrait_small_frame = {
+	folder = "gfx/interface/window_legend_chronicle"
+	texture = {
+		trigger = {
+			legend_quality = mythical
+		}
+		reference = "portrait_frame_legendary.dds"
+	}
+	texture = {
+		trigger = {
+			legend_quality = illustrious
+		}
+		reference = "portrait_frame_illustrious.dds"
+	}
+	texture = {
+		reference = "portrait_frame_famed.dds"
+	}
+}

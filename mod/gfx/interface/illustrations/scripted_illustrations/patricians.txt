@@ -1,0 +1,60 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+patrician_character_steward_interior = {
+	texture = {
+		trigger = {
+			exists = liege
+			liege = {
+				location.culture ?= {
+					has_graphical_mediterranean_culture_group_trigger = yes
+				}
+			}
+		}
+		reference = "council/patricians/bg_council_steward_medi.dds"
+	}
+	texture = {
+		trigger = {
+			exists = liege
+			liege = {
+				location ?= {
+					geographical_region = world_asia_japan
+				}
+			}
+		}
+		reference = "council/patricians/bg_council_steward_japan.dds"
+	}
+	texture = {
+		reference = "council/patricians/bg_council_steward_western.dds"
+	}
+}
+patrician_character_chancellor_interior = {
+	texture = {
+		trigger = {
+			exists = liege
+			liege = {
+				location.culture ?= {
+					has_graphical_mediterranean_culture_group_trigger = yes
+				}
+			}
+		}
+		reference = "council/patricians/bg_council_chancellor_medi.dds"
+	}
+	texture = {
+		reference = "council/patricians/bg_council_chancellor_western.dds"
+	}
+}
+patrician_character_spymaster_interior = {
+	texture = {
+		trigger = {
+			exists = liege
+			liege = {
+				location.culture ?= {
+					has_graphical_mediterranean_culture_group_trigger = yes
+				}
+			}
+		}
+		reference = "council/patricians/bg_council_spymaster_medi.dds"
+	}
+	texture = {
+		reference = "council/patricians/bg_council_spymaster_western.dds"
+	}
+}

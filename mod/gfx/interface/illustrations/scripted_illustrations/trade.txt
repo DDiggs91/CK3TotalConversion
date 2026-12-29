@@ -1,0 +1,58 @@
+﻿# Overrides vanilla: leaves out rules about content we dropped. Made by tools/trim_vanilla.py.
+trade_market_bg = {
+	texture = {
+		trigger = {
+			title_province ?= {
+				OR = {
+					geographical_region = world_asia_japan
+					geographical_region = world_asia_sakhalin_hokkaido
+				}
+			}
+		}
+		reference = "event_scenes/tgp_japanese_city.dds"
+	}
+	texture = {
+		trigger = {
+			title_province ?= {
+				geographical_region = world_europe_south_italy
+			}
+		}
+		reference = "event_scenes/gdp_italian_market.dds"
+	}
+	texture = {
+		trigger = {
+			title_province ?= {
+				OR = {
+					geographical_region = mediteranean_coast
+					geographical_region = world_asia_minor
+					culture ?= {
+						has_graphical_mediterranean_culture_group_trigger = yes
+					}
+				}
+			}
+		}
+		reference = "event_scenes/ep3_medi_market.dds"
+	}
+	texture = {
+		trigger = {
+			title_province ?= {
+				OR = {
+					geographical_region = graphical_mena
+					geographical_region = graphical_india
+				}
+			}
+		}
+		reference = "event_scenes/market_east.dds"
+	}
+	texture = "event_scenes/market_west.dds"
+}
+trader_pin_activity = {
+	folder = "gfx/interface/icons"
+	texture = {
+		trigger = {
+			exists = current_travel_plan.next_destination_province
+		}
+		reference = "travel/icon_travel_hud_placeholder.dds"
+	}
+	texture = "character_interactions/merchant.dds"
+}
