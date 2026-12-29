@@ -191,3 +191,57 @@ influence_clerical_candidacy_interaction = {
 	is_shown = { always = no }
 	auto_accept = yes
 }
+
+swing_scales_currency_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+sanctify_artifact_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+sanctify_artifact_hof_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+diarch_entrench_regency_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+vassal_modify_vassal_contract_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+admin_vassal_modify_vassal_contract_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+reinforce_soldiers_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+refill_maa_nomad_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
+
+refill_maa_interaction = {
+	category = interaction_category_diplomacy
+	is_shown = { always = no }
+	auto_accept = yes
+}
