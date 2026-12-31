@@ -84,7 +84,7 @@ English text (localization) is needed for all of them. Supporting pieces, such a
 
 An agent does not need to play the game. Scripted input is only for getting from the main menu into a running game, if no launch option does that.
 
-**What the game offers for this.** `-skip`, `-play` and `scripted_tests` work in 1.21.2. The others are not proven:
+**What the game offers for this.** The bridge uses `-skip`, `-play` and `scripted_tests`, which work in 1.21.2. We haven't needed the others:
 
 - `vanilla/game/_commandline_options.info` lists launch options to skip the menu and start as a chosen ruler (`-skip`, `-play`, `-bookmark`), run an automated test, save every few years and suppress the error log pop-up.
 - `vanilla/game/tests/_tests.info` documents a pass/fail test format, run with the console command `scripted_tests`.

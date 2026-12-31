@@ -2,7 +2,7 @@
 
 The bridge lets an agent in the dev container start CK3 on Windows, run tests and read the results. A small helper runs on Windows and watches `.bridge/` in this repo for requests. The agent sends them with `tools/ck3.py`.
 
-**Status: in testing with the real game.** Launching, jumping straight into a running game, logs and screenshots work. Console commands and long unattended runs are not proven yet.
+**Status: works with the real game (1.21.2).** Launching, jumping straight into a running game, console commands, logs, screenshots and unattended runs of several hundred years have all been used.
 
 ## What the helper can do
 
@@ -82,7 +82,9 @@ Each step takes about a minute on a fast PC. If yours needs longer to load, rais
 python3 tools/try_windows.py
 ```
 
-A window can crash the game because it looks up something the mod left out. Nothing shows that until somebody opens the window. This opens them one after another and names each one that crashes. Name windows to try only those, as in `try_windows.py title_view`.
+A window can crash the game because it looks up something the mod left out. Nothing shows that until somebody opens the window. This starts the game once and opens them one after another. If one crashes the game, it names the window and how to go on behind it. Name windows to try only those, as in `try_windows.py title_view`.
+
+Five windows are left out because the script can't go on behind them: `lifestyle`, `royal_court`, `barbershop`, `dynasty_legacy_window` and `player_death`. Give the full name of one to open it alone.
 
 Some windows need something to show, such as an accolade, and may crash without it even in the unmodified game. Before you fix one, check that a player can open it that way.
 
