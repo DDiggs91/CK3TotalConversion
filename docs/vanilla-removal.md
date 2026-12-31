@@ -113,10 +113,11 @@ We found each of these by loading the game. Most give no useful error.
 | `common/vassal_stances` and `common/deathreasons` written for vanilla | The game still runs, but they log tens of thousands of errors during play. Ours are small replacements. |
 | `death_battle` and `death_siege` in `common/deathreasons` | An error while loading. The code uses both by name. |
 | The same kind of law for the ruler and the governors of an administrative realm: `order_of_succession = appointment` | The game crashes after 40 to 200 years. It is most likely when a governor inherits the throne. See [Administrative government](features/administrative.md) |
+| The men-at-arms type `nomadic_riders` | Nomad armies hold soldiers with no type, and the game crashes sooner or later when a nomad ruler dies. See [Nomads](features/nomads.md) |
 | A usable `grant_title_to_new_random_character_interaction` | Rulers with too many titles try to give one away for ever, with an error each time |
 | `common/trigger_localization` and `common/effect_localization` | Tooltips show "BUG: missing localization", so we keep both |
 
-**Search `error.log` for "Failed to cache an item" after a full load.** Each of these lines names something the game's code keeps for itself and couldn't find. We have added small versions of the interactions, opinions, modifiers and contracts on that list. Traits, council tasks and systems the template leaves out are still on it, and we have not seen them cause a crash.
+**Search `error.log` for "Failed to cache an item" after a full load.** Each of these lines names something the game's code keeps for itself and couldn't find. We have added small versions of the interactions, opinions, modifiers and contracts on that list. Traits, council tasks and systems the template leaves out are still on it, and we have not seen them cause a crash. Be careful with that judgement: we thought the same of `nomadic_riders`, which turned out to cause one.
 
 Some rules are easy to break when writing your own version:
 
