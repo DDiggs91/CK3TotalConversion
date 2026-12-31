@@ -1,8 +1,8 @@
 # CK3 Total Conversion Template
 
-A starting point for total conversion mods for Crusader Kings III, for modders who have already made a small mod and for the AI agents working with them. It aims to have one small, documented, working example of each feature a total conversion needs.
+A starting point for total conversion mods for Crusader Kings III, for modders who have already made a small mod and for the AI agents working with them. It is the smallest case we found that loads and runs with vanilla's content removed, with one plain example of each feature. Everything beyond that is up to you.
 
-**Status: it runs, but it is not finished.** The game loads our small continent, you can play a ruler, and the tests pass. It has run unattended for over 200 years. Vanilla's leftover art scripts still fill the error log while loading. See [the feature list](docs/README.md) and the [plan](PLAN.md).
+**Status: it works.** The game loads our small continent, you can play a ruler, and the tests pass. It has run unattended for over 200 years. The error log still fills up while loading, mostly because vanilla's art files look for things we removed. See [the feature list](docs/README.md) and the [plan](PLAN.md).
 
 Targets CK3 1.21.2, with the DLC that adds game systems.
 

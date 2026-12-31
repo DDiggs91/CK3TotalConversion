@@ -5,13 +5,17 @@ A window can crash because it looks up something that the mod left out, and
 nothing shows that until somebody opens it. This writes a short script into
 the mod, which opens a window every few days, and removes it afterwards.
 
-  try_windows.py                      open every window in WINDOWS below
+It starts the game once. The windows in PAUSING stop the script behind them,
+so they are left out, and each needs a run of its own. After a crash, it says
+which window did it and how to go on with the rest.
+
+  try_windows.py                      open every window that doesn't pause the game
   try_windows.py title_view my_realm  only those whose name contains one of these
+  try_windows.py royal_court          a pausing window, by its full name
   try_windows.py --setup "<effect>"   first run this on the player's ruler
   try_windows.py --title c_tct_frost  play as somebody else
 
-Exit codes: 0 = every window opened, 1 = one crashed the game or the run
-failed, 3 = the bridge is not running.
+Exit codes: 0 = every window opened, 1 = one crashed or stopped the game, 3 = the bridge is not running.
 """
 
 import argparse
@@ -72,11 +76,11 @@ for path in sorted((ck3.REPO / "mod/common").glob("*/tct_*.txt")) + sorted((ck3.
         kind = "decision" if view == "decision_detail" else "activity_type"
         for name in re.findall(r"^(tct_\w+) = \{", path.read_text(encoding="utf-8-sig"), re.MULTILINE):
             WINDOWS[f"{view} {name}"] = f"open_view_data = {{ view = {view} data = {kind}:{name} player = this }}"
-# These pause the game, so each needs a start of its own. They come last.
-WINDOWS |= {name: f"open_view_data = {{ view = {name} player = this }}" for name in ("lifestyle", "royal_court", "barbershop")}
-WINDOWS["dynasty_legacy_window"] = in_scope("dynasty", "dynasty_legacy_window")
-# Last, because the player goes on as their heir and nothing is left to open windows for the old ruler.
-WINDOWS["player_death"] = "death = natural"
+# The script can't go on behind these: they pause the game, and after the player's death
+# nothing is left to open windows for the old ruler.
+PAUSING = {name: f"open_view_data = {{ view = {name} player = this }}" for name in ("lifestyle", "royal_court", "barbershop")}
+PAUSING["dynasty_legacy_window"] = in_scope("dynasty", "dynasty_legacy_window")
+PAUSING["player_death"] = "death = natural"
 
 
 def script(windows: dict[str, str], setup: str) -> str:
@@ -127,6 +131,14 @@ def try_windows(windows: dict[str, str], setup: str, title: str, minutes: float)
         SCRIPT.unlink()
 
 
+def choose(only: list[str]) -> dict[str, str]:
+    """The windows to open in one start of the game."""
+    pausing = [name for name in only if name in PAUSING]
+    if pausing:
+        return {pausing[0]: PAUSING[pausing[0]]}
+    return {n: e for n, e in WINDOWS.items() if not only or any(word in n for word in only)}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("only", nargs="*", help="open only windows whose name contains one of these")
@@ -141,31 +153,28 @@ def main() -> int:
     if try_mod.is_running():
         print("A game is already running. Close it with: python3 tools/ck3.py stop", file=sys.stderr)
         return 1
-    windows = {n: e for n, e in WINDOWS.items() if not options.only or any(word in n for word in options.only)}
+    windows = choose(options.only)
+    if not windows:
+        parser.error("no window has such a name")
     if options.start:
         names = list(windows)
         if options.start not in names:
             parser.error(f"no window is called {options.start!r}")
         windows = {n: windows[n] for n in names[names.index(options.start):]}
-    crashed = []
-    # After a crash, go on with the windows behind it.
-    while windows:
-        seen, alive = try_windows(windows, options.setup, options.title, options.minutes)
-        if "END" in seen:
-            print(f"Opened {len(seen) - 1} windows.", flush=True)
-            break
-        if not seen:
-            print("The game closed or stopped before the first window.")
-            return 1
-        if alive:
-            print(f"Opened {len(seen)} windows. {seen[-1]} paused the game, or time ran out. Going on.", flush=True)
-            windows = dict(list(windows.items())[len(seen):])
-            continue
-        print(f"Opened {len(seen) - 1} windows, then crashed at: {seen[-1]}", flush=True)
-        crashed.append(seen[-1])
-        windows = dict(list(windows.items())[len(seen):])
-    print(f"Crashed at: {', '.join(crashed)}" if crashed else "No window crashed the game.")
-    return 1 if crashed else 0
+    seen, alive = try_windows(windows, options.setup, options.title, options.minutes)
+    names = list(windows)
+    last = seen[-1] if seen else None
+    if last == "END" or (alive and last == names[-1] and last in PAUSING):
+        print(f"Opened all {len(windows)} windows. None crashed the game.")
+        return 0
+    if last is None:
+        print("The game closed or stopped before the first window.")
+        return 1
+    print(f"{last} {'stopped the script, or time ran out' if alive else 'crashed the game'}, after {len(seen) - 1} good windows.")
+    behind = names[names.index(last) + 1:]
+    if behind:
+        print(f'To go on with the {len(behind)} windows behind it, add: --start "{behind[0]}"')
+    return 1
 
 
 if __name__ == "__main__":

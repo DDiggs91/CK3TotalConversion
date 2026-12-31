@@ -42,16 +42,24 @@ class TryWindowsTest(unittest.TestCase):
         code, asked, _ = self.run_main([(["one", "two", "three", "four", "END"], True)])
         self.assertEqual((code, len(asked)), (0, 1))
 
-    def test_goes_on_behind_a_crash_and_reports_it(self):
-        code, asked, out = self.run_main([(["one", "two"], False), (["three", "four", "END"], True)])
-        self.assertEqual(code, 1)
-        self.assertEqual(asked[1], ["three", "four"])
-        self.assertIn("Crashed at: two", out)
+    def test_a_crash_is_reported_without_another_start(self):
+        code, asked, out = self.run_main([(["one", "two"], False)])
+        self.assertEqual((code, len(asked)), (1, 1))
+        self.assertIn("two crashed the game", out)
+        self.assertIn('--start "three"', out)
 
-    def test_a_window_that_pauses_the_game_is_not_a_crash(self):
-        code, asked, _ = self.run_main([(["one"], True), (["two", "three", "four", "END"], True)])
-        self.assertEqual(code, 0)
-        self.assertEqual(asked[1], ["two", "three", "four"])
+    def test_an_unexpected_stop_is_not_called_a_crash(self):
+        code, asked, out = self.run_main([(["one"], True)])
+        self.assertEqual((code, len(asked)), (1, 1))
+        self.assertIn("one stopped the script", out)
+
+    def test_a_pausing_window_opens_alone(self):
+        code, asked, _ = self.run_main([(["royal_court"], True)], "royal_court")
+        self.assertEqual((code, asked), (0, [["royal_court"]]))
+
+    def test_an_unknown_name_is_refused(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.run_main([], "nothing_like_this")
 
     def test_nothing_opened_is_a_failure(self):
         self.assertEqual(self.run_main([([], False)])[0], 1)
