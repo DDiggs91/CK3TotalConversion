@@ -2,7 +2,7 @@
 
 A nomad ruler lives from a herd instead of taxes. The herd is kept in a yurt, which stands in the realm capital and moves with it. The example lets a ruler become a nomad, sell animals and settle down again.
 
-**Status: known crash. It loads, its tests passed in the game (1.21.2) and the windows open, but long games can crash when a nomad ruler dies.** Herd growth has not been tried by hand.
+**Status: loads, and its tests passed in the game (1.21.2). All three realms can be nomads for about 400 years without a crash, and the windows open.** Herd growth has not been tried by hand.
 
 No realm starts with this government. Take the decision "Example: Become a Nomad" as an independent ruler to see it. It needs the Khans of the Steppe DLC.
 
@@ -17,6 +17,7 @@ No realm starts with this government. Take the decision "Example: Become a Nomad
 | `common/scripted_effects/tct_nomad_effects.txt` | The steps that start and end nomad life |
 | `common/on_action/tct_nomad_on_actions.txt` | Cleans up when a nomad changes government or loses land, and when a settled ruler gains a camp |
 | `common/holdings/00_holdings.txt` | `nomad_holding`: the camp that replaces a castle |
+| `common/men_at_arms_types/tct_nomad_riders.txt` | `nomadic_riders`: the soldiers the game makes from the herd |
 | `common/buildings/tct_holding_buildings.txt` | `tct_nomad_1`: the main building of that camp |
 | `localization/english/tct_nomad_l_english.yml` | Text |
 
@@ -39,34 +40,39 @@ No realm starts with this government. Take the decision "Example: Become a Nomad
 
 ## Vanilla names we kept
 
-- `nomad_government`, `nomad_holding`, `nomad_holding_district` and `title_type_nomad`: the game's code or files look them up by name.
+- `nomadic_riders`, `nomad_government`, `nomad_holding`, `nomad_holding_district` and `title_type_nomad`: the game's code or files look them up by name.
 - The flags in the government, such as `government_is_nomadic`. Vanilla's art and texts look for them.
 
 The yurt's pictures, icons and sounds are vanilla's too.
 
-## Known problem
+## The horde must exist
 
-**Long games can crash when a nomad ruler dies.** With all three realms as nomads, two of our seven latest runs crashed, after 23 and 36 years. The other five ran for over 200 years. It is always at the same address in the game's code, in the moment the heir takes over.
+The game makes soldiers from the herd by itself, always of the type `nomadic_riders`. Without that type, nomad armies hold soldiers with no type at all. `debug.log` then shows `null_maa_type`, and the game crashes sooner or later when a nomad ruler dies.
 
-Before that, all six comparable runs crashed. What helped was making the scripts in `tct_nomad_on_actions.txt` wait a day before they change a title. We have not found the rest of the cause. One lead: a single run without `required_heir_government_types` in `nomad_holding` did not crash.
+With the type, eight runs of about 400 years were clean. They covered 484 deaths of nomad rulers, because our trial made rulers die young. One more run without it crashed at the same place as before.
 
-The game also still logs "unhandled succession order [invalid]" at some of these deaths.
+## Children who aren't nomads
+
+A ruler's children don't all become nomads with them. A child who lives at another court stays settled, and `required_heir_government_types` keeps settled heirs away from the camps. That child can then inherit the kingdom while a nomad relative gets the camps.
+
+The game logs "unhandled succession order [invalid]" when that relative had no land before. We have not seen it do any harm.
 
 ## What we left out
 
 - Migration to another ruler's land. It needs its own war type, and `ai_wants_to_migrate` in `common/scripted_rules/tct_rules.txt` stays off.
-- Seasons, confederations, obedience, tributaries, herders, razing, horde soldiers and the nomad authority laws.
+- Seasons, confederations, obedience, tributaries, herders, razing and the nomad authority laws.
 - Pasture that wears out. Fertility only grows here.
 
 The AI never becomes nomadic.
 
 ## Test
 
-These are in `mod/tests/tct_nomad_tests.txt`. The last four use the same count, in this order.
+These are in `mod/tests/tct_nomad_tests.txt`. The last five use the same count, in this order.
 
 - `tct_nomad_king_can_choose_the_life`: a king can take the decision
 - `tct_nomad_choice_changes_ruler_and_land`: the ruler gets the government and a nomad title, and the castle becomes a camp
 - `tct_nomad_has_yurt_and_herd`: the yurt comes with its main building and a herd
+- `tct_nomad_horde_soldiers_exist`: the ruler can have a regiment of the horde's soldiers
 - `tct_nomad_herd_can_shrink`: animals can be taken away
 - `tct_nomad_can_settle_down`: the same person gets the castle and the normal government back
 

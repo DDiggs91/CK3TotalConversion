@@ -33,6 +33,24 @@ tct_nomad_has_yurt_and_herd = {
 	}
 }
 
+# The game makes these from the herd, and crashes in long games if the type is missing.
+tct_nomad_horde_soldiers_exist = {
+	character_target = tct0005
+	effect = {
+		create_maa_regiment = {
+			type = nomadic_riders
+			check_can_recruit = no
+			size = 1
+		}
+	}
+	expect = {
+		number_maa_regiments_of_type = {
+			target = nomadic_riders
+			value >= 1
+		}
+	}
+}
+
 tct_nomad_herd_can_shrink = {
 	character_target = tct0005
 	effect = {

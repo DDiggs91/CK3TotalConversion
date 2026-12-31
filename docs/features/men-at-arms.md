@@ -9,6 +9,7 @@ Professional soldiers. The examples are spearmen who are strong on high ground, 
 | File in `mod/` | What it does |
 |---|---|
 | `common/men_at_arms_types/tct_men_at_arms.txt` | The regiments |
+| `common/men_at_arms_types/tct_nomad_riders.txt` | Soldiers that only [nomads](nomads.md) get |
 | `localization/english/tct_realm_l_english.yml` | Text for the spearmen |
 | `localization/english/tct_basics_l_english.yml` | Text for the riders |
 

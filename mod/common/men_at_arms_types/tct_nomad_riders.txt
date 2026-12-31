@@ -1,0 +1,17 @@
+﻿# Nomads' horde. The game makes these soldiers from the herd and raises them itself, and it
+# looks the type up by this name. Without it, nomad armies hold soldiers with no type, and the
+# game crashes sooner or later when a nomad ruler dies.
+nomadic_riders = {
+	type = nomadic_horde
+	icon = nomadic_riders
+
+	damage = 12
+	toughness = 12
+	pursuit = 10
+	screen = 15
+
+	# Nobody can buy them, so they have no cost and the AI needs no advice about them
+	special_recruit_only = yes
+
+	stack = 100
+}
